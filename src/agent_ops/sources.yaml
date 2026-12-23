@@ -1,0 +1,616 @@
+# Documents to download. One entry per document and language.
+#
+# url:          the file that is parsed
+# page_url:     where a reader finds it
+# version_date: date of the consolidated version (law) or printed in the document; null if undated
+# licence:      checked on 2026-12-23
+#   - CopA Art. 5: https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/en#art_5
+#   - admin.ch terms: https://www.admin.ch/gov/en/start/terms-and-conditions.html
+#
+# Fedlex has no English version of the two enactments, so English questions must find German or
+# French articles.
+- work: stromvg
+  lang: de
+  kind: law
+  format: akn
+  title: Bundesgesetz über die Stromversorgung (Stromversorgungsgesetz, StromVG), SR 734.7
+  short_title: StromVG
+  publisher: Federal Chancellery (Fedlex)
+  url: https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2007/418/20260813/de/xml/fedlex-data-admin-ch-eli-cc-2007-418-20260813-de-xml-1.xml
+  page_url: https://www.fedlex.admin.ch/eli/cc/2007/418/20260813/de
+  version_date: '2026-08-13'
+  licence: Official text, not protected by copyright (Art. 5 para. 1 let. a CopA, SR 231.1)
+- work: stromvg
+  lang: fr
+  kind: law
+  format: akn
+  title: Loi fédérale sur l'approvisionnement en électricité (LApEl), RS 734.7
+  short_title: LApEl
+  publisher: Federal Chancellery (Fedlex)
+  url: https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2007/418/20260813/fr/xml/fedlex-data-admin-ch-eli-cc-2007-418-20260813-fr-xml-1.xml
+  page_url: https://www.fedlex.admin.ch/eli/cc/2007/418/20260813/fr
+  version_date: '2026-08-13'
+  licence: Official text, not protected by copyright (Art. 5 para. 1 let. a CopA, SR 231.1)
+- work: stromvv
+  lang: de
+  kind: ordinance
+  format: akn
+  title: Stromversorgungsverordnung (StromVV), SR 734.71
+  short_title: StromVV
+  publisher: Federal Chancellery (Fedlex)
+  url: https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2008/226/20260701/de/xml/fedlex-data-admin-ch-eli-cc-2008-226-20260701-de-xml.xml
+  page_url: https://www.fedlex.admin.ch/eli/cc/2008/226/20260701/de
+  version_date: '2026-07-01'
+  licence: Official text, not protected by copyright (Art. 5 para. 1 let. a CopA, SR 231.1)
+- work: stromvv
+  lang: fr
+  kind: ordinance
+  format: akn
+  title: Ordonnance sur l'approvisionnement en électricité (OApEl), RS 734.71
+  short_title: OApEl
+  publisher: Federal Chancellery (Fedlex)
+  url: https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2008/226/20260701/fr/xml/fedlex-data-admin-ch-eli-cc-2008-226-20260701-fr-xml.xml
+  page_url: https://www.fedlex.admin.ch/eli/cc/2008/226/20260701/fr
+  version_date: '2026-07-01'
+  licence: Official text, not protected by copyright (Art. 5 para. 1 let. a CopA, SR 231.1)
+- work: faq-energy-strategy
+  lang: de
+  kind: faq
+  format: pdf
+  title: Fragen und Antworten zur Energiestrategie 2050 (Mantelerlass)
+  short_title: ElCom FAQ Energiestrategie 2050
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/weRgj22ICsTE/053-00004_20261124_AN_FAQ%20ES2050%20ab%20Mantelerlass_DE.pdf
+  page_url: https://www.elcom.admin.ch/de/mitteilungen
+  version_date: '2026-11-24'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: faq-energy-strategy
+  lang: fr
+  kind: faq
+  format: pdf
+  title: Questions et réponses sur la stratégie énergétique 2050 (acte modificateur unique)
+  short_title: ElCom FAQ Stratégie énergétique 2050
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/weRgj22ICsTE/053-00004_20260616_AN_FAQ%20ES2050%20ab%20Mantelerlass_FR.pdf
+  page_url: https://www.elcom.admin.ch/fr/communications
+  version_date: '2026-06-16'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: smart-meter-notice
+  lang: de
+  kind: notice
+  format: pdf
+  title: Einsatz von intelligenten Messsystemen (Smart Metern)
+  short_title: ElCom-Mitteilung Smart Meter 2026
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/5FjmWjAodecV/Einsatz%20von%20intelligenten%20Messsystemen%20(Smart%20Metern).pdf
+  page_url: https://www.elcom.admin.ch/de/mitteilungen
+  version_date: '2026-12-15'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: smart-meter-notice
+  lang: fr
+  kind: notice
+  format: pdf
+  title: Utilisation des systèmes de mesure intelligents (smart meters)
+  short_title: Communication ElCom smart meters 2026
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/5FjmWjAodecV/Utilisation%20des%20syst%C3%A8mes%20de%20mesure%20intelligents%20(smart%20meters).pdf
+  page_url: https://www.elcom.admin.ch/fr/communications
+  version_date: '2026-12-15'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: smart-meter-duty
+  lang: de
+  kind: notice
+  format: pdf
+  title: Pflicht zum Einsatz intelligenter Messsysteme nach Artikel 8a und 8b StromVV
+  short_title: ElCom-Mitteilung Messwesen 2024
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/5DUfseI0Osuu/Messwesen%20-%20Pflicht%20zum%20Einsatz%20intelligenter%20Messsysteme%20nach%20Artikel%208a%20und%208b%20StromVV%20bei%20freien%20Endverbrauchern%20und%20neu%20angeschlossenen%20Erzeugungsanlagen.pdf
+  page_url: https://www.elcom.admin.ch/de/mitteilungen
+  version_date: '2024-06-25'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: smart-meter-duty
+  lang: fr
+  kind: notice
+  format: pdf
+  title: Obligation d’utiliser des systèmes de mesure intelligents au sens des art. 8a et 8b OApEl
+  short_title: Communication ElCom systèmes de mesure 2024
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/5DUfseI0Osuu/20240625_Mitteilung_Messung_freie_Endverbraucher_und_Erzeuger_FR.pdf
+  page_url: https://www.elcom.admin.ch/fr/communications
+  version_date: '2024-06-25'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: pv-flexibility
+  lang: de
+  kind: notice
+  format: pdf
+  title: Rahmenbedingungen für NOVA-Prinzip und netzdienliche Flexibilitätsnutzung bei PV-Anlagen
+  short_title: ElCom-Mitteilung PV-Flexibilität
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/BHWmI1lafny0/Netzdienliche%20Flexibilit%C3%A4tsnutzung%20von%20PV-Anlagen%20-%20Mitteilung.pdf
+  page_url: https://www.elcom.admin.ch/de/mitteilungen
+  version_date: '2026-07-02'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: pv-flexibility
+  lang: fr
+  kind: notice
+  format: pdf
+  title: Conditions-cadres concernant le principe ORARE et l’utilisation de la flexibilité au service du réseau pour les installations PV
+  short_title: Communication ElCom flexibilité PV
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/BHWmI1lafny0/Utilisation%20de%20la%20flexibilit%C3%A9%20des%20installations%20PV%20au%20service%20du%20r%C3%A9seau%20-%20Communication.pdf
+  page_url: https://www.elcom.admin.ch/fr/communications
+  version_date: '2026-07-02'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: self-consumption-model
+  lang: de
+  kind: notice
+  format: pdf
+  title: Praxismodell Eigenverbrauch
+  short_title: ElCom-Mitteilung Praxismodell Eigenverbrauch
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/DlOv4PcgjAeM/praxismodelleigenverbrauch.pdf
+  page_url: https://www.elcom.admin.ch/de/mitteilungen
+  version_date: '2025-05-06'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: self-consumption-model
+  lang: fr
+  kind: notice
+  format: pdf
+  title: Modèle de pratique concernant la consommation propre («Praxismodell»)
+  short_title: Communication ElCom modèle de pratique
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/DlOv4PcgjAeM/praxismodelleigenverbrauch.pdf
+  page_url: https://www.elcom.admin.ch/fr/communications
+  version_date: '2025-05-06'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2025-5
+  lang: de
+  kind: directive
+  format: pdf
+  title: Transparente und vergleichbare Rechnungsstellung
+  short_title: ElCom-Weisung 5/2025
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/8Lka4EnFxeem/5-2025-transparente-vergleichbare-rechnungsstellung.pdf
+  page_url: https://www.elcom.admin.ch/de/weisungen
+  version_date: '2025-05-06'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2025-5
+  lang: fr
+  kind: directive
+  format: pdf
+  title: Facturation transparente et comparable
+  short_title: Directive ElCom 5/2025
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/8Lka4EnFxeem/5-2025-transparente-vergleichbare-rechnungsstellung.pdf
+  page_url: https://www.elcom.admin.ch/fr/directives
+  version_date: '2025-05-06'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2024-4
+  lang: de
+  kind: directive
+  format: pdf
+  title: Kommunikation von Tarifänderungen
+  short_title: ElCom-Weisung 4/2024
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/XvtkZBd-jQ6r/4-2024-kommunikation-tarifaenderungen.pdf
+  page_url: https://www.elcom.admin.ch/de/weisungen
+  version_date: '2025-04-01'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2024-4
+  lang: fr
+  kind: directive
+  format: pdf
+  title: Communication de la modification des tarifs
+  short_title: Directive ElCom 4/2024
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/XvtkZBd-jQ6r/4-2024-kommunikation-tarifaenderungen.pdf
+  page_url: https://www.elcom.admin.ch/fr/directives
+  version_date: '2025-04-01'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2022-3
+  lang: de
+  kind: directive
+  format: pdf
+  title: 60-Franken-Regel
+  short_title: ElCom-Weisung 3/2022
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/98GRNa8STLzd/3-2022-60-franken-regel.pdf
+  page_url: https://www.elcom.admin.ch/de/weisungen
+  version_date: '2025-03-04'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2022-3
+  lang: fr
+  kind: directive
+  format: pdf
+  title: Règle des 60 francs
+  short_title: Directive ElCom 3/2022
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/98GRNa8STLzd/3-2022-60-franken-regel.pdf
+  page_url: https://www.elcom.admin.ch/fr/directives
+  version_date: '2025-03-04'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2025-7
+  lang: de
+  kind: directive
+  format: pdf
+  title: 'Grundversorgung: Umgang mit Zertifizierungskosten und Beiträgen zur Speisung von Fonds'
+  short_title: ElCom-Weisung 7/2025
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/OLLL4YnRrE1z/Weisung%207-2025%2C%20Update%2003.02.2026_DE.pdf
+  page_url: https://www.elcom.admin.ch/de/weisungen
+  version_date: '2026-02-03'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2025-7
+  lang: fr
+  kind: directive
+  format: pdf
+  title: 'Approvisionnement de base : gestion des frais de certification et des contributions à des fonds'
+  short_title: Directive ElCom 7/2025
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/OLLL4YnRrE1z/Directive%207-2025%2C%20Update%2003.02.2026_FR.pdf
+  page_url: https://www.elcom.admin.ch/fr/directives
+  version_date: '2026-02-03'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2024-3
+  lang: de
+  kind: directive
+  format: pdf
+  title: Deckungsdifferenzen Netz und Energie aus den Vorjahren
+  short_title: ElCom-Weisung 3/2024
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/iRn4G-5TR7wW/Weisung%203_2024%20Deckungsdifferenzen%20Netz%20und%20Energie%20aus%20Vorjahren.pdf
+  page_url: https://www.elcom.admin.ch/de/weisungen
+  version_date: '2026-01-01'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2024-3
+  lang: fr
+  kind: directive
+  format: pdf
+  title: Différences de couverture du réseau et de l’énergie des années précédentes
+  short_title: Directive ElCom 3/2024
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/iRn4G-5TR7wW/Directive%203_2024%20Diff%C3%A9rences%20de%20couverture%20du%20r%C3%A9seau%20et%20de%20l%E2%80%99%C3%A9nergie%20des%20ann%C3%A9es%20pr%C3%A9c%C3%A9dentes.pdf
+  page_url: https://www.elcom.admin.ch/fr/directives
+  version_date: '2026-01-01'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2024-1
+  lang: de
+  kind: directive
+  format: pdf
+  title: Aufsicht Cybersicherheit der ElCom
+  short_title: ElCom-Weisung 1/2024
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/sWr3Y7UZeilx/weisung_aufsicht_cybersicherheit.pdf
+  page_url: https://www.elcom.admin.ch/de/weisungen
+  version_date: '2025-04-01'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2024-1
+  lang: fr
+  kind: directive
+  format: pdf
+  title: Surveillance de la cybersécurité assurée par l’ElCom
+  short_title: Directive ElCom 1/2024
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/sWr3Y7UZeilx/weisung_aufsicht_cybersicherheit.pdf
+  page_url: https://www.elcom.admin.ch/fr/directives
+  version_date: '2025-04-01'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2025-8
+  lang: de
+  kind: directive
+  format: pdf
+  title: Netzverstärkungen
+  short_title: ElCom-Weisung 8/2025
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/Ja6g1qQr4HBV/8_2025%20Weisung%20Netzverst%C3%A4rkungen%20(2).pdf
+  page_url: https://www.elcom.admin.ch/de/weisungen
+  version_date: '2025-07-01'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: directive-2025-8
+  lang: fr
+  kind: directive
+  format: pdf
+  title: Renforcements de réseau
+  short_title: Directive ElCom 8/2025
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/fr/sd-web/Ja6g1qQr4HBV/8_2025%20-%20Renforcements%20de%20r%C3%A9seau.pdf
+  page_url: https://www.elcom.admin.ch/fr/directives
+  version_date: '2025-07-01'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: second-home-tariffs
+  lang: de
+  kind: notice
+  format: pdf
+  title: Tarife für Zweitwohnungen
+  short_title: ElCom-Mitteilung Zweitwohnungen 2011
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/de/sd-web/NMwXjr2t0sEk/tarife_fuer_zweitwohnungen.pdf
+  page_url: https://www.elcom.admin.ch/de/mitteilungen
+  version_date: '2011-04-14'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: intraday-trading
+  lang: en
+  kind: notice
+  format: pdf
+  title: Continuous cross-border intraday power trading
+  short_title: ElCom communication intraday trading 2021
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/dam/en/sd-web/XzUfqLZeaY2L/mitteilungkontinuierlichergrenzueberschreitenderintradayhandel.pdf
+  page_url: https://www.elcom.admin.ch/en/notifications
+  version_date: '2021-01-27'
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-faq-tariffs
+  lang: de
+  kind: faq
+  format: html
+  title: Häufige Fragen zu steigenden Stromtarifen
+  short_title: ElCom-FAQ Stromtarife
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/de/faq-stromtarife
+  page_url: https://www.elcom.admin.ch/de/faq-stromtarife
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-faq-tariffs
+  lang: fr
+  kind: faq
+  format: html
+  title: Questions fréquentes sur les tarifs de l’électricité
+  short_title: FAQ ElCom tarifs de l’électricité
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/fr/faq-tarifs-de-lelectricite
+  page_url: https://www.elcom.admin.ch/fr/faq-tarifs-de-lelectricite
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-faq-basic-supply
+  lang: de
+  kind: faq
+  format: html
+  title: Häufige Fragen zu Grundversorgung, Ersatzversorgung und Rückliefervergütung
+  short_title: ElCom-FAQ Grundversorgung
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/de/faq-grundversorgung
+  page_url: https://www.elcom.admin.ch/de/faq-grundversorgung
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-faq-basic-supply
+  lang: fr
+  kind: faq
+  format: html
+  title: Questions fréquentes sur l’approvisionnement de base
+  short_title: FAQ ElCom approvisionnement de base
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/fr/faq-lapprovisionnement-de-base
+  page_url: https://www.elcom.admin.ch/fr/faq-lapprovisionnement-de-base
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-faq-smart-meters
+  lang: de
+  kind: faq
+  format: html
+  title: Häufige Fragen zu Smart Metern
+  short_title: ElCom-FAQ Smart Meter
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/de/faq-smartmeter
+  page_url: https://www.elcom.admin.ch/de/faq-smartmeter
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-faq-smart-meters
+  lang: fr
+  kind: faq
+  format: html
+  title: Questions fréquentes sur les compteurs intelligents
+  short_title: FAQ ElCom compteurs intelligents
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/fr/faq-compteurs-intelligents
+  page_url: https://www.elcom.admin.ch/fr/faq-compteurs-intelligents
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-faq-sunshine
+  lang: de
+  kind: faq
+  format: html
+  title: Häufige Fragen zur Sunshine-Regulierung
+  short_title: ElCom-FAQ Sunshine-Regulierung
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/de/faq-sunshine
+  page_url: https://www.elcom.admin.ch/de/faq-sunshine
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-faq-sunshine
+  lang: fr
+  kind: faq
+  format: html
+  title: Questions fréquentes sur la régulation sunshine
+  short_title: FAQ ElCom régulation Sunshine
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/fr/faq-sunshine-fr
+  page_url: https://www.elcom.admin.ch/fr/faq-sunshine-fr
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-tasks
+  lang: en
+  kind: page
+  format: html
+  title: Tasks
+  short_title: 'ElCom website: Tasks'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/tasks
+  page_url: https://www.elcom.admin.ch/en/tasks
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-basic-supply-and-free-market
+  lang: en
+  kind: page
+  format: html
+  title: Basic supply and free market
+  short_title: 'ElCom website: Basic supply and free market'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/basic-supply-and-free-market
+  page_url: https://www.elcom.admin.ch/en/basic-supply-and-free-market
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-metering
+  lang: en
+  kind: page
+  format: html
+  title: Metering
+  short_title: 'ElCom website: Metering'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/metering
+  page_url: https://www.elcom.admin.ch/en/metering
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-electricity-prices-and-tariffs
+  lang: en
+  kind: page
+  format: html
+  title: Electricity prices and tariffs
+  short_title: 'ElCom website: Electricity prices and tariffs'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/electricity-prices-and-tariffs
+  page_url: https://www.elcom.admin.ch/en/electricity-prices-and-tariffs
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-tariff-and-product-structures
+  lang: en
+  kind: page
+  format: html
+  title: Tariff and product structures
+  short_title: 'ElCom website: Tariff and product structures'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/tariff-and-product-structures
+  page_url: https://www.elcom.admin.ch/en/tariff-and-product-structures
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-distributed-generation-and-self-consumption
+  lang: en
+  kind: page
+  format: html
+  title: Distributed generation and self-consumption
+  short_title: 'ElCom website: Distributed generation and self-consumption'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/distributed-generation-and-self-consumption
+  page_url: https://www.elcom.admin.ch/en/distributed-generation-and-self-consumption
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-quality-of-supply
+  lang: en
+  kind: page
+  format: html
+  title: Quality of supply
+  short_title: 'ElCom website: Quality of supply'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/quality-of-supply
+  page_url: https://www.elcom.admin.ch/en/quality-of-supply
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-contacts
+  lang: en
+  kind: page
+  format: html
+  title: Contact
+  short_title: 'ElCom website: Contact'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/contacts
+  page_url: https://www.elcom.admin.ch/en/contacts
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-sunshine-regulation
+  lang: en
+  kind: page
+  format: html
+  title: Sunshine regulation
+  short_title: 'ElCom website: Sunshine regulation'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/sunshine-regulation
+  page_url: https://www.elcom.admin.ch/en/sunshine-regulation
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-security-of-supply
+  lang: en
+  kind: page
+  format: html
+  title: Security of supply
+  short_title: 'ElCom website: Security of supply'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/security-of-supply
+  page_url: https://www.elcom.admin.ch/en/security-of-supply
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-reserves
+  lang: en
+  kind: page
+  format: html
+  title: Reserves
+  short_title: 'ElCom website: Reserves'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/reserves-en
+  page_url: https://www.elcom.admin.ch/en/reserves-en
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-cybersecurity
+  lang: en
+  kind: page
+  format: html
+  title: Cybersecurity
+  short_title: 'ElCom website: Cybersecurity'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/cybersecurity
+  page_url: https://www.elcom.admin.ch/en/cybersecurity
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-independence
+  lang: en
+  kind: page
+  format: html
+  title: Independence
+  short_title: 'ElCom website: Independence'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/independence
+  page_url: https://www.elcom.admin.ch/en/independence
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-system-services
+  lang: en
+  kind: page
+  format: html
+  title: System services
+  short_title: 'ElCom website: System services'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/system-services
+  page_url: https://www.elcom.admin.ch/en/system-services
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-increases-in-network-capacity
+  lang: en
+  kind: page
+  format: html
+  title: Increases in network capacity
+  short_title: 'ElCom website: Increases in network capacity'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/increases-in-network-capacity
+  page_url: https://www.elcom.admin.ch/en/increases-in-network-capacity
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-tariff-data-and-visualisations
+  lang: en
+  kind: page
+  format: html
+  title: Tariff data and visualisations
+  short_title: 'ElCom website: Tariff data and visualisations'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/tariff-data-and-visualisations
+  page_url: https://www.elcom.admin.ch/en/tariff-data-and-visualisations
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent
+- work: web-network
+  lang: en
+  kind: page
+  format: html
+  title: Network
+  short_title: 'ElCom website: Network'
+  publisher: ElCom
+  url: https://www.elcom.admin.ch/en/network
+  page_url: https://www.elcom.admin.ch/en/network
+  version_date: null
+  licence: Copyright Swiss federal authorities; general terms of admin.ch apply, reproduction needs consent

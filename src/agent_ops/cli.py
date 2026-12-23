@@ -1,0 +1,175 @@
+"""Command line: agent-ops migrate | fetch | fetch-models | ingest | search | ask | serve"""
+
+import argparse
+import logging
+import sys
+from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
+
+import httpx
+import psycopg
+
+from agent_ops.answer import Assistant, record
+from agent_ops.config import Settings, load_settings
+from agent_ops.db import MigrationError, migrate, open_pool
+from agent_ops.ingest import ingest
+from agent_ops.llm import QWEN_OPTIONS, ChatModel, LanguageModelError
+from agent_ops.models import BgeEmbedder, BgeReranker, ModelNotFoundError, download_model
+from agent_ops.parsing import ParseError
+from agent_ops.search import MODES, Searcher
+from agent_ops.sources import DownloadError, fetch_all, load, load_sources
+
+
+def make_embedder(settings: Settings) -> BgeEmbedder:
+    return BgeEmbedder(settings.embedding_model, settings.embedding_revision, settings.device)
+
+
+def make_searcher(settings: Settings) -> Searcher:
+    return Searcher(
+        make_embedder(settings),
+        BgeReranker(settings.reranker_model, settings.reranker_revision, settings.device),
+        settings.candidates,
+        settings.rerank_depth,
+    )
+
+
+def make_language_model(settings: Settings) -> ChatModel:
+    key = settings.llm_api_key
+    return ChatModel(
+        settings.llm_url,
+        settings.llm_model,
+        api_key=key.get_secret_value() if key else None,
+        timeout_s=settings.llm_timeout_s,
+        extra=QWEN_OPTIONS if "qwen3" in settings.llm_model.lower() else None,
+    )
+
+
+def connect(settings: Settings) -> psycopg.Connection[psycopg.rows.TupleRow]:
+    return psycopg.connect(
+        settings.database_url.get_secret_value(), connect_timeout=10, autocommit=True
+    )
+
+
+def run_migrate(settings: Settings, _: argparse.Namespace) -> None:
+    with connect(settings) as conn:
+        print("applied:", ", ".join(migrate(conn)) or "nothing, the schema is up to date")
+
+
+def run_fetch(settings: Settings, args: argparse.Namespace) -> None:
+    # No contact details in the User-Agent: they would be sent to every site.
+    client = httpx.Client(
+        headers={"User-Agent": "agent-ops-fetch/0.1"}, timeout=60, follow_redirects=True
+    )
+    with client:
+        items = fetch_all(load_sources(), settings.documents_dir, client, refresh=args.refresh)
+    size = sum(len(item.content) for item in items)
+    print(f"{len(items)} documents, {size / 1e6:.1f} MB in {settings.documents_dir}")
+
+
+def run_fetch_models(settings: Settings, _: argparse.Namespace) -> None:
+    print(download_model(settings.embedding_model, settings.embedding_revision))
+    print(download_model(settings.reranker_model, settings.reranker_revision))
+
+
+def run_ingest(settings: Settings, args: argparse.Namespace) -> None:
+    items = [load(source, settings.documents_dir) for source in load_sources()]
+    embedder = make_embedder(settings)
+    with connect(settings) as conn:
+        print(ingest(conn, items, embedder, force=args.force))
+
+
+def run_search(settings: Settings, args: argparse.Namespace) -> None:
+    searcher = make_searcher(settings)
+    with connect(settings) as conn:
+        for passage in searcher.search(conn, args.query, args.limit, args.mode):
+            print(f"{passage.score:.4f}  [{passage.lang}] {passage.context}\n        {passage.url}")
+
+
+def run_ask(settings: Settings, args: argparse.Namespace) -> None:
+    assistant = Assistant(
+        make_searcher(settings), make_language_model(settings), settings.context_passages
+    )
+    with connect(settings) as conn:
+        answer = assistant.answer(conn, args.question)
+        record(conn, answer)
+    print(answer.text)
+    for citation in answer.citations:
+        print(f"\n[{citation.number}] {citation.passage.context}")
+        print(f"    «{citation.quote}»\n    {citation.passage.url}")
+
+
+def run_serve(settings: Settings, args: argparse.Namespace) -> None:
+    import uvicorn
+
+    from agent_ops.api import Services, create_app
+
+    @contextmanager
+    def open_services() -> Iterator[Services]:
+        pool = open_pool(settings.database_url.get_secret_value())
+        model = make_language_model(settings)
+        try:
+            searcher = make_searcher(settings)
+            yield Services(pool, searcher, Assistant(searcher, model, settings.context_passages))
+        finally:
+            model.close()
+            pool.close()
+
+    # There is no login, so only this machine may connect.
+    uvicorn.run(create_app(open_services), host="127.0.0.1", port=args.port)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="agent-ops", description=__doc__)
+    commands = parser.add_subparsers(required=True, metavar="command")
+
+    command = commands.add_parser("migrate", help="create or update the database schema")
+    command.set_defaults(run=run_migrate)
+
+    command = commands.add_parser("fetch", help="download the source documents")
+    command.add_argument("--refresh", action="store_true", help="download everything again")
+    command.set_defaults(run=run_fetch)
+
+    command = commands.add_parser("fetch-models", help="download embedding model and re-ranker")
+    command.set_defaults(run=run_fetch_models)
+
+    command = commands.add_parser("ingest", help="parse, embed and store the documents")
+    command.add_argument("--force", action="store_true", help="also documents that did not change")
+    command.set_defaults(run=run_ingest)
+
+    command = commands.add_parser("search", help="find passages")
+    command.add_argument("query")
+    command.add_argument("--limit", type=int, default=10)
+    command.add_argument("--mode", choices=MODES, default="hybrid_rerank")
+    command.set_defaults(run=run_search)
+
+    command = commands.add_parser("ask", help="answer a question")
+    command.add_argument("question")
+    command.set_defaults(run=run_ask)
+
+    command = commands.add_parser("serve", help="start the HTTP service on 127.0.0.1")
+    command.add_argument("--port", type=int, default=58000)
+    command.set_defaults(run=run_serve)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    args = build_parser().parse_args(argv)
+    try:
+        args.run(load_settings(), args)
+    except (
+        DownloadError,
+        LanguageModelError,
+        MigrationError,
+        ModelNotFoundError,
+        ParseError,
+        psycopg.OperationalError,
+    ) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
