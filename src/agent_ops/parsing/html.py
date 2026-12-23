@@ -5,7 +5,7 @@ import unicodedata
 
 from bs4 import BeautifulSoup, Tag
 
-from agent_ops.parsing.section import ParseError, Section, squeeze
+from agent_ops.parsing.section import ParseError, Section, glue, squeeze
 
 HEADINGS = ("h1", "h2", "h3", "h4")
 TEXT = ("p", "li")
@@ -19,7 +19,7 @@ def parse_html(content: bytes, page_url: str) -> list[Section]:
     blocks: list[str] = []
     found: list[tuple[str, list[str]]] = []
     for tag in main.find_all([*HEADINGS, *TEXT]):
-        text = squeeze(tag.get_text(" "))
+        text = join_broken_words(squeeze(tag.get_text(" ")))
         if tag.name in HEADINGS:
             found.append((heading, blocks))
             heading, blocks = text, []
@@ -40,6 +40,11 @@ def parse_html(content: bytes, page_url: str) -> list[Section]:
             anchor = f"{anchor}-{used[anchor]}"
         sections.append(Section(anchor, "", name, (), page_url, "\n".join(lines)))
     return sections
+
+
+def join_broken_words(text: str) -> str:
+    """Some texts were copied from a PDF and kept its line breaks: "approvisionne- ment"."""
+    return re.sub(r"(\w+-) ([a-zà-ÿ]\w*)", lambda match: glue(match[1], match[2]), text)
 
 
 def slug(text: str) -> str:

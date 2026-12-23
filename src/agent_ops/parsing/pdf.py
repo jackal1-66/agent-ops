@@ -7,6 +7,7 @@ headings are bold and numbered, footnotes are small and begin with a tiny digit.
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass
+from functools import reduce
 from io import BytesIO
 from statistics import median
 from typing import Any
@@ -16,9 +17,10 @@ from pdfminer.pdfexceptions import PDFException
 from pdfplumber.page import Page
 from pdfplumber.utils.exceptions import PdfminerException
 
-from agent_ops.parsing.section import ParseError, Section, squeeze
+from agent_ops.parsing.section import ParseError, Section, glue, squeeze
 
 type Number = tuple[int, ...]
+type Box = tuple[float, float, float, float]
 
 HEADING = re.compile(r"^(\d{1,2}(?:\.\d{1,2}){0,2})\.?\s+(\D.*)$")
 LEADER = re.compile(r"\.{5,}")  # the dotted lines of a table of contents
@@ -30,8 +32,9 @@ FOOTNOTE_MARK = 6.6
 PARAGRAPH_GAP = 1.7
 # Text in front of the first heading that is no longer than this is only a title and a date.
 SHORT_INTRO = 250
-# Words that follow a hyphen which is not a line break: "Netz- und Energiekosten".
-AFTER_HYPHEN = {"und", "oder", "bzw", "sowie", "et", "ou"}
+# Frames around a sentence or a heading are found as tables too, but have fewer rows or columns.
+TABLE_ROWS = 4
+TABLE_COLUMNS = 3
 
 
 @dataclass(frozen=True)
@@ -61,12 +64,28 @@ def read_lines(page: Page) -> Iterator[Line]:
         (line["top"] for line in _raw_lines(page) if _is_footnote(line)), default=page.height
     )
 
-    def keep(item: dict[str, Any]) -> bool:
+    def is_mark(item: dict[str, Any]) -> bool:
+        """The small number in the text that points to a footnote."""
         if item["object_type"] != "char":
             return False
-        mark = item["text"].isdigit() and item["size"] <= min(FOOTNOTE_MARK, 0.75 * body_size)
-        return item["top"] < footnotes_top and not mark
+        small = min(FOOTNOTE_MARK, 0.75 * body_size)
+        return bool(item["text"].isdigit() and item["size"] <= small)
 
+    tables = read_tables(page.filter(lambda item: not is_mark(item)))
+
+    def keep(item: dict[str, Any]) -> bool:
+        return (
+            item["object_type"] == "char"
+            and item["top"] < footnotes_top
+            and not is_mark(item)
+            and not any(_inside(item, box) for box, _ in tables)
+        )
+
+    found: list[tuple[float, Line]] = [
+        (box[1], Line(page.page_number, row, round(body_size, 1), False, True))
+        for box, rows in tables
+        for row in rows
+    ]
     bottom = 0.0
     for raw in _raw_lines(page.filter(keep)):
         chars = [char for char in raw["chars"] if char["text"].strip()]
@@ -77,7 +96,7 @@ def read_lines(page: Page) -> Iterator[Line]:
             continue
         gap = raw["bottom"] - bottom
         bottom = raw["bottom"]
-        yield Line(
+        line = Line(
             page=page.page_number,
             text=text,
             size=size,
@@ -85,6 +104,35 @@ def read_lines(page: Page) -> Iterator[Line]:
             # A paragraph that runs over a page break is cut there. That does no harm.
             starts_paragraph=not 0 < gap < PARAGRAPH_GAP * size,
         )
+        found.append((raw["top"], line))
+    # Sorting keeps the order of rows of the same table, which all have the same position.
+    yield from (line for _, line in sorted(found, key=lambda pair: pair[0]))
+
+
+def read_tables(page: Page) -> list[tuple[Box, list[str]]]:
+    """Tables with their rows as "cell | cell". Read as plain lines, columns would be mixed."""
+    tables = []
+    for table in page.find_tables():
+        cells = [[cell for cell in row if cell and cell.strip()] for row in table.extract()]
+        rows = [
+            " | ".join(reduce(glue, map(squeeze, _lines(cell))) for cell in row) for row in cells
+        ]
+        inside = sum(_inside(c, table.bbox) for c in page.chars if c["text"].strip())
+        read = sum(len(re.sub(r"\s", "", cell)) for row in cells for cell in row)
+        is_table = len(cells) >= TABLE_ROWS and max(map(len, table.extract())) >= TABLE_COLUMNS
+        # If cells were missed, plain lines are better than losing text.
+        if is_table and read >= 0.95 * inside:
+            tables.append((table.bbox, [row for row in rows if row]))
+    return tables
+
+
+def _lines(cell: str) -> list[str]:
+    return [line for line in cell.split("\n") if line.strip()]
+
+
+def _inside(char: dict[str, Any], box: Box) -> bool:
+    x, y = (char["x0"] + char["x1"]) / 2, (char["top"] + char["bottom"]) / 2
+    return bool(box[0] <= x <= box[2] and box[1] <= y <= box[3])
 
 
 def _raw_lines(page: Page) -> list[dict[str, Any]]:
@@ -173,15 +221,5 @@ def join_lines(lines: list[Line]) -> str:
         if not paragraphs or line.starts_paragraph:
             paragraphs.append(line.text)
         else:
-            paragraphs[-1] = _glue(paragraphs[-1], line.text)
+            paragraphs[-1] = glue(paragraphs[-1], line.text)
     return "\n".join(paragraphs)
-
-
-def _glue(left: str, right: str) -> str:
-    if not left.endswith("-") or left.endswith(" -"):
-        return f"{left} {right}"
-    if right.split()[0].strip(",.;") in AFTER_HYPHEN:
-        return f"{left} {right}"
-    if right[0].islower():  # "Strom-" + "versorgung"
-        return left[:-1] + right
-    return left + right  # "PV-" + "Anlagen"

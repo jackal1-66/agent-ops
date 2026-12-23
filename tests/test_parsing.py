@@ -1,7 +1,7 @@
 import pytest
 
 from agent_ops.parsing import ParseError, parse
-from agent_ops.parsing.html import slug
+from agent_ops.parsing.html import join_broken_words, slug
 from agent_ops.parsing.pdf import Line, Number, follows, join_lines, split_lines
 from tests.conftest import LAW, make_source
 
@@ -45,6 +45,11 @@ def test_web_page_sections() -> None:
     first, second = parse(make_source(format="html"), page.encode())
     assert (first.heading, first.text) == ("Was kostet es?", "Es kostet 5 Franken.\nPro Monat")
     assert (first.anchor, second.anchor) == ("was-kostet-es", "was-kostet-es-2")
+
+
+def test_line_breaks_that_were_copied_into_a_web_page_are_undone() -> None:
+    assert join_broken_words("l’approvisionne- ment de base") == "l’approvisionnement de base"
+    assert join_broken_words("Netz- und Energiekosten - 5 kWh") == "Netz- und Energiekosten - 5 kWh"
 
 
 def test_slug() -> None:
@@ -108,11 +113,12 @@ def test_a_document_without_headings_is_one_section() -> None:
     assert (section.anchor, section.text) == ("text", "Kurze Mitteilung")
 
 
-def make_pdf(items: list[tuple[str, int, int, str]]) -> bytes:
-    """A one-page PDF with (font, size, height on the page, text)."""
+def make_pdf(items: list[tuple[str, int, int, str]], extra: str = "") -> bytes:
+    """A one-page PDF with (font, size, height on the page, text) and further drawing commands."""
     draw = " ".join(
         f"BT /{font} {size} Tf 72 {y} Td ({text}) Tj ET" for font, size, y, text in items
     )
+    draw += f" {extra}"
     objects = [
         "<< /Type /Catalog /Pages 2 0 R >>",
         "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
@@ -153,3 +159,46 @@ def test_real_pdf_without_letterhead_contents_and_footnotes() -> None:
     (section,) = parse(make_source(format="pdf", url="https://example.org/a.pdf"), content)
     assert section.heading == "Costs"
     assert section.text == "The meter costs ninety francs.\nSecond paragraph."
+
+
+def draw_table(rows: list[list[str]], top: int = 700, width: int = 150, height: int = 30) -> str:
+    """Ruled lines and one text per cell; "/" starts a new line inside a cell."""
+    columns = len(rows[0])
+    bottom, right = top - height * len(rows), 72 + width * columns
+    lines = [
+        f"72 {top - height * i} m {right} {top - height * i} l S" for i in range(len(rows) + 1)
+    ]
+    lines += [f"{72 + width * i} {top} m {72 + width * i} {bottom} l S" for i in range(columns + 1)]
+    texts = [
+        f"BT /R 10 Tf {76 + width * x} {top - height * y - 12 * (part + 1)} Td ({text}) Tj ET"
+        for y, row in enumerate(rows)
+        for x, cell in enumerate(row)
+        for part, text in enumerate(cell.split("/"))
+    ]
+    return " ".join(lines + texts)
+
+
+def test_columns_of_a_table_are_not_mixed() -> None:
+    title = [("B", 12, 760, "1 Models"), ("R", 10, 735, "Before."), ("R", 10, 500, "After.")]
+    rows = [
+        ["", "Group", "Sale"],
+        ["Basis", "Contract bet-/ween all", "Contract bet-/ween two"],
+        ["Smart meter", "Yes", "No"],
+        ["Law", "Art. 17", "Art. 16"],
+    ]
+    source = make_source(format="pdf")
+    (section,) = parse(source, make_pdf(title, draw_table(rows)))
+    assert section.text.split("\n") == [
+        "Before.",
+        "Group | Sale",
+        "Basis | Contract between all | Contract between two",
+        "Smart meter | Yes | No",
+        "Law | Art. 17 | Art. 16",
+        "After.",
+    ]
+
+
+def test_a_frame_around_text_is_not_a_table() -> None:
+    title = [("B", 12, 760, "1 Models"), ("R", 10, 735, "Before.")]
+    (section,) = parse(make_source(format="pdf"), make_pdf(title, draw_table([["In a/frame"]])))
+    assert section.text == "Before.\nIn a frame"
