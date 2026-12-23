@@ -31,9 +31,10 @@ def parse_html(content: bytes, page_url: str) -> list[Section]:
     sections: list[Section] = []
     used: dict[str, int] = {}
     for name, lines in found:
-        if not lines:
+        # Text above the first heading is a caption or a publication date.
+        if not lines or not name:
             continue
-        anchor = slug(name) or "text"
+        anchor = slug(name) or "section"
         used[anchor] = used.get(anchor, 0) + 1
         if used[anchor] > 1:
             anchor = f"{anchor}-{used[anchor]}"

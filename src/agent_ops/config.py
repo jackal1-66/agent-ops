@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     llm_api_key: SecretStr | None = None
     llm_timeout_s: float = Field(default=180.0, gt=0)
 
+    # Only for `evaluate judge`. It gets the same key.
+    judge_url: str | None = None
+    judge_model: str | None = None
+
     embedding_model: str = "BAAI/bge-m3"
     embedding_revision: str = "5617a9f61b028005a4858fdac845db406aefb181"
     reranker_model: str = "BAAI/bge-reranker-v2-m3"

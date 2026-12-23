@@ -1,10 +1,11 @@
-"""Command line: agent-ops migrate | fetch | fetch-models | ingest | search | ask | serve"""
+"""Command line, see `agent-ops --help`."""
 
 import argparse
 import logging
 import sys
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
+from pathlib import Path
 
 import httpx
 import psycopg
@@ -12,12 +13,21 @@ import psycopg
 from agent_ops.answer import Assistant, record
 from agent_ops.config import Settings, load_settings
 from agent_ops.db import MigrationError, migrate, open_pool
+from agent_ops.evaluation.judge import JudgeRun, judge_answers, run_controls
+from agent_ops.evaluation.questions import load_questions, unknown_sections
+from agent_ops.evaluation.report import write_report, write_sheet
+from agent_ops.evaluation.runs import AnswerRun, SearchRun, read, run_answers, save
+from agent_ops.evaluation.runs import run_search as run_search_questions
 from agent_ops.ingest import ingest
 from agent_ops.llm import QWEN_OPTIONS, ChatModel, LanguageModelError
 from agent_ops.models import BgeEmbedder, BgeReranker, ModelNotFoundError, download_model
 from agent_ops.parsing import ParseError
 from agent_ops.search import MODES, Searcher
 from agent_ops.sources import DownloadError, fetch_all, load, load_sources
+
+
+class EvaluationError(RuntimeError):
+    """The evaluation cannot run with these settings or questions."""
 
 
 def make_embedder(settings: Settings) -> BgeEmbedder:
@@ -41,6 +51,18 @@ def make_language_model(settings: Settings) -> ChatModel:
         api_key=key.get_secret_value() if key else None,
         timeout_s=settings.llm_timeout_s,
         extra=QWEN_OPTIONS if "qwen3" in settings.llm_model.lower() else None,
+    )
+
+
+def make_judge(settings: Settings) -> ChatModel:
+    if settings.judge_url is None or settings.judge_model is None:
+        raise EvaluationError("set AGENT_OPS_JUDGE_URL and AGENT_OPS_JUDGE_MODEL")
+    key = settings.llm_api_key
+    return ChatModel(
+        settings.judge_url,
+        settings.judge_model,
+        api_key=key.get_secret_value() if key else None,
+        timeout_s=settings.llm_timeout_s,
     )
 
 
@@ -118,6 +140,59 @@ def run_serve(settings: Settings, args: argparse.Namespace) -> None:
     uvicorn.run(create_app(open_services), host="127.0.0.1", port=args.port)
 
 
+def run_evaluate(settings: Settings, args: argparse.Namespace) -> None:
+    questions = load_questions(args.questions)
+    results: Path = args.results
+    if args.step == "search":
+        searcher = make_searcher(settings)
+        with connect(settings) as conn:
+            if missing := unknown_sections(conn, questions):
+                raise EvaluationError(f"unknown sections in the questions: {sorted(missing)}")
+            found = run_search_questions(conn, searcher, questions.questions)
+        save(
+            results / "search.json",
+            SearchRun(
+                reviewed=questions.reviewed,
+                embedding_model=settings.embedding_model,
+                reranker_model=settings.reranker_model,
+                results=found,
+            ),
+        )
+    elif args.step == "answers":
+        model = make_language_model(settings)
+        assistant = Assistant(make_searcher(settings), model, settings.context_passages)
+        with connect(settings) as conn:
+            answers = run_answers(conn, assistant, questions.questions)
+        save(
+            results / "answers.json",
+            AnswerRun(reviewed=questions.reviewed, language_model=model.name, results=answers),
+        )
+    elif args.step == "judge":
+        judge = make_judge(settings)
+        answers = read(results / "answers.json", AnswerRun).results
+        judgements = judge_answers(judge, questions.questions, answers)
+        save(
+            results / "judgements.json",
+            JudgeRun(
+                reviewed=questions.reviewed,
+                judge_model=judge.name,
+                judgements=judgements,
+                controls=run_controls(judge, answers, judgements),
+            ),
+        )
+    else:
+        judged_path = results / "judgements.json"
+        judged = read(judged_path, JudgeRun) if judged_path.exists() else None
+        answer_run = read(results / "answers.json", AnswerRun)
+        report = write_report(
+            questions, read(results / "search.json", SearchRun), answer_run, judged
+        )
+        (results / "evaluation.md").write_text(report, encoding="utf-8")
+        sheet = write_sheet(questions, answer_run, judged)
+        (results / "review_sheet.csv").write_text(sheet, encoding="utf-8")
+        print(report)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agent-ops", description=__doc__)
     commands = parser.add_subparsers(required=True, metavar="command")
@@ -149,6 +224,12 @@ def build_parser() -> argparse.ArgumentParser:
     command = commands.add_parser("serve", help="start the HTTP service on 127.0.0.1")
     command.add_argument("--port", type=int, default=58000)
     command.set_defaults(run=run_serve)
+
+    command = commands.add_parser("evaluate", help="measure the quality with test questions")
+    command.add_argument("step", choices=["search", "answers", "judge", "report"])
+    command.add_argument("--questions", type=Path, default=Path("eval/questions.yaml"))
+    command.add_argument("--results", type=Path, default=Path("results"))
+    command.set_defaults(run=run_evaluate)
     return parser
 
 
@@ -160,6 +241,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.run(load_settings(), args)
     except (
         DownloadError,
+        EvaluationError,
         LanguageModelError,
         MigrationError,
         ModelNotFoundError,

@@ -38,7 +38,8 @@ def test_reranker_prefers_the_related_passage() -> None:
         "BAAI/bge-reranker-v2-m3", "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e", DEVICE
     )
     unrelated, related = reranker.score(QUESTION, [UNRELATED, RELATED])
-    assert related > 0.5 > unrelated
+    # The scores are no probabilities: only their order means something.
+    assert related > 10 * unrelated
 
 
 def test_missing_model() -> None:
