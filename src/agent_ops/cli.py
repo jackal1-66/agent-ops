@@ -1,4 +1,4 @@
-"""Command line, see `agent-ops --help`."""
+"""Answer questions about Swiss electricity supply from the official documents."""
 
 import argparse
 import logging

@@ -222,7 +222,7 @@ def test_judge_failure_is_not_hidden() -> None:
 
 def test_report_and_sheet() -> None:
     questions = QuestionSet(reviewed=False, questions=(ASKED, UNANSWERABLE))
-    ranks = {"keyword": None, "vector": 2, "hybrid": 1, "hybrid_rerank": 1}
+    ranks = {"keyword": None, "vector": 2, "vector_rerank": 1, "hybrid": 1, "hybrid_rerank": 1}
     search = SearchRun.model_validate(
         {
             "reviewed": False,

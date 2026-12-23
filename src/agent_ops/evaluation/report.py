@@ -36,7 +36,9 @@ METRICS: dict[str, Metric] = {
 STEPS: tuple[tuple[str, Mode, Mode], ...] = (
     ("vector search added to keyword search", "hybrid", "keyword"),
     ("keyword search added to vector search", "hybrid", "vector"),
+    ("re-ranking added to vector search", "vector_rerank", "vector"),
     ("re-ranking added to both", "hybrid_rerank", "hybrid"),
+    ("keyword search added to vector search with re-ranking", "hybrid_rerank", "vector_rerank"),
     ("everything compared with vector search", "hybrid_rerank", "vector"),
 )
 

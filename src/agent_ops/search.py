@@ -10,8 +10,8 @@ from agent_ops.ingest import vector_literal
 from agent_ops.models import Embedder, Reranker, Vectors
 from agent_ops.passages import passage_input
 
-type Mode = Literal["keyword", "vector", "hybrid", "hybrid_rerank"]
-MODES: tuple[Mode, ...] = ("keyword", "vector", "hybrid", "hybrid_rerank")
+type Mode = Literal["keyword", "vector", "vector_rerank", "hybrid", "hybrid_rerank"]
+MODES: tuple[Mode, ...] = ("keyword", "vector", "vector_rerank", "hybrid", "hybrid_rerank")
 
 # Usual constants of BM25 and of reciprocal rank fusion, not tuned on our questions.
 BM25_K1 = 1.2
@@ -87,7 +87,8 @@ LIMIT %(limit)s
 """
 
 # <=> is the cosine distance, 0 for the same direction. The index can only be used if the
-# query sorts by exactly this expression.
+# query sorts by exactly this expression. With about 1200 chunks PostgreSQL still prefers to read
+# them all (12 ms, exact result); the index takes over when there are many more.
 VECTOR_SQL: LiteralString = """
 SELECT id, 1 - (embedding <=> %(vector)s::vector) AS score
 FROM chunks
@@ -154,17 +155,17 @@ class Searcher:
     ) -> list[Passage]:
         """The best passages, best first. Fewer than limit if little was found."""
         rankings: list[list[tuple[int, float]]] = []
-        if mode != "vector":
+        if mode in ("keyword", "hybrid", "hybrid_rerank"):
             rankings.append(keyword_search(conn, query, self._candidates))
         if mode != "keyword":
             vector = self._embedder.embed([query])[0]
             rankings.append(vector_search(conn, vector, self._candidates))
-        if mode in ("keyword", "vector"):
+        if len(rankings) == 1:
             ranked = rankings[0]
         else:
             ranked = fuse([[chunk_id for chunk_id, _ in ranking] for ranking in rankings])
         passages = load_passages(conn, ranked)
-        if mode == "hybrid_rerank":
+        if mode in ("vector_rerank", "hybrid_rerank"):
             passages = self._rerank(query, passages[: self._rerank_depth])
         return drop_translations(passages)[:limit]
 
