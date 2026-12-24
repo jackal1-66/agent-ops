@@ -89,7 +89,7 @@ questions:
       - directive-2025-5#n2
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-    reference: Energie, Netznutzung, Messung, Abgaben an Gemeinwesen und Netzzuschlag.
+    reference: Energie, Netznutzung, Messung, Abgaben an Gemeinwesen und Netzzuschlag, dazu kleinere Posten wie die Stromreserve.
   - id: q008
     lang: de
     question: Wie hoch ist der Netzzuschlag?
@@ -552,7 +552,7 @@ questions:
       - web-faq-basic-supply#wie-ist-die-kompetenzaufteilung-bei-zusammenschlussen-zum-eigenverbrauch-zev-und
       - web-faq-basic-supply#comment-se-repartissent-les-competences-en-matiere-de-regroupements-en-vue-de-la
       - faq-energy-strategy#n2.10
-    reference: Les tribunaux civils (relation interne).
+    reference: Les tribunaux civils (relation interne); pour un bail, les autorités de conciliation peuvent être saisies.
   - id: q061
     lang: fr
     question: Un groupe électrogène diesel donne-t-il droit à la reprise de l’électricité ?
@@ -616,7 +616,7 @@ questions:
       - stromvg#art_6
       - web-basic-supply-and-free-market#basic-supply-and-free-market
       - web-electricity-prices-and-tariffs#basic-supply-and-free-market
-    reference: No, only consumers above 100 MWh a year.
+    reference: No, only consumers with at least 100 MWh a year.
   - id: q068
     lang: en
     question: By when must 80 percent of the meters be smart meters?

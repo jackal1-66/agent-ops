@@ -59,10 +59,10 @@ Judged by another language model, Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M, no
 
 |  | share | count |
 | --- | --- | --- |
-| statements fully supported by their quotes | 84% [78%, 90%] | 107 of 127 |
+| statements fully supported by their quotes | 83% [77%, 90%] | 106 of 127 |
 | statements partly supported | 12% [7%, 17%] | 15 of 127 |
-| statements not supported | 4% [1%, 7%] | 5 of 127 |
-| answers correct | 57% [47%, 68%] | 43 of 75 |
-| answers incomplete | 32% [21%, 43%] | 24 of 75 |
+| statements not supported | 5% [2%, 9%] | 6 of 127 |
+| answers correct | 56% [44%, 67%] | 42 of 75 |
+| answers incomplete | 33% [23%, 44%] | 25 of 75 |
 | answers wrong | 11% [4%, 19%] | 8 of 75 |
 | planted errors noticed by the judge | 100% [88%, 100%]\* | 27 of 27 |
