@@ -57,7 +57,9 @@ class AskResponse(BaseModel):
     refusal_reason: RefusalReason | None
     answer: str
     citations: list[CitationOut]
+    # Without a literal quote, or with one that does not prove the statement.
     removed_statements: int
+    partly_proven_statements: int
     model: str
     retrieval_ms: int
     generation_ms: int
@@ -117,7 +119,8 @@ def to_response(request_id: int, answer: Answer) -> AskResponse:
             )
             for c in answer.citations
         ],
-        removed_statements=len(answer.removed),
+        removed_statements=len(answer.removed) + len(answer.unsupported),
+        partly_proven_statements=sum(not s.fully_proven for s in answer.statements),
         model=answer.model,
         retrieval_ms=answer.retrieval_ms,
         generation_ms=answer.generation_ms,

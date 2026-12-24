@@ -93,7 +93,7 @@ def answered(question: str, *statements: str) -> AnswerResult:
 
 def test_question_file_is_valid() -> None:
     questions = load_questions(QUESTIONS_FILE)
-    assert len(questions.questions) == 100
+    assert len(questions.questions) == 106
     assert {q.lang for q in questions.questions} == {"en"}
 
 

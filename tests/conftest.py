@@ -13,6 +13,7 @@ import psycopg
 import pytest
 from pydantic import BaseModel
 
+from agent_ops.answer import Support, SupportCheck
 from agent_ops.db import migrate
 from agent_ops.models import EMBEDDING_SIZE, Vectors
 from agent_ops.sources import Download, Source
@@ -89,18 +90,22 @@ class FakeReranker:
 
 
 class FakeLanguageModel:
-    """Returns a prepared object and remembers the prompts."""
+    """Returns a prepared object, and prepared verdicts on quotes, and remembers the prompts."""
 
     name = "fake"
 
-    def __init__(self, reply: BaseModel | Exception) -> None:
+    def __init__(self, reply: BaseModel | Exception, *verdicts: Support) -> None:
         self.reply = reply
+        self.verdicts = list(verdicts)
         self.prompts: list[tuple[str, str]] = []
 
     def generate[T: BaseModel](self, system: str, user: str, output: type[T]) -> T:
         self.prompts.append((system, user))
         if isinstance(self.reply, Exception):
             raise self.reply
+        if output is SupportCheck:
+            verdict = self.verdicts.pop(0) if self.verdicts else "full"
+            return output.model_validate({"verdict": verdict})
         assert isinstance(self.reply, output)
         return self.reply
 

@@ -25,7 +25,9 @@ prints the answer with numbered citations, and for each one the article, the quo
    an English question finds a German article. A second model then reads the question together with each candidate and sorts them again.
 3. **Answers**: the language model sees the best six passages and returns statements with literal quotes, in a fixed JSON form.
 4. **Check**: a statement stays only if one of its quotes is found word for word in the passage that it names. If none stays, the assistant refuses.
-   This proves that the source exists and says these words. It does not prove that the statement follows from them, so people should read the quote.
+   This proves that the source exists and says these words, not that the statement follows from them.
+5. **Proof**: the language model then judges each statement against its quotes alone. If they do not prove it, the statement is removed; if they prove only a part,
+   it is kept and marked "(only partly proven by the quote)". This catches wrong citations, but not all of them, so people should still read the quote.
 
 Everything runs on one machine. No question leaves it.
 
@@ -107,7 +109,7 @@ AGENT_OPS_TEST_MODELS=1 ./scripts/check.sh
 
 ## Evaluation
 
-`eval/questions.yaml` holds 100 questions in English, 20 of which the documents do not answer. **Several language models have checked them,
+`eval/questions.yaml` holds 106 questions in English, 20 of which the documents do not answer. **Several language models have checked them,
 no person has**, so this page quotes no scores; the estimates are in [results/evaluation.md](results/evaluation.md).
 
 ```bash
@@ -125,7 +127,8 @@ published without its consent. `results/` holds only numbers, verdicts and the i
 
 - It is not legal advice, and it knows only the 55 documents: no tariffs of single suppliers, no contracts, no cantonal rules.
 - Questions in German and French work too, but the evaluation only covers English ones.
-- A literal quote can still be misread. The language model sometimes picks a true sentence that answers a neighbouring question.
+- A literal quote can still be misread. The language model sometimes picks a true sentence that answers a neighbouring question, and step 5 overlooks some of these cases:
+  it is the same model that wrote the answer.
 - Questions are stored with their answers in the table `requests`. Delete them according to your own rules on data protection.
 
 Parts of this project were developed with the help of LLMs, including Claude Opus 5.6 and Claude Sonnet 5.6.

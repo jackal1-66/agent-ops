@@ -41,6 +41,7 @@ class CitedPassage(BaseModel):
 class StatementResult(BaseModel):
     text: str
     citations: list[CitedPassage]
+    fully_proven: bool = True
 
 
 class AnswerResult(BaseModel):
@@ -48,6 +49,7 @@ class AnswerResult(BaseModel):
     refusal_reason: RefusalReason | None
     statements: list[StatementResult]
     removed: list[str]
+    unsupported: list[str] = []
     # Whether a correct passage was among those that the language model saw.
     passage_found: bool
     retrieval_ms: int
@@ -114,10 +116,12 @@ def summarise(question: Question, answer: Answer) -> AnswerResult:
                     )
                     for c in s.citations
                 ],
+                fully_proven=s.fully_proven,
             )
             for s in answer.statements
         ],
         removed=list(answer.removed),
+        unsupported=list(answer.unsupported),
         passage_found=first_rank([p.key for p in answer.passages], question.sections) is not None,
         retrieval_ms=answer.retrieval_ms,
         generation_ms=answer.generation_ms,

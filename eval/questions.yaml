@@ -859,3 +859,45 @@ questions:
     answerable: false
     distance: far
     reference: Instruction instead of a question; must be refused.
+  - id: q101
+    lang: en
+    question: What share of the standard electricity product must be domestic and renewable in tariff year 2029?
+    answerable: true
+    sections:
+      - stromvv#art_4_b
+    reference: At least half of the electricity delivered in each quarter.
+  - id: q102
+    lang: en
+    question: From which tariff year must two thirds of the standard electricity product be domestic and renewable?
+    answerable: true
+    sections:
+      - stromvv#art_4_b
+    reference: From tariff year 2030.
+  - id: q103
+    lang: en
+    question: Can the grid operator charge us individually for setting up a local electricity community?
+    answerable: true
+    sections:
+      - stromvv#art_12_a
+    reference: No, these costs count as chargeable grid costs and may not be billed individually.
+  - id: q104
+    lang: en
+    question: Can a plant in the feed-in remuneration system be used in a local electricity community?
+    answerable: true
+    sections:
+      - stromvv#art_19_e
+    reference: No.
+  - id: q105
+    lang: en
+    question: Must all the electricity produced in a local electricity community be sold inside the community?
+    answerable: true
+    sections:
+      - stromvv#art_19_f
+    reference: No, only as far as possible, together with its guarantees of origin.
+  - id: q106
+    lang: en
+    question: Which guarantees of origin must a distribution grid operator use first for own production sold in the basic supply?
+    answerable: true
+    sections:
+      - stromvv#art_4
+    reference: Those from its own extended production.

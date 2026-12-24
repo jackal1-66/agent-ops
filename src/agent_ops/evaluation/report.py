@@ -6,7 +6,8 @@ import math
 import statistics
 from collections.abc import Callable, Sequence
 
-from agent_ops.evaluation.judge import Correctness, JudgeRun, Support
+from agent_ops.answer import Support
+from agent_ops.evaluation.judge import Correctness, JudgeRun
 from agent_ops.evaluation.questions import Question, QuestionSet
 from agent_ops.evaluation.runs import AnswerRun, SearchRun
 from agent_ops.evaluation.statistics import (
@@ -139,7 +140,18 @@ def answer_tables(run: AnswerRun, questions: Sequence[Question]) -> str:
         ),
         share(
             "statements removed because no quote was verbatim",
-            [[False] * len(r.statements) + [True] * len(r.removed) for r in run.results],
+            [
+                [False] * (len(r.statements) + len(r.unsupported)) + [True] * len(r.removed)
+                for r in run.results
+            ],
+        ),
+        share(
+            "statements removed because the quote does not prove them",
+            [[False] * len(r.statements) + [True] * len(r.unsupported) for r in run.results],
+        ),
+        share(
+            "statements marked as only partly proven",
+            [[not s.fully_proven for s in r.statements] for r in run.results],
         ),
     ]
     search_ms = [r.retrieval_ms / 1000 for r in run.results]
@@ -229,7 +241,8 @@ def write_public_table(
     writer.writerow(
         ["id", "lang", "answerable", "distance"]
         + [f"rank_{mode}" for mode in MODES]
-        + ["passage_found", "refusal_reason", "statements", "statements_removed", "sections_cited"]
+        + ["passage_found", "refusal_reason", "statements", "statements_removed"]
+        + ["statements_partly_proven", "sections_cited"]
         + ["judge_correct", "judge_support", "planted_errors", "search_ms", "model_ms"]
     )
     for q in questions.questions:
@@ -238,7 +251,8 @@ def write_public_table(
         writer.writerow(
             [q.id, q.lang, q.answerable, q.distance or ""]
             + [ranks[q.id][mode] or "" if q.id in ranks else "" for mode in MODES]
-            + [r.passage_found, r.refusal_reason or "", len(r.statements), len(r.removed)]
+            + [r.passage_found, r.refusal_reason or "", len(r.statements)]
+            + [len(r.removed) + len(r.unsupported), sum(not s.fully_proven for s in r.statements)]
             + [" ".join(cited)]
             + [verdict.correctness.verdict if verdict and verdict.correctness else ""]
             + [" ".join(v.verdict for v in verdict.support) if verdict else ""]

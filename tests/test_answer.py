@@ -4,10 +4,12 @@ import pytest
 
 from agent_ops.answer import (
     REFUSALS,
+    SUPPORT_RULES,
     Assistant,
     Draft,
     DraftCitation,
     DraftStatement,
+    Support,
     build_prompt,
     check,
     is_verbatim,
@@ -85,8 +87,10 @@ def test_the_prompt_numbers_the_passages() -> None:
     assert prompt.endswith("Question: Wie lange?")
 
 
-def answer_with(reply: Draft, passages: list[Passage]) -> tuple[Any, FakeLanguageModel]:
-    model = FakeLanguageModel(reply)
+def answer_with(
+    reply: Draft, passages: list[Passage], *verdicts: Support
+) -> tuple[Any, FakeLanguageModel]:
+    model = FakeLanguageModel(reply, *verdicts)
     assistant = Assistant(FixedSearcher(passages), model)
     connection: Any = None
     return assistant.answer(connection, "Wie lange ist die Frist?"), model
@@ -118,3 +122,23 @@ def test_refusals(reply: Draft, passages: list[Passage], reason: str) -> None:
     assert answer.text == REFUSALS["de"]
     assert answer.citations == []
     assert len(model.prompts) == (1 if passages else 0)
+
+
+def test_quotes_that_prove_nothing_are_removed_and_weak_ones_marked() -> None:
+    reply = draft(
+        ("Dreissig Tage.", 1, QUOTE), ("Neunzig.", 1, QUOTE), ("Immer neunzig.", 1, QUOTE)
+    )
+    answer, model = answer_with(reply, [PASSAGE], "none", "full", "partial")
+    assert answer.text == "Neunzig. [1] Immer neunzig. [2] (durch das Zitat nur teilweise belegt)"
+    assert answer.unsupported == ("Dreissig Tage.",)
+    assert answer.removed == ()
+    system, prompt = model.prompts[1]
+    assert system == SUPPORT_RULES
+    assert prompt == f"Statement: Dreissig Tage.\n\nQuotes:\n\nTestG, Art. 1: Frist\n«{QUOTE}»"
+
+
+def test_an_answer_without_any_proven_statement_is_a_refusal() -> None:
+    answer, _ = answer_with(draft(("Dreissig Tage.", 1, QUOTE)), [PASSAGE], "none")
+    assert answer.refusal_reason == "no_valid_citation"
+    assert answer.text == REFUSALS["de"]
+    assert answer.unsupported == ("Dreissig Tage.",)

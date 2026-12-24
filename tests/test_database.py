@@ -100,6 +100,7 @@ def test_citations_survive_a_new_ingestion(conn: Conn) -> None:
         statements=(Statement("Neunzig Tage.", (citation,)),),
         refusal_reason=None,
         removed=(),
+        unsupported=(),
         passages=tuple(passages),
         model="fake",
         retrieval_ms=1,

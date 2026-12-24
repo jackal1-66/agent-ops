@@ -10,20 +10,12 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from agent_ops.answer import SUPPORT_RULES, Support, support_prompt
 from agent_ops.evaluation.questions import Question
 from agent_ops.evaluation.runs import AnswerResult, StatementResult
 from agent_ops.llm import LanguageModel
 
-SUPPORT_PROMPT = """\
-You check citations. You get a statement and the quotes that are meant to prove it, each with the \
-title of the source. Statement and quotes can be in different languages.
-
-Decide only from the quotes and titles, not from your own knowledge:
-- "full": the quotes prove everything the statement says.
-- "partial": the quotes prove a part, but the statement says more than they do.
-- "none": the quotes do not prove the statement or contradict it.
-Compare numbers, dates, units and conditions exactly. First give a reason in one sentence.\
-"""
+SUPPORT_PROMPT = f"{SUPPORT_RULES} First give a reason in one sentence."
 
 CORRECT_PROMPT = """\
 You grade answers to questions about Swiss electricity supply. You get the question, the expected \
@@ -36,7 +28,6 @@ details are fine if they do not contradict it.
 Compare numbers, dates and units exactly. First give a reason in one sentence.\
 """
 
-type Support = Literal["full", "partial", "none"]
 type Correctness = Literal["correct", "incomplete", "wrong"]
 
 
@@ -75,10 +66,8 @@ class JudgeRun(BaseModel):
 
 
 def judge_support(model: LanguageModel, statement: StatementResult) -> SupportVerdict:
-    quotes = "\n\n".join(f"{c.context}\n«{c.quote}»" for c in statement.citations)
-    return model.generate(
-        SUPPORT_PROMPT, f"Statement: {statement.text}\n\nQuotes:\n\n{quotes}", SupportVerdict
-    )
+    prompt = support_prompt(statement.text, [(c.context, c.quote) for c in statement.citations])
+    return model.generate(SUPPORT_PROMPT, prompt, SupportVerdict)
 
 
 def judge_answers(
