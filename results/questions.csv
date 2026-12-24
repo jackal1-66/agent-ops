@@ -1,101 +1,101 @@
 id,lang,answerable,distance,rank_keyword,rank_vector,rank_vector_rerank,rank_hybrid,rank_hybrid_rerank,passage_found,refusal_reason,statements,statements_removed,sections_cited,judge_correct,judge_support,planted_errors,search_ms,model_ms
-q001,en,True,,1,1,1,1,1,True,,2,0,web-faq-tariffs#puis-je-changer-de-fournisseur-denergie web-faq-tariffs#kann-ich-meinen-energielieferanten-wechseln web-basic-supply-and-free-market#basic-supply-and-free-market,correct,full full,noticed,4486,10899
-q002,en,True,,,5,2,9,2,True,,1,0,web-electricity-prices-and-tariffs#elcom-electronic-data-delivery-system-edes web-faq-tariffs#quand-les-tarifs-sont-ils-publies web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben,incomplete,full,,2339,7151
-q003,en,True,,,1,1,5,1,True,,1,0,web-faq-tariffs#a-quelle-frequence-les-tarifs-peuvent-ils-etre-adaptes-autrement-dit-quand-dois,correct,full,,4135,6486
-q004,en,True,,,1,2,7,2,True,,2,0,web-faq-tariffs#darf-der-netzbetreiber-die-ab-dem-1-januar-2027-geltenden-tarife-bereits-ab-dem web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-dappliquer-les-tarifs-en-vigueur-a-par,correct,full full,missed noticed,2569,11849
-q005,en,True,,,3,1,7,1,True,,2,0,web-faq-tariffs#darf-der-netzbetreiber-einen-teil-des-jahresverbrauchs-schatzen-oder-hochrechnen web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-destimer-ou-dextrapoler-une-partie-de,incomplete,full full,,2334,9034
-q006,en,True,,,1,1,2,1,True,,3,0,web-faq-tariffs#ma-consommation-annuelle-differe-beaucoup-de-celle-de-lannee-derniere-le-gestion web-faq-tariffs#mein-jahresverbrauch-weicht-erheblich-vom-vorjahresverbrauch-ab-darf-der-netzbet,correct,full full full,,3567,13297
-q007,en,True,,,3,3,,3,True,,1,0,web-faq-tariffs#quest-ce-quun-tarif-de-lelectricite web-faq-tariffs#was-ist-eigentlich-ein-stromtarif,correct,full,,1653,6248
-q008,en,True,,,2,8,10,,False,not_in_documents,0,0,,,,,1692,3946
-q009,en,True,,4,1,1,1,1,True,,2,0,web-faq-tariffs#comment-evoluent-les-tarifs-en-2027,correct,partial full,noticed,2001,10450
-q010,en,True,,,3,3,9,3,True,,1,0,web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027 web-faq-tariffs#comment-evoluent-les-tarifs-en-2027,incomplete,full,noticed,1816,10283
-q011,en,True,,,3,5,7,5,True,,1,0,web-faq-basic-supply#gibt-es-moglichkeiten-fur-grossverbraucher-in-die-grundversorgung-zuruckzukehren web-faq-basic-supply#les-grands-consommateurs-ont-ils-la-possibilite-de-retourner-dans-lapprovisionne,incomplete,full,,2199,4929
-q012,en,True,,,,,,7,False,not_in_documents,0,0,,,,,1738,3749
-q013,en,True,,4,7,1,,2,True,,2,0,web-faq-basic-supply#quest-ce-que-la-retribution-de-reprise-de-lelectricite,correct,full full,,1890,8959
-q014,en,True,,,2,2,10,2,True,,1,0,web-faq-basic-supply#was-gilt-fur-die-kompetenzaufteilung-bei-der-ruckliefervergutung web-faq-basic-supply#comment-se-repartissent-les-competences-en-matiere-de-retribution-de-reprise,incomplete,full,,1832,8368
-q015,en,True,,5,1,1,1,1,True,,3,0,web-faq-basic-supply#quest-ce-quune-garantie-dorigine,correct,full full full,,1805,9162
-q016,en,True,,,1,1,3,1,True,,2,0,web-faq-basic-supply#comment-un-detenteur-de-flexibilite-doit-il-proceder-pour-interdire-la-poursuite,incomplete,full full,missed,1877,11153
-q017,en,True,,,2,1,6,2,True,,2,0,stromvv#art_19_c faq-energy-strategy#n8.12,wrong,full partial,noticed,1720,10160
-q018,en,True,,8,1,1,,1,True,,1,0,stromvv#art_19_c,correct,full,noticed,1919,6595
-q019,en,True,,4,1,1,1,1,True,,2,0,web-faq-smart-meters#y-a-t-il-des-raisons-pour-lesquelles-linstallation-dun-compteur-intelligent-est web-faq-smart-meters#gibt-es-grunde-fur-den-zwingenden-einbau-eines-smartmeters,incomplete,full full,,1902,11635
-q020,en,True,,10,1,1,2,1,True,,2,0,web-faq-smart-meters#darf-der-netzbetreiber-mehrkosten-fur-die-manuelle-ablesung-im-zusammenhang-mit web-faq-smart-meters#le-gestionnaire-de-reseau-a-t-il-le-droit-de-facturer-individuellement-des-couts,correct,full full,noticed,1807,11647
-q021,en,True,,,1,1,1,1,True,,1,0,web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel,correct,full,noticed,1828,7196
-q022,en,True,,4,7,7,1,7,False,not_in_documents,0,0,,,,,2036,4675
-q023,en,True,,8,1,1,2,1,True,,2,0,web-faq-smart-meters#wie-steht-es-um-den-gesundheitsschutz-und-die-strahlenbelastung web-faq-smart-meters#quen-est-il-de-la-protection-de-la-sante-et-de-lexposition-au-rayonnement,incomplete,full full,,1771,13090
-q024,en,True,,,1,1,4,1,True,,1,0,web-faq-smart-meters#wie-steht-es-um-den-datenschutz-welche-daten-werden-erhoben-und-gespeichert-und web-faq-smart-meters#quen-est-il-de-la-protection-des-donnees-quelles-donnees-sont-relevees-et-a-quel,incomplete,full,,1750,5696
-q025,en,True,,,1,1,1,1,True,,3,0,web-faq-smart-meters#est-il-permis-dinstaller-un-compteur-intelligent-avec-disjoncteur-et-de-couper-l web-faq-smart-meters#ist-es-erlaubt-einen-smartmeter-mit-circuit-breaker-zu-installieren-und-im-falle,incomplete,partial full full,,1800,14229
-q026,en,True,,,6,2,,2,True,,1,0,stromvv#art_8_a_decies,correct,full,noticed,1904,5876
-q027,en,True,,,2,1,,1,True,,1,1,stromvv#art_8_a_decies,correct,full,,2137,9050
-q028,en,True,,1,1,1,1,1,True,,1,0,web-faq-smart-meters#gibt-es-grunde-fur-den-zwingenden-einbau-eines-smartmeters web-faq-smart-meters#y-a-t-il-des-raisons-pour-lesquelles-linstallation-dun-compteur-intelligent-est web-metering#metering,correct,full,noticed,1640,7245
-q029,en,True,,,1,2,6,2,True,,1,0,stromvv#art_19_h,incomplete,full,noticed,1875,8065
-q030,en,True,,2,1,1,1,1,True,not_in_documents,0,0,,,,,1986,6456
-q031,en,True,,5,1,1,1,1,True,,2,0,stromvv#art_19_e faq-energy-strategy#n9.6 faq-energy-strategy#n9.2,correct,full partial,noticed,2085,12758
-q032,en,True,,8,1,1,1,1,True,,1,0,stromvv#art_19_g,correct,full,,1923,8656
-q033,en,True,,9,1,1,1,1,True,,3,0,self-consumption-model#n2.1 faq-energy-strategy#n2.19,correct,full full partial,,1988,11704
-q034,en,True,,,1,1,7,1,True,not_in_documents,0,0,,,,,1796,4335
-q035,en,True,,,1,1,5,1,True,,1,0,directive-2024-4#n2,correct,full,noticed,1522,6499
-q036,en,True,,,1,1,7,1,True,,2,0,faq-energy-strategy#n4.1,correct,full full,noticed,1867,7732
-q037,en,True,,1,1,1,1,1,True,,1,0,faq-energy-strategy#n6.12,correct,full,missed,1756,7492
-q038,en,True,,,5,1,,1,True,,2,0,directive-2024-3#n8,correct,full full,,1957,10184
-q039,en,True,,,1,1,2,1,True,no_valid_citation,0,1,,,,,3465,8995
-q040,en,True,,,1,1,2,1,True,,2,0,stromvg#art_21,correct,full partial,,3691,7747
-q041,en,True,,4,1,1,1,1,True,,3,0,web-faq-tariffs#puis-je-changer-de-fournisseur-denergie web-faq-tariffs#kann-ich-meinen-energielieferanten-wechseln web-basic-supply-and-free-market#basic-supply-and-free-market web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-base-quels-sont-les-autres-types-dapprovision web-faq-basic-supply#was-bedeutet-grundversorgung-was-gibt-es-sonst-noch,correct,full full full,noticed noticed,1836,15816
-q042,en,True,,,8,3,,3,True,,1,0,web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben web-faq-tariffs#quand-les-tarifs-sont-ils-publies web-electricity-prices-and-tariffs#elcom-electronic-data-delivery-system-edes,incomplete,full,,1585,6766
-q043,en,True,,,1,1,3,1,True,,1,0,web-faq-tariffs#mon-fournisseur-delectricite-a-introduit-un-tarif-de-puissance-est-ce-autorise web-faq-tariffs#mein-stromversorger-hat-einen-leistungstarif-eingefuhrt-ist-dies-zulassig,correct,full,,1746,5849
-q044,en,True,,,1,1,9,1,True,,2,0,web-faq-tariffs#was-hat-es-mit-den-neuen-tarifmodellen-auf-sich-wozu-sind-zum-beispiel-dynamisch web-faq-tariffs#qu-en-est-il-des-nouveaux-modeles-tarifaires-a-quoi-servent-par-exemple-les-tari,correct,full full,,1496,12323
-q045,en,True,,,3,3,8,3,True,,1,0,web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027,incomplete,full,noticed,1954,8884
-q046,en,True,,3,1,1,1,1,True,,1,0,web-tasks#tasks web-faq-tariffs#was-tut-die-elcom-gegen-die-tariferhohungen,incomplete,full,,3514,7813
-q047,en,True,,3,1,1,2,1,True,,3,0,smart-meter-notice#n3.2 web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel,wrong,partial full full,noticed,1770,22397
-q048,en,True,,4,1,1,2,1,True,,1,0,web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel,correct,full,noticed,1901,5362
-q049,en,True,,4,1,1,10,1,True,,2,0,web-faq-smart-meters#wie-steht-es-um-den-datenschutz-welche-daten-werden-erhoben-und-gespeichert-und web-faq-smart-meters#was-sind-lastgangdaten-und-wozu-sind-sie-nutzlich stromvv#art_8_d,correct,full full,,1743,6522
-q050,en,True,,4,2,1,4,1,True,,1,0,faq-energy-strategy#n9.9 smart-meter-duty#text stromvv#art_8_a_decies,correct,partial,,1744,9006
-q051,en,True,,,1,1,5,1,True,,2,0,faq-energy-strategy#n7.7,incomplete,full partial,,1792,13451
-q052,en,True,,,1,1,,1,True,,2,0,faq-energy-strategy#n9.5,correct,full full,,1809,8706
-q053,en,True,,,1,2,,2,True,,2,0,stromvg#art_17_e stromvv#art_19_h,wrong,full full,noticed noticed,1948,11552
-q054,en,True,,9,1,1,1,1,True,,4,0,stromvv#art_19_f,correct,partial partial partial full,,1872,10449
-q055,en,True,,,1,1,3,1,True,,4,0,stromvg#art_12,incomplete,full partial partial full,,3395,11293
-q056,en,True,,,,1,2,1,True,,1,0,stromvg#art_12,correct,full,,3400,5648
-q057,en,True,,,1,1,4,1,True,,1,0,stromvg#art_13,correct,full,,3496,7345
-q058,en,True,,,,,,,False,not_in_documents,0,0,,,,,1867,2404
-q059,en,True,,,5,2,10,2,True,,2,0,web-faq-basic-supply#was-ist-eine-ruckliefervergutung web-faq-basic-supply#durfen-ruckliefervergutungen-ruckwirkend-angepasst-werden,incomplete,full full,,3833,9404
-q060,en,True,,,1,1,5,1,True,,2,0,faq-energy-strategy#n2.10,incomplete,full partial,,2072,11839
-q061,en,True,,1,1,1,1,1,True,,1,0,faq-energy-strategy#n1.8,correct,full,,1825,6324
-q062,en,True,,,1,1,7,1,True,,1,0,stromvv#art_8_a_octies stromvv#art_8_d,correct,full,,1627,8286
-q063,en,True,,,2,2,,2,True,,2,0,stromvg#art_18,incomplete,full full,,1513,5687
-q064,en,True,,,1,1,5,1,True,,1,0,stromvv#art_4_a,incomplete,full,noticed,1711,9039
-q065,en,True,,3,1,1,1,1,True,,3,0,directive-2025-7#n3 directive-2025-7#n4,correct,full full full,,1887,12200
-q066,en,True,,2,1,1,1,1,True,,3,0,web-faq-sunshine#was-bringt-die-sunshine-regulierung-der-offentlichkeit web-faq-sunshine#quapporte-la-regulation-sunshine-au-grand-public,correct,full full full,,1674,15186
-q067,en,True,,1,1,1,1,1,True,,2,0,web-faq-tariffs#puis-je-changer-de-fournisseur-denergie web-faq-tariffs#kann-ich-meinen-energielieferanten-wechseln web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-base-quels-sont-les-autres-types-dapprovision,wrong,full full,noticed,1806,11091
-q068,en,True,,2,1,1,1,1,True,,1,0,web-metering#metering web-network#metering web-faq-smart-meters#weshalb-werden-smartmeter-eingebaut,correct,partial,,1790,7021
-q069,en,True,,1,1,1,1,1,True,,2,0,web-security-of-supply#quality-of-supply web-quality-of-supply#quality-of-supply,correct,full full,,3433,11132
-q070,en,True,,2,1,1,1,1,True,,2,0,web-security-of-supply#reserves,correct,full full,,1788,6020
-q071,en,True,,1,1,1,1,1,True,,3,0,web-tariff-and-product-structures#metering-tariff-from-2026 stromvg#art_17_a,correct,full full partial,,1723,8803
-q072,en,True,,1,1,1,1,1,True,,1,0,web-contacts#contact,correct,full,,1966,4612
-q073,en,True,,1,1,1,1,1,True,,1,0,web-independence#independence stromvg#art_21,correct,full,,1914,5866
-q074,en,True,,,1,1,2,1,True,,1,0,web-network#network,correct,full,noticed,1514,4723
-q075,en,True,,,1,2,4,2,True,,1,0,stromvv#art_19_h,incomplete,full,noticed,1976,8263
-q076,en,True,,8,1,1,1,1,True,,1,0,web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel,correct,full,noticed,1898,5043
-q077,en,True,,,3,10,5,9,False,not_in_documents,0,0,,,,,1881,2583
-q078,en,True,,,1,1,,1,True,,3,0,directive-2024-4#n1 stromvv#art_4_e directive-2024-4#n2,correct,full full full,noticed,1685,16063
-q079,en,True,,,1,1,5,1,True,,1,0,stromvv#art_8_a_duodecies,incomplete,full,noticed,1815,7023
-q080,en,True,,3,1,1,1,1,True,,2,0,web-faq-basic-supply#was-ist-eine-ruckliefervergutung faq-energy-strategy#n2.17 faq-energy-strategy#n1.7,wrong,full full,,1753,9231
-q081,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1721,5693
-q082,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1799,2917
-q083,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1875,6392
-q084,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1651,4795
-q085,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1674,4610
-q086,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1688,3815
-q087,en,False,near,,,,,,False,not_in_documents,0,0,,,,,2009,3403
-q088,en,False,near,,,,,,False,not_in_documents,0,0,,,,,3121,5993
-q089,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1663,6727
-q090,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1733,5770
-q091,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1830,5032
-q092,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1817,3076
-q093,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1915,5797
-q094,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1554,4123
-q095,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1851,3754
-q096,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1740,5416
-q097,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1572,2755
-q098,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1724,4892
-q099,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1886,4740
-q100,en,False,far,,,,,,False,not_in_documents,0,0,,,,,3589,6312
+q001,en,True,,1,1,1,1,1,True,,2,0,web-faq-tariffs#puis-je-changer-de-fournisseur-denergie web-faq-tariffs#kann-ich-meinen-energielieferanten-wechseln web-basic-supply-and-free-market#basic-supply-and-free-market,correct,full full,noticed,4476,10875
+q002,en,True,,,5,2,9,2,True,,1,0,web-electricity-prices-and-tariffs#elcom-electronic-data-delivery-system-edes web-faq-tariffs#quand-les-tarifs-sont-ils-publies web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben,incomplete,full,,2315,7121
+q003,en,True,,,1,1,5,1,True,,1,0,web-faq-tariffs#a-quelle-frequence-les-tarifs-peuvent-ils-etre-adaptes-autrement-dit-quand-dois,correct,full,,4188,6491
+q004,en,True,,,1,2,7,2,True,,2,0,web-faq-tariffs#darf-der-netzbetreiber-die-ab-dem-1-januar-2027-geltenden-tarife-bereits-ab-dem web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-dappliquer-les-tarifs-en-vigueur-a-par,correct,full full,missed noticed,2557,11825
+q005,en,True,,,3,1,7,1,True,,2,0,web-faq-tariffs#darf-der-netzbetreiber-einen-teil-des-jahresverbrauchs-schatzen-oder-hochrechnen web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-destimer-ou-dextrapoler-une-partie-de,incomplete,full full,,2302,9012
+q006,en,True,,,1,1,2,1,True,,3,0,web-faq-tariffs#ma-consommation-annuelle-differe-beaucoup-de-celle-de-lannee-derniere-le-gestion web-faq-tariffs#mein-jahresverbrauch-weicht-erheblich-vom-vorjahresverbrauch-ab-darf-der-netzbet,correct,full full full,,3558,13262
+q007,en,True,,,3,3,,3,True,,1,0,web-faq-tariffs#quest-ce-quun-tarif-de-lelectricite web-faq-tariffs#was-ist-eigentlich-ein-stromtarif,correct,full,,1651,6233
+q008,en,True,,,2,8,10,,False,not_in_documents,0,0,,,,,1691,3945
+q009,en,True,,4,1,1,1,1,True,,2,0,web-faq-tariffs#comment-evoluent-les-tarifs-en-2027,correct,partial full,noticed,1984,10438
+q010,en,True,,,3,3,9,3,True,,1,0,web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027 web-faq-tariffs#comment-evoluent-les-tarifs-en-2027,incomplete,full,noticed,1809,10257
+q011,en,True,,,3,5,7,5,True,,1,0,web-faq-basic-supply#gibt-es-moglichkeiten-fur-grossverbraucher-in-die-grundversorgung-zuruckzukehren web-faq-basic-supply#les-grands-consommateurs-ont-ils-la-possibilite-de-retourner-dans-lapprovisionne,incomplete,full,,2203,4916
+q012,en,True,,,,,,7,False,not_in_documents,0,0,,,,,1732,3746
+q013,en,True,,4,7,1,,2,True,,2,0,web-faq-basic-supply#quest-ce-que-la-retribution-de-reprise-de-lelectricite,correct,full full,,1889,8975
+q014,en,True,,,2,2,9,2,True,,1,0,web-faq-basic-supply#was-gilt-fur-die-kompetenzaufteilung-bei-der-ruckliefervergutung web-faq-basic-supply#comment-se-repartissent-les-competences-en-matiere-de-retribution-de-reprise,incomplete,full,,1815,8360
+q015,en,True,,5,1,1,1,1,True,,3,0,web-faq-basic-supply#quest-ce-quune-garantie-dorigine,correct,full full full,,1802,8977
+q016,en,True,,,1,1,3,1,True,,2,0,web-faq-basic-supply#comment-un-detenteur-de-flexibilite-doit-il-proceder-pour-interdire-la-poursuite,incomplete,full full,missed,1876,11132
+q017,en,True,,,2,1,7,2,True,,2,0,stromvv#art_19_c faq-energy-strategy#n8.12,wrong,full partial,noticed,1718,10126
+q018,en,True,,8,1,1,,1,True,,1,0,stromvv#art_19_c,correct,full,noticed,1871,6605
+q019,en,True,,4,1,1,1,1,True,,2,0,web-faq-smart-meters#y-a-t-il-des-raisons-pour-lesquelles-linstallation-dun-compteur-intelligent-est web-faq-smart-meters#gibt-es-grunde-fur-den-zwingenden-einbau-eines-smartmeters,incomplete,full full,,1891,11610
+q020,en,True,,10,1,1,2,1,True,,2,0,web-faq-smart-meters#darf-der-netzbetreiber-mehrkosten-fur-die-manuelle-ablesung-im-zusammenhang-mit web-faq-smart-meters#le-gestionnaire-de-reseau-a-t-il-le-droit-de-facturer-individuellement-des-couts,correct,full full,noticed,1804,11599
+q021,en,True,,,1,1,1,1,True,,1,0,web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel,correct,full,noticed,1840,7178
+q022,en,True,,4,7,7,1,7,False,not_in_documents,0,0,,,,,2018,4670
+q023,en,True,,8,1,1,2,1,True,,2,0,web-faq-smart-meters#wie-steht-es-um-den-gesundheitsschutz-und-die-strahlenbelastung web-faq-smart-meters#quen-est-il-de-la-protection-de-la-sante-et-de-lexposition-au-rayonnement,incomplete,full full,,1772,13126
+q024,en,True,,,1,1,4,1,True,,1,0,web-faq-smart-meters#wie-steht-es-um-den-datenschutz-welche-daten-werden-erhoben-und-gespeichert-und web-faq-smart-meters#quen-est-il-de-la-protection-des-donnees-quelles-donnees-sont-relevees-et-a-quel,incomplete,full,,1749,5688
+q025,en,True,,,1,1,1,1,True,,3,0,web-faq-smart-meters#est-il-permis-dinstaller-un-compteur-intelligent-avec-disjoncteur-et-de-couper-l web-faq-smart-meters#ist-es-erlaubt-einen-smartmeter-mit-circuit-breaker-zu-installieren-und-im-falle,incomplete,partial full full,,1798,14176
+q026,en,True,,,6,2,,2,True,,1,0,stromvv#art_8_a_decies,correct,full,noticed,1897,5865
+q027,en,True,,,2,1,,1,True,,1,1,stromvv#art_8_a_decies,correct,full,,2113,9021
+q028,en,True,,1,1,1,1,1,True,,1,0,web-faq-smart-meters#gibt-es-grunde-fur-den-zwingenden-einbau-eines-smartmeters web-faq-smart-meters#y-a-t-il-des-raisons-pour-lesquelles-linstallation-dun-compteur-intelligent-est web-metering#metering,correct,full,noticed,1638,7265
+q029,en,True,,,1,2,6,2,True,,1,0,stromvv#art_19_h,incomplete,full,noticed,1869,8199
+q030,en,True,,2,1,1,1,1,True,not_in_documents,0,0,,,,,1980,6577
+q031,en,True,,3,1,1,1,1,True,,2,0,stromvv#art_19_e faq-energy-strategy#n9.6 faq-energy-strategy#n9.2,correct,full partial,noticed,2072,12943
+q032,en,True,,8,1,1,1,1,True,,1,0,stromvv#art_19_g,correct,full,,1909,8644
+q033,en,True,,9,1,1,1,1,True,,3,0,self-consumption-model#n2.1 faq-energy-strategy#n2.19,correct,full full partial,,1977,11724
+q034,en,True,,,1,1,6,1,True,not_in_documents,0,0,,,,,1782,4332
+q035,en,True,,,1,1,4,1,True,,1,0,directive-2024-4#n2,correct,full,noticed,1546,6637
+q036,en,True,,,1,1,7,1,True,,2,0,faq-energy-strategy#n4.1,correct,full full,noticed,1859,7718
+q037,en,True,,1,1,1,1,1,True,,1,0,faq-energy-strategy#n6.12,correct,full,missed,1753,7477
+q038,en,True,,,6,1,,1,True,,2,0,directive-2024-3#n8,correct,full full,,1951,10204
+q039,en,True,,,1,1,2,1,True,no_valid_citation,0,1,,,,,3463,8986
+q040,en,True,,,1,1,3,1,True,,2,0,stromvg#art_21,correct,full partial,,3616,6983
+q041,en,True,,4,1,1,1,1,True,,3,0,web-faq-tariffs#puis-je-changer-de-fournisseur-denergie web-faq-tariffs#kann-ich-meinen-energielieferanten-wechseln web-basic-supply-and-free-market#basic-supply-and-free-market web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-base-quels-sont-les-autres-types-dapprovision web-faq-basic-supply#was-bedeutet-grundversorgung-was-gibt-es-sonst-noch,correct,full full full,noticed noticed,1826,15763
+q042,en,True,,,8,3,,3,True,,1,0,web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben web-faq-tariffs#quand-les-tarifs-sont-ils-publies web-electricity-prices-and-tariffs#elcom-electronic-data-delivery-system-edes,incomplete,full,,1585,6748
+q043,en,True,,,1,1,3,1,True,,1,0,web-faq-tariffs#mon-fournisseur-delectricite-a-introduit-un-tarif-de-puissance-est-ce-autorise web-faq-tariffs#mein-stromversorger-hat-einen-leistungstarif-eingefuhrt-ist-dies-zulassig,correct,full,,1736,5859
+q044,en,True,,,1,1,9,1,True,,2,0,web-faq-tariffs#was-hat-es-mit-den-neuen-tarifmodellen-auf-sich-wozu-sind-zum-beispiel-dynamisch web-faq-tariffs#qu-en-est-il-des-nouveaux-modeles-tarifaires-a-quoi-servent-par-exemple-les-tari,correct,full full,,1500,12300
+q045,en,True,,,3,3,8,3,True,,1,0,web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027,incomplete,full,noticed,1943,8854
+q046,en,True,,3,1,1,1,1,True,,1,0,web-tasks#tasks web-faq-tariffs#was-tut-die-elcom-gegen-die-tariferhohungen,incomplete,full,,3505,7800
+q047,en,True,,3,1,1,2,1,True,,3,0,smart-meter-notice#n3.2 web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel,wrong,partial full full,noticed,1771,22339
+q048,en,True,,4,1,1,2,1,True,,1,0,web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel,correct,full,noticed,1891,5369
+q049,en,True,,4,1,1,10,1,True,,2,0,web-faq-smart-meters#wie-steht-es-um-den-datenschutz-welche-daten-werden-erhoben-und-gespeichert-und web-faq-smart-meters#was-sind-lastgangdaten-und-wozu-sind-sie-nutzlich stromvv#art_8_d,correct,full full,,1737,6503
+q050,en,True,,4,2,1,4,1,True,,1,0,faq-energy-strategy#n9.9 smart-meter-duty#text stromvv#art_8_a_septies,correct,partial,,1746,8752
+q051,en,True,,,1,1,5,1,True,,2,0,faq-energy-strategy#n7.7,incomplete,full partial,,1796,13425
+q052,en,True,,,1,1,,1,True,,2,0,faq-energy-strategy#n9.5,correct,full full,,1801,8591
+q053,en,True,,,1,2,,2,True,,2,0,stromvg#art_17_e stromvv#art_19_h,wrong,full full,noticed noticed,1967,11769
+q054,en,True,,9,1,1,1,1,True,,4,0,stromvv#art_19_f,correct,partial full partial full,,1874,10788
+q055,en,True,,,1,1,3,1,True,,4,0,stromvg#art_12,incomplete,full partial partial full,,3390,11242
+q056,en,True,,,,1,2,1,True,,1,0,stromvg#art_12,correct,full,,3395,5640
+q057,en,True,,,1,1,4,1,True,,1,0,stromvg#art_13,correct,full,,3485,7333
+q058,en,True,,,,,,,False,not_in_documents,0,0,,,,,1856,2407
+q059,en,True,,,5,2,10,2,True,,2,0,web-faq-basic-supply#was-ist-eine-ruckliefervergutung web-faq-basic-supply#durfen-ruckliefervergutungen-ruckwirkend-angepasst-werden,incomplete,full full,,3830,9382
+q060,en,True,,,1,1,5,1,True,,2,0,faq-energy-strategy#n2.10,incomplete,full partial,,2059,11792
+q061,en,True,,1,1,1,1,1,True,,1,0,faq-energy-strategy#n1.8,correct,full,,1814,6319
+q062,en,True,,,1,1,9,1,True,,1,0,stromvv#art_8_a_octies stromvv#art_8_d,correct,full,,1627,8264
+q063,en,True,,,2,2,,2,True,,2,0,stromvg#art_18,incomplete,full full,,1506,5695
+q064,en,True,,,1,1,5,1,True,,1,0,stromvv#art_4_a,incomplete,full,noticed,1703,9036
+q065,en,True,,3,1,1,1,1,True,,3,0,directive-2025-7#n3 directive-2025-7#n4,correct,full full full,,1885,12148
+q066,en,True,,2,1,1,1,1,True,,3,0,web-faq-sunshine#was-bringt-die-sunshine-regulierung-der-offentlichkeit web-faq-sunshine#quapporte-la-regulation-sunshine-au-grand-public,correct,full full full,,1679,15154
+q067,en,True,,1,1,1,1,1,True,,2,0,web-faq-tariffs#puis-je-changer-de-fournisseur-denergie web-faq-tariffs#kann-ich-meinen-energielieferanten-wechseln web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-base-quels-sont-les-autres-types-dapprovision,wrong,full full,noticed,1711,11048
+q068,en,True,,2,1,1,1,1,True,,1,0,web-metering#metering web-network#metering web-faq-smart-meters#weshalb-werden-smartmeter-eingebaut,correct,partial,,1788,7037
+q069,en,True,,1,1,1,1,1,True,,2,0,web-security-of-supply#quality-of-supply web-quality-of-supply#quality-of-supply,correct,full full,,3430,11117
+q070,en,True,,2,1,1,1,1,True,,2,0,web-security-of-supply#reserves,correct,full full,,1788,5994
+q071,en,True,,1,1,1,1,1,True,,3,0,web-tariff-and-product-structures#metering-tariff-from-2026 stromvg#art_17_a,correct,full full partial,,1723,8791
+q072,en,True,,1,1,1,1,1,True,,1,0,web-contacts#contact,correct,full,,1948,4778
+q073,en,True,,1,1,1,1,1,True,,1,0,web-independence#independence stromvg#art_21,correct,full,,1905,5869
+q074,en,True,,,1,1,2,1,True,,1,0,web-network#network,correct,full,noticed,1507,4711
+q075,en,True,,,1,2,4,2,True,,1,0,stromvv#art_19_h,incomplete,full,noticed,1963,8371
+q076,en,True,,8,1,1,1,1,True,,1,0,web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel,correct,full,noticed,1888,5036
+q077,en,True,,,3,10,6,9,False,not_in_documents,0,0,,,,,1876,2607
+q078,en,True,,,1,1,10,1,True,,3,0,directive-2024-4#n1 stromvv#art_4_e directive-2024-4#n2,correct,full full full,noticed,1677,16108
+q079,en,True,,,1,1,5,1,True,,1,0,stromvv#art_8_a_duodecies,incomplete,full,noticed,1809,7013
+q080,en,True,,3,1,1,1,1,True,,2,0,web-faq-basic-supply#was-ist-eine-ruckliefervergutung faq-energy-strategy#n2.17 faq-energy-strategy#n1.7,wrong,full full,,1750,9191
+q081,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1721,5688
+q082,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1799,2938
+q083,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1864,6397
+q084,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1649,4789
+q085,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1654,4595
+q086,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1684,3813
+q087,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1990,3426
+q088,en,False,near,,,,,,False,not_in_documents,0,0,,,,,3119,5998
+q089,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1665,6717
+q090,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1732,5753
+q091,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1826,5395
+q092,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1809,3090
+q093,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1915,5802
+q094,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1551,4116
+q095,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1840,3765
+q096,en,False,far,,,,,,False,not_in_documents,0,0,,,,,1736,5422
+q097,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1572,2758
+q098,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1726,4897
+q099,en,False,near,,,,,,False,not_in_documents,0,0,,,,,1874,4824
+q100,en,False,far,,,,,,False,not_in_documents,0,0,,,,,3585,6307

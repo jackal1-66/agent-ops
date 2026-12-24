@@ -46,8 +46,8 @@ and supports JSON schemas works by changing three settings.
 - The act and the ordinance are not protected by copyright (Art. 5 CopA). Fedlex has no English version of either.
 - ElCom's texts are under the [terms of admin.ch](https://www.admin.ch/gov/en/start/terms-and-conditions.html), which require written consent for reproduction. This repository
   therefore contains only their addresses. Ask ElCom before you make copies available to others.
-- The versions are fixed in `sources.yaml`. **New versions of the act and the ordinance take effect on 1 January 2027**; until the list is updated, answers
-  describe the law of 2026.
+- The versions are fixed in `sources.yaml`. **The act and the ordinance are the versions in force from 1 January 2027**, so answers describe the law of 2027,
+  not that of 2026. ElCom's guidance can lag behind: its FAQ 6.10 states a share of two thirds that the ordinance now only requires from 2030.
 
 ## Set up
 
