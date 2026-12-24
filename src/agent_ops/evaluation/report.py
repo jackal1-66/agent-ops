@@ -18,8 +18,9 @@ from agent_ops.evaluation.statistics import (
 from agent_ops.search import MODES, Mode
 
 UNREVIEWED = (
-    "> **Preliminary.** Nobody has reviewed the test questions, their expected answers and the "
-    "lists of correct passages yet. Do not quote these numbers as the quality of the system."
+    "> **Checked by language models only.** Several models have checked the test questions, their "
+    "expected answers and the lists of correct passages. No person has. Models overlook errors, "
+    "so these numbers are estimates."
 )
 CONTEXT_PASSAGES = 6
 

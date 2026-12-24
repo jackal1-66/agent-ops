@@ -1,6 +1,6 @@
 # Evaluation
 
-> **Preliminary.** Nobody has reviewed the test questions, their expected answers and the lists of correct passages yet. Do not quote these numbers as the quality of the system.
+> **Checked by language models only.** Several models have checked the test questions, their expected answers and the lists of correct passages. No person has. Models overlook errors, so these numbers are estimates.
 
 Written by `agent-ops evaluate report`. Square brackets: 95 % interval from 10 000 bootstrap resamples of the questions. \* Wilson interval, because resampling says nothing if all values are equal.
 
@@ -47,8 +47,8 @@ Language model: Qwen3-14B-Q4_K_M. 100 questions. These numbers need no judge.
 | … although the right passage was there | 4% [0%, 9%] | 3 of 75 |
 | … when the right passage was missing | 100% [57%, 100%]\* | 5 of 5 |
 | unanswerable, but answered | 0% [0%, 16%]\* | 0 of 20 |
-| … question near the topic | 0% [0%, 23%]\* | 0 of 13 |
-| … question on another topic | 0% [0%, 35%]\* | 0 of 7 |
+| … question near the topic | 0% [0%, 22%]\* | 0 of 14 |
+| … question on another topic | 0% [0%, 39%]\* | 0 of 6 |
 | statements removed because no quote was verbatim | 2% [0%, 4%] | 2 of 126 |
 
 Median time per question: 1.83 s for search, 7.2 s for the language model; slowest 4.49 s and 22.4 s. One question at a time. The times depend on the machine that ran 'evaluate answers'.

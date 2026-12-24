@@ -1,7 +1,7 @@
-# Test questions. STATUS: UNREVIEWED.
+# Test questions. STATUS: CHECKED BY LANGUAGE MODELS ONLY.
 #
-# Nobody has checked the questions, the expected answers or the lists of sections yet.
-# Scores based on them are preliminary. After checking all of them, set "reviewed" to true.
+# Several language models have checked the questions, the expected answers and the lists of sections against
+# the documents, and errors were corrected. No person has. "reviewed" means reviewed by a person.
 #
 # sections:  passages that answer the question, as work#anchor. Finding any one of them counts.
 #            The lists may be incomplete, so the measured hit rates are rather too low.
@@ -133,7 +133,7 @@ questions:
     sections:
       - web-faq-basic-supply#was-heisst-ersatzversorgung
       - web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-remplacement
-    reference: 'Substitute supply: electricity still comes from the local grid; this is not regulated by law and should be agreed by contract.'
+    reference: 'Substitute supply: electricity still comes from the local grid; this is not regulated by law and must be agreed by contract.'
   - id: q013
     lang: en
     question: Does the grid operator have to take the surplus electricity from my solar panels?
@@ -773,7 +773,7 @@ questions:
     lang: en
     question: How much electricity does an electric car use per 100 kilometres?
     answerable: false
-    distance: far
+    distance: near
     reference: Technical question.
   - id: q087
     lang: en

@@ -249,12 +249,12 @@ def test_report_and_sheet() -> None:
     other = answers.model_copy(update={"results": results[:1]})
     with pytest.raises(MismatchError, match="other answers"):
         write_report(questions, search, other, judged)
-    assert "Preliminary" in report
+    assert "No person has" in report
     assert "| unanswerable, but answered | 100% [21%, 100%]\\* | 1 of 1 |" in report
     assert "| answers correct | – | 0 of 0 |" in report
     assert "| keyword | 0%" in report
     reviewed = questions.model_copy(update={"reviewed": True})
-    assert "Preliminary" not in write_report(reviewed, search, answers, None)
+    assert "No person has" not in write_report(reviewed, search, answers, None)
 
     rows = list(csv.DictReader(io.StringIO(write_sheet(questions, answers, judged))))
     assert rows[1]["expected"] == "(refuse) Météo."

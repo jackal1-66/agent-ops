@@ -107,8 +107,8 @@ AGENT_OPS_TEST_MODELS=1 ./scripts/check.sh
 
 ## Evaluation
 
-`eval/questions.yaml` holds 100 questions in English, 20 of which the documents do not answer. **Nobody has reviewed them yet**, so this page
-quotes no scores; the preliminary ones are in [results/evaluation.md](results/evaluation.md).
+`eval/questions.yaml` holds 100 questions in English, 20 of which the documents do not answer. **Several language models have checked them,
+no person has**, so this page quotes no scores; the estimates are in [results/evaluation.md](results/evaluation.md).
 
 ```bash
 agent-ops evaluate search       # is the right passage found, by each way of searching?
