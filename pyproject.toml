@@ -27,6 +27,7 @@ dependencies = [
 # because the right wheel depends on the machine (see README).
 models = ["huggingface_hub>=1.0", "sentencepiece>=0.2", "torch>=2.6", "transformers>=5.0"]
 dev = [
+    "huggingface_hub>=1.0",
     "lxml-stubs>=0.5",
     "mypy>=1.13",
     "pytest>=8.3",

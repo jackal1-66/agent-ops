@@ -56,7 +56,9 @@ def percent(e: Estimate) -> str:
 def points(e: Estimate) -> str:
     if math.isnan(e.low):
         return f"{100 * e.value:+.0f} (no question changed)"
-    return f"{100 * e.value:+.0f} [{100 * e.low:+.0f}, {100 * e.high:+.0f}]"
+    # Rounded to integers first: a tiny negative number would be printed as "-0".
+    value, low, high = (round(100 * number) for number in (e.value, e.low, e.high))
+    return f"{value:+d} [{low:+d}, {high:+d}]"
 
 
 def share(label: str, groups: Sequence[Sequence[bool]]) -> list[str]:
