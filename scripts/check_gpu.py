@@ -110,7 +110,7 @@ def main() -> int:
     parser.add_argument(
         "--server", type=Path, default=Path("data/downloads/llama-build/bin/llama-server")
     )
-    parser.add_argument("--gpu", default="2", help="HIP device number for llama.cpp")
+    parser.add_argument("--gpu", default="0", help="HIP device number for llama.cpp")
     parser.add_argument("--port", type=int, default=58082)
     args = parser.parse_args()
     good = check_torch(args.device)
