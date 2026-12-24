@@ -15,7 +15,7 @@ from agent_ops.config import Settings, load_settings
 from agent_ops.db import MigrationError, migrate, open_pool
 from agent_ops.evaluation.judge import JudgeRun, judge_answers, run_controls
 from agent_ops.evaluation.questions import load_questions, unknown_sections
-from agent_ops.evaluation.report import write_report, write_sheet
+from agent_ops.evaluation.report import MismatchError, write_report, write_sheet
 from agent_ops.evaluation.runs import AnswerRun, SearchRun, read, run_answers, save
 from agent_ops.evaluation.runs import run_search as run_search_questions
 from agent_ops.ingest import ingest
@@ -169,13 +169,15 @@ def run_evaluate(settings: Settings, args: argparse.Namespace) -> None:
         )
     elif args.step == "judge":
         judge = make_judge(settings)
-        answers = read(results / "answers.json", AnswerRun).results
+        judged_run = read(results / "answers.json", AnswerRun)
+        answers = judged_run.results
         judgements = judge_answers(judge, questions.questions, answers)
         save(
             results / "judgements.json",
             JudgeRun(
                 reviewed=questions.reviewed,
                 judge_model=judge.name,
+                answers_sha256=judged_run.sha256,
                 judgements=judgements,
                 controls=run_controls(judge, answers, judgements),
             ),
@@ -244,6 +246,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         EvaluationError,
         LanguageModelError,
         MigrationError,
+        MismatchError,
         ModelNotFoundError,
         ParseError,
         psycopg.OperationalError,

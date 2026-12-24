@@ -68,6 +68,8 @@ class Control(BaseModel):
 class JudgeRun(BaseModel):
     reviewed: bool
     judge_model: str
+    # Of the AnswerRun that was judged.
+    answers_sha256: str
     judgements: list[Judgement]
     controls: list[Control]
 

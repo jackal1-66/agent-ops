@@ -27,7 +27,7 @@ from agent_ops.evaluation.questions import (
     load_questions,
     unknown_sections,
 )
-from agent_ops.evaluation.report import write_report, write_sheet
+from agent_ops.evaluation.report import MismatchError, write_report, write_sheet
 from agent_ops.evaluation.runs import (
     AnswerResult,
     AnswerRun,
@@ -236,10 +236,14 @@ def test_report_and_sheet() -> None:
     judged = JudgeRun(
         reviewed=False,
         judge_model="j",
+        answers_sha256=answers.sha256,
         judgements=[Judgement(question="b", support=[FULL], correctness=None)],
         controls=[],
     )
     report = write_report(questions, search, answers, judged)
+    other = answers.model_copy(update={"results": results[:1]})
+    with pytest.raises(MismatchError, match="other answers"):
+        write_report(questions, search, other, judged)
     assert "Preliminary" in report
     assert "| unanswerable, but answered | 100% [21%, 100%]\\* | 1 of 1 |" in report
     assert "| answers correct | – | 0 of 0 |" in report

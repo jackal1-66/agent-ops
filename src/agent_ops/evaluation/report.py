@@ -23,6 +23,11 @@ UNREVIEWED = (
 )
 CONTEXT_PASSAGES = 6
 
+
+class MismatchError(ValueError):
+    """The stored results do not belong together."""
+
+
 type Metric = Callable[[int | None], float]
 
 METRICS: dict[str, Metric] = {
@@ -145,8 +150,8 @@ def answer_tables(run: AnswerRun, questions: Sequence[Question]) -> str:
             table(["", "share", "count"], rows),
             f"Median time per question: {statistics.median(search_ms):.2f} s for search, "
             f"{statistics.median(model_ms):.1f} s for the language model; slowest "
-            f"{max(search_ms):.2f} s and {max(model_ms):.1f} s. One question at a time, one GPU "
-            f"each for the search models and the language model, database files on NFS.",
+            f"{max(search_ms):.2f} s and {max(model_ms):.1f} s. One question at a time. The times "
+            f"depend on the machine that ran 'evaluate answers'.",
         ]
     )
 
@@ -186,6 +191,8 @@ def judge_tables(run: JudgeRun) -> str:
 def write_report(
     questions: QuestionSet, search: SearchRun, answers: AnswerRun, judged: JudgeRun | None
 ) -> str:
+    if judged is not None and judged.answers_sha256 != answers.sha256:
+        raise MismatchError("the judgements belong to other answers: run 'evaluate judge' again")
     parts = ["# Evaluation"]
     if not questions.reviewed:
         parts.append(UNREVIEWED)

@@ -4,7 +4,8 @@
 # The key that clients must send is in <storage>/run/llm-key; put it into .env as AGENT_OPS_LLM_API_KEY.
 #
 # LLAMA_SERVER  path of llama-server       LLM_MODEL  path of the GGUF file
-# LLM_PORT      default 58080              LLM_GPU    HIP device number, default 1
+# LLM_PORT      default 58080              LLM_GPU    HIP device number, default 1, or cpu
+# LLM_THREADS   default 8, enough if a GPU does the work
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -26,10 +27,12 @@ start() {
     (umask 077 && od -An -N24 -tx1 /dev/urandom | tr -d ' \n' >"$key_file")
   fi
   export LD_LIBRARY_PATH=${ROCM_PATH:-/opt/rocm}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+  local device=${LLM_GPU:-1} layers=99
+  [[ $device == cpu ]] && device=-1 layers=0
   # Two parallel requests with 8192 tokens each.
-  HIP_VISIBLE_DEVICES=${LLM_GPU:-1} nohup "$LLAMA_SERVER" --model "$LLM_MODEL" \
-    --host 127.0.0.1 --port "$port" --n-gpu-layers 99 --ctx-size 16384 --parallel 2 \
-    --threads 8 --api-key-file "$key_file" >"$log" 2>&1 </dev/null &
+  HIP_VISIBLE_DEVICES=$device nohup "$LLAMA_SERVER" --model "$LLM_MODEL" \
+    --host 127.0.0.1 --port "$port" --n-gpu-layers "$layers" --ctx-size 16384 --parallel 2 \
+    --threads "${LLM_THREADS:-8}" --api-key-file "$key_file" >"$log" 2>&1 </dev/null &
   echo $! >"$pid_file"
   for _ in $(seq 180); do
     curl -sf "http://127.0.0.1:$port/health" >/dev/null && { echo "ready, PID $(<"$pid_file")"; exit 0; }

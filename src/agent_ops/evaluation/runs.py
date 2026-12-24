@@ -1,5 +1,6 @@
 """Run the questions through search and assistant and keep what came out."""
 
+import hashlib
 import logging
 from collections.abc import Sequence
 from pathlib import Path
@@ -57,6 +58,11 @@ class AnswerRun(BaseModel):
     reviewed: bool
     language_model: str
     results: list[AnswerResult]
+
+    @property
+    def sha256(self) -> str:
+        """Identifies these answers, so that verdicts on others are not mixed with them."""
+        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()
 
 
 def first_rank(found: Sequence[str], correct: Sequence[str]) -> int | None:
