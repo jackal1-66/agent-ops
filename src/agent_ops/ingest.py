@@ -58,8 +58,6 @@ def ingest(
                 raise ValueError(f"unexpected shape of the embeddings: {vectors.shape}")
             _store(conn, item, sections, chunks, vectors)
             report = _add(report, documents=1, sections=len(sections), chunks=len(chunks))
-        conn.execute("REFRESH MATERIALIZED VIEW lexeme_stats")
-        conn.execute("REFRESH MATERIALIZED VIEW lang_stats")
     # Fresh statistics for the query planner.
     conn.execute("ANALYZE documents, sections, chunks")
     return report

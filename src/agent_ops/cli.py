@@ -220,7 +220,7 @@ def build_parser() -> argparse.ArgumentParser:
     command = commands.add_parser("search", help="find passages")
     command.add_argument("query")
     command.add_argument("--limit", type=int, default=10)
-    command.add_argument("--mode", choices=MODES, default="hybrid_rerank")
+    command.add_argument("--mode", choices=MODES, default="vector_rerank")
     command.set_defaults(run=run_search)
 
     command = commands.add_parser("ask", help="answer a question")

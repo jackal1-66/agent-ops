@@ -171,10 +171,14 @@ def create_app(open_services: Callable[[], AbstractContextManager[Services]]) ->
         return {"chunks": row[0] if row else 0}
 
     @app.post("/ask")
-    def ask(body: AskRequest, services: Injected, conn: Database) -> AskResponse:
+    def ask(body: AskRequest, services: Injected) -> AskResponse:
         """Answer a question with citations, or say that the documents do not answer it."""
-        answer = services.assistant.answer(conn, body.question, body.lang)
-        return to_response(record(conn, answer), answer)
+        # Not `Database`: the model needs seconds, and slow questions would hold all connections.
+        with services.pool.connection() as conn:
+            found = services.assistant.find(conn, body.question)
+        answer = services.assistant.write(body.question, body.lang, found)
+        with services.pool.connection() as conn:
+            return to_response(record(conn, answer), answer)
 
     @app.get("/search")
     def search(
@@ -182,7 +186,7 @@ def create_app(open_services: Callable[[], AbstractContextManager[Services]]) ->
         conn: Database,
         q: Annotated[Question, Query()],
         limit: Annotated[int, Query(ge=1, le=50)] = 10,
-        mode: Mode = "hybrid_rerank",
+        mode: Mode = "vector_rerank",
     ) -> list[PassageOut]:
         """Only find passages, without an answer."""
         return [to_passage(p) for p in services.searcher.search(conn, q, limit, mode)]

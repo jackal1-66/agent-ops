@@ -76,7 +76,6 @@ def test_a_failed_ingestion_changes_nothing(conn: Conn) -> None:
         ("UPDATE sections SET lang = 'fr'", errors.ForeignKeyViolation),
         ("UPDATE sections SET ordinal = 0", errors.UniqueViolation),
         ("UPDATE chunks SET embedding = '[1,2]'", errors.DataException),
-        ("UPDATE chunks SET tsv = ''", errors.GeneratedAlways),
         (
             "INSERT INTO requests (question, lang, outcome, answer, model, retrieval_ms, "
             "generation_ms) VALUES ('q', 'de', 'refused', 'a', 'm', 0, 0)",

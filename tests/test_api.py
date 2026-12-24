@@ -6,6 +6,7 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 from psycopg_pool import ConnectionPool
+from pydantic import BaseModel
 
 from agent_ops.answer import Assistant, Draft, DraftCitation, DraftStatement
 from agent_ops.api import Services, create_app
@@ -78,6 +79,26 @@ class TestWithDatabase:
             body = client.post("/ask", json={"question": QUESTION, "lang": "fr"}).json()
         assert (body["answered"], body["refusal_reason"]) == (False, "not_in_documents")
         assert body["answer"].startswith("Les documents disponibles")
+
+    def test_no_connection_is_held_while_the_model_writes(self, pool: ConnectionPool[Any]) -> None:
+        class Watching(FakeLanguageModel):
+            free: tuple[int, ...] = ()
+
+            def generate[T: BaseModel](self, system: str, user: str, output: type[T]) -> T:
+                stats = pool.get_stats()
+                self.free += (stats["pool_size"] - stats["pool_available"],)
+                # A new version of the document arrives meanwhile: all sections get new numbers.
+                with pool.connection() as conn:
+                    ingest(conn, [make_download()], FakeEmbedder(), force=True)
+                return super().generate(system, user, output)
+
+        model = Watching(GOOD)
+        with make_client(pool, model) as client:
+            response = client.post("/ask", json={"question": QUESTION})
+        assert response.status_code == 200
+        assert model.free == (0, 0)
+        with pool.connection() as conn:
+            assert conn.execute("SELECT section_id FROM citations").fetchall() == [(None,)]
 
     def test_search(self, client: TestClient) -> None:
         passages = client.get("/search", params={"q": "Frist Tage", "limit": 1}).json()

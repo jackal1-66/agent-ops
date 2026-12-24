@@ -204,6 +204,12 @@ def verify(
     return kept, unsupported
 
 
+@dataclass(frozen=True)
+class Found:
+    passages: tuple[Passage, ...]
+    retrieval_ms: int
+
+
 class Assistant:
     def __init__(self, searcher: Searcher, model: LanguageModel, context_passages: int = 6) -> None:
         self._searcher = searcher
@@ -215,13 +221,20 @@ class Assistant:
         conn: Connection[Any],
         question: str,
         lang: Lang | None = None,
-        mode: Mode = "hybrid_rerank",
+        mode: Mode = "vector_rerank",
     ) -> Answer:
-        lang = lang or detect_language(question)
+        return self.write(question, lang, self.find(conn, question, mode))
+
+    def find(self, conn: Connection[Any], question: str, mode: Mode = "vector_rerank") -> Found:
         start = time.perf_counter()
         passages = self._searcher.search(conn, question, self._context_passages, mode)
-        found = time.perf_counter()
+        return Found(tuple(passages), round((time.perf_counter() - start) * 1000))
 
+    def write(self, question: str, lang: Lang | None, found: Found) -> Answer:
+        """The slow part. It needs no database, so a server can lend the connection to others."""
+        lang = lang or detect_language(question)
+        passages = found.passages
+        start = time.perf_counter()
         statements: list[Statement] = []
         removed: list[str] = []
         unsupported: list[str] = []
@@ -246,10 +259,10 @@ class Assistant:
             refusal_reason=reason,
             removed=tuple(removed),
             unsupported=tuple(unsupported),
-            passages=tuple(passages),
+            passages=passages,
             model=self._model.name,
-            retrieval_ms=round((found - start) * 1000),
-            generation_ms=round((done - found) * 1000),
+            retrieval_ms=found.retrieval_ms,
+            generation_ms=round((done - start) * 1000),
         )
 
 
@@ -280,8 +293,9 @@ def record(conn: Connection[Any], answer: Answer) -> int:
             cursor.executemany(
                 """
                 INSERT INTO citations (request_id, position, section_id, label, url, quote)
-                VALUES (%s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, (SELECT id FROM sections WHERE id = %s), %s, %s, %s)
                 """,
+                # The subquery: the section may have been replaced while the model was writing.
                 [
                     (
                         request_id,

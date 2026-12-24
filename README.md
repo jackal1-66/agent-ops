@@ -14,15 +14,15 @@ prints the answer with numbered citations, and for each one the article, the quo
 
 ```
  Fedlex, ElCom          PostgreSQL + pgvector                        language model
-┌──────────────┐ parse ┌─────────────────────┐ keyword ┐            ┌──────────────┐  check   answer with
-│ XML PDF HTML ├──────►│ documents, sections │ (BM25)  ├─► re-rank ─►│ statements + ├─ quotes ─► citations,
-└──────────────┘ embed │ chunks, vectors     │ vector  ┘            │ quotes       │          or a refusal
-                       └─────────────────────┘                      └──────────────┘
+┌──────────────┐ parse ┌─────────────────────┐ vector              ┌──────────────┐  check   answer with
+│ XML PDF HTML ├──────►│ documents, sections │ search ─► re-rank ─►│ statements + ├─ quotes ─► citations,
+└──────────────┘ embed │ chunks, vectors     │                     │ quotes       │          or a refusal
+                       └─────────────────────┘                     └──────────────┘
 ```
 
 1. **Documents** are split where their authors split them: by article, numbered chapter or FAQ question. Only long sections are cut further.
-2. **Search** combines keywords (BM25, written in SQL, with word stems for each language) and vectors from a multilingual model, so that
-   an English question finds a German article. A second model then reads the question together with each candidate and sorts them again.
+2. **Search** compares vectors from a multilingual model, so that an English question finds a German article. A second model then reads the question
+   together with each candidate and sorts them again. Of a section that was found in several languages, only the best version is kept.
 3. **Answers**: the language model sees the best six passages and returns statements with literal quotes, in a fixed JSON form.
 4. **Check**: a statement stays only if one of its quotes is found word for word in the passage that it names. If none stays, the assistant refuses.
    This proves that the source exists and says these words, not that the statement follows from them.
@@ -113,7 +113,7 @@ AGENT_OPS_TEST_MODELS=1 ./scripts/check.sh
 no person has**, so this page quotes no scores; the estimates are in [results/evaluation.md](results/evaluation.md).
 
 ```bash
-agent-ops evaluate search       # is the right passage found, by each way of searching?
+agent-ops evaluate search       # is the right passage found, with and without re-ranking?
 agent-ops evaluate answers      # wrong refusals, answers without a source
 agent-ops evaluate judge        # a model of another family grades the answers (second server, see .env.example)
 agent-ops evaluate report       # tables with bootstrap intervals, and a sheet for checking by hand

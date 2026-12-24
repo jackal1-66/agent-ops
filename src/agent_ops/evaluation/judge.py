@@ -25,7 +25,9 @@ answer in short and the given answer. They can be in different languages.
 details are fine if they do not contradict it.
 - "incomplete": nothing is wrong, but an essential part of the expected answer is missing.
 - "wrong": it contradicts the expected answer or does not answer the question.
-Compare numbers, dates and units exactly. First give a reason in one sentence.\
+Compare numbers and dates exactly. The same quantity in another unit or wording is equal: \
+7,000 kWh are 7 MWh, and "by the end of June" is "by 30 June".
+First give a reason in one sentence.\
 """
 
 type Correctness = Literal["correct", "incomplete", "wrong"]

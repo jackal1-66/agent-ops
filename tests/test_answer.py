@@ -36,7 +36,7 @@ class FixedSearcher(Searcher):
         self.passages = passages
 
     def search(
-        self, conn: Any, query: str, limit: int, mode: Mode = "hybrid_rerank"
+        self, conn: Any, query: str, limit: int, mode: Mode = "vector_rerank"
     ) -> list[Passage]:
         return self.passages[:limit]
 

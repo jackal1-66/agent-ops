@@ -41,12 +41,7 @@ METRICS: dict[str, Metric] = {
 
 # What each step adds: (label, with the step, without it).
 STEPS: tuple[tuple[str, Mode, Mode], ...] = (
-    ("vector search added to keyword search", "hybrid", "keyword"),
-    ("keyword search added to vector search", "hybrid", "vector"),
     ("re-ranking added to vector search", "vector_rerank", "vector"),
-    ("re-ranking added to both", "hybrid_rerank", "hybrid"),
-    ("keyword search added to vector search with re-ranking", "hybrid_rerank", "vector_rerank"),
-    ("everything compared with vector search", "hybrid_rerank", "vector"),
 )
 
 
@@ -101,7 +96,7 @@ def search_tables(run: SearchRun, questions: Sequence[Question]) -> str:
         [mode, *(percent(bootstrap(values(mode, context_hit, code))) for code in languages)]
         for mode in MODES
     ]
-    counts = {code: len(values("keyword", context_hit, code)) for code in languages}
+    counts = {code: len(values(MODES[0], context_hit, code)) for code in languages}
     return "\n\n".join(
         [
             f"## Finding the right passage\n\n{len(run.results)} answerable questions. "

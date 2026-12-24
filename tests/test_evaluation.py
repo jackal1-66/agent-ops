@@ -175,7 +175,7 @@ def test_runs_with_database(conn: Connection[Any], tmp_path: Path) -> None:
 
     found = run_search(conn, searcher, questions.questions)
     assert [r.question for r in found] == ["a"]
-    assert found[0].ranks["keyword"] == 1
+    assert found[0].ranks["vector"] == 1
 
     model = FakeLanguageModel(Draft(found=False, statements=[]))
     answers = run_answers(conn, Assistant(searcher, model), questions.questions)
@@ -227,7 +227,7 @@ def test_judge_failure_is_not_hidden() -> None:
 
 def test_report_and_sheet() -> None:
     questions = QuestionSet(reviewed=False, questions=(ASKED, UNANSWERABLE))
-    ranks = {"keyword": None, "vector": 2, "vector_rerank": 1, "hybrid": 1, "hybrid_rerank": 1}
+    ranks = {"vector": None, "vector_rerank": 2}
     search = SearchRun.model_validate(
         {
             "reviewed": False,
@@ -252,7 +252,7 @@ def test_report_and_sheet() -> None:
     assert "No person has" in report
     assert "| unanswerable, but answered | 100% [21%, 100%]\\* | 1 of 1 |" in report
     assert "| answers correct | – | 0 of 0 |" in report
-    assert "| keyword | 0%" in report
+    assert "| vector | 0%" in report
     reviewed = questions.model_copy(update={"reviewed": True})
     assert "No person has" not in write_report(reviewed, search, answers, None)
 
@@ -262,7 +262,11 @@ def test_report_and_sheet() -> None:
 
     public = write_public_table(questions, search, answers, judged)
     first, second = csv.DictReader(io.StringIO(public))
-    assert (first["rank_vector"], first["rank_keyword"], second["rank_vector"]) == ("2", "", "")
+    assert (first["rank_vector_rerank"], first["rank_vector"], second["rank_vector"]) == (
+        "2",
+        "",
+        "",
+    )
     assert (first["sections_cited"], first["statements"]) == ("w#a", "1")
     assert (first["judge_support"], second["judge_support"]) == ("", "full")
     for text in ("Zitat", "90 Tage", "Il pleut", "Art. 1", FULL.reason):

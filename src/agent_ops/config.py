@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     reranker_revision: str = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
     device: str = "auto"
 
-    # Candidates per search method, passages re-ranked, passages shown to the language model.
+    # Candidates of the vector search, passages re-ranked, passages shown to the language model.
     candidates: int = Field(default=50, ge=1, le=200)
     rerank_depth: int = Field(default=40, ge=1, le=200)
     context_passages: int = Field(default=6, ge=1, le=20)
