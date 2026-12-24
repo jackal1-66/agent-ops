@@ -117,6 +117,10 @@ agent-ops evaluate judge        # a model of another family grades the answers (
 agent-ops evaluate report       # tables with bootstrap intervals, and a sheet for checking by hand
 ```
 
+Complete runs, with answers and quotes, go to `data/evaluation/` and stay out of the repository, because quotes from ElCom may not be
+published without its consent. `results/` holds only numbers, verdicts and the identifiers of the cited sections. `review_sheet.csv` in
+`data/evaluation/` is the sheet for checking by hand.
+
 ## Limits
 
 - It is not legal advice, and it knows only the 55 documents: no tariffs of single suppliers, no contracts, no cantonal rules.
@@ -124,3 +128,7 @@ agent-ops evaluate report       # tables with bootstrap intervals, and a sheet f
 - Questions are stored with their answers in the table `requests`. Delete them according to your own rules on data protection.
 
 Parts of this project were developed with the help of LLMs, including Claude Opus 5.6 and Claude Sonnet 5.6.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The documents that it downloads are not part of it, see [Documents](#documents).

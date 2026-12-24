@@ -27,7 +27,12 @@ from agent_ops.evaluation.questions import (
     load_questions,
     unknown_sections,
 )
-from agent_ops.evaluation.report import MismatchError, write_report, write_sheet
+from agent_ops.evaluation.report import (
+    MismatchError,
+    write_public_table,
+    write_report,
+    write_sheet,
+)
 from agent_ops.evaluation.runs import (
     AnswerResult,
     AnswerRun,
@@ -70,7 +75,7 @@ UNANSWERABLE = Question(
     distance="far",
     reference="Météo.",
 )
-FULL = SupportVerdict(reason="r", verdict="full")
+FULL = SupportVerdict(reason="Begründung", verdict="full")
 
 
 def answered(question: str, *statements: str) -> AnswerResult:
@@ -254,3 +259,11 @@ def test_report_and_sheet() -> None:
     rows = list(csv.DictReader(io.StringIO(write_sheet(questions, answers, judged))))
     assert rows[1]["expected"] == "(refuse) Météo."
     assert (rows[0]["judge_support"], rows[1]["judge_support"]) == ("", "full")
+
+    public = write_public_table(questions, search, answers, judged)
+    first, second = csv.DictReader(io.StringIO(public))
+    assert (first["rank_vector"], first["rank_keyword"], second["rank_vector"]) == ("2", "", "")
+    assert (first["sections_cited"], first["statements"]) == ("w#a", "1")
+    assert (first["judge_support"], second["judge_support"]) == ("", "full")
+    for text in ("Zitat", "90 Tage", "Il pleut", "Art. 1", FULL.reason):
+        assert text not in public, "published tables hold no quotes, answers or reasons"

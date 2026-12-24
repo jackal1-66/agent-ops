@@ -208,6 +208,44 @@ def write_report(
     return "\n\n".join(parts) + "\n"
 
 
+def write_public_table(
+    questions: QuestionSet, search: SearchRun, answers: AnswerRun, judged: JudgeRun | None
+) -> str:
+    """What happened to each question, in numbers and verdicts: enough to recompute the tables.
+
+    Deliberately without answers, quotes and reasons of the judge. They repeat texts of ElCom, which
+    may only be reproduced with its consent.
+    """
+    ranks = {r.question: r.ranks for r in search.results}
+    by_id = {r.question: r for r in answers.results}
+    verdicts = {j.question: j for j in judged.judgements} if judged else {}
+    noticed: dict[str, list[str]] = {}
+    for control in judged.controls if judged else []:
+        seen = "missed" if control.verdict.verdict == "full" else "noticed"
+        noticed.setdefault(control.question, []).append(seen)
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(
+        ["id", "lang", "answerable", "distance"]
+        + [f"rank_{mode}" for mode in MODES]
+        + ["passage_found", "refusal_reason", "statements", "statements_removed", "sections_cited"]
+        + ["judge_correct", "judge_support", "planted_errors", "search_ms", "model_ms"]
+    )
+    for q in questions.questions:
+        r, verdict = by_id[q.id], verdicts.get(q.id)
+        cited = dict.fromkeys(c.section for s in r.statements for c in s.citations)
+        writer.writerow(
+            [q.id, q.lang, q.answerable, q.distance or ""]
+            + [ranks[q.id][mode] or "" if q.id in ranks else "" for mode in MODES]
+            + [r.passage_found, r.refusal_reason or "", len(r.statements), len(r.removed)]
+            + [" ".join(cited)]
+            + [verdict.correctness.verdict if verdict and verdict.correctness else ""]
+            + [" ".join(v.verdict for v in verdict.support) if verdict else ""]
+            + [" ".join(noticed.get(q.id, [])), r.retrieval_ms, r.generation_ms]
+        )
+    return out.getvalue()
+
+
 def write_sheet(questions: QuestionSet, answers: AnswerRun, judged: JudgeRun | None) -> str:
     """A table to check by hand, with empty columns for the verdicts of a person."""
     verdicts = {j.question: j for j in judged.judgements} if judged else {}

@@ -15,7 +15,7 @@ from agent_ops.config import Settings, load_settings
 from agent_ops.db import MigrationError, migrate, open_pool
 from agent_ops.evaluation.judge import JudgeRun, judge_answers, run_controls
 from agent_ops.evaluation.questions import load_questions, unknown_sections
-from agent_ops.evaluation.report import MismatchError, write_report, write_sheet
+from agent_ops.evaluation.report import MismatchError, write_public_table, write_report, write_sheet
 from agent_ops.evaluation.runs import AnswerRun, SearchRun, read, run_answers, save
 from agent_ops.evaluation.runs import run_search as run_search_questions
 from agent_ops.ingest import ingest
@@ -142,7 +142,8 @@ def run_serve(settings: Settings, args: argparse.Namespace) -> None:
 
 def run_evaluate(settings: Settings, args: argparse.Namespace) -> None:
     questions = load_questions(args.questions)
-    results: Path = args.results
+    # Complete runs contain quotes that may not be published, so they stay out of the repository.
+    runs: Path = args.runs or settings.storage_dir / "evaluation"
     if args.step == "search":
         searcher = make_searcher(settings)
         with connect(settings) as conn:
@@ -150,7 +151,7 @@ def run_evaluate(settings: Settings, args: argparse.Namespace) -> None:
                 raise EvaluationError(f"unknown sections in the questions: {sorted(missing)}")
             found = run_search_questions(conn, searcher, questions.questions)
         save(
-            results / "search.json",
+            runs / "search.json",
             SearchRun(
                 reviewed=questions.reviewed,
                 embedding_model=settings.embedding_model,
@@ -164,16 +165,16 @@ def run_evaluate(settings: Settings, args: argparse.Namespace) -> None:
         with connect(settings) as conn:
             answers = run_answers(conn, assistant, questions.questions)
         save(
-            results / "answers.json",
+            runs / "answers.json",
             AnswerRun(reviewed=questions.reviewed, language_model=model.name, results=answers),
         )
     elif args.step == "judge":
         judge = make_judge(settings)
-        judged_run = read(results / "answers.json", AnswerRun)
+        judged_run = read(runs / "answers.json", AnswerRun)
         answers = judged_run.results
         judgements = judge_answers(judge, questions.questions, answers)
         save(
-            results / "judgements.json",
+            runs / "judgements.json",
             JudgeRun(
                 reviewed=questions.reviewed,
                 judge_model=judge.name,
@@ -183,15 +184,18 @@ def run_evaluate(settings: Settings, args: argparse.Namespace) -> None:
             ),
         )
     else:
-        judged_path = results / "judgements.json"
+        judged_path = runs / "judgements.json"
         judged = read(judged_path, JudgeRun) if judged_path.exists() else None
-        answer_run = read(results / "answers.json", AnswerRun)
-        report = write_report(
-            questions, read(results / "search.json", SearchRun), answer_run, judged
-        )
-        (results / "evaluation.md").write_text(report, encoding="utf-8")
+        answer_run = read(runs / "answers.json", AnswerRun)
+        search_run = read(runs / "search.json", SearchRun)
+        report = write_report(questions, search_run, answer_run, judged)
         sheet = write_sheet(questions, answer_run, judged)
-        (results / "review_sheet.csv").write_text(sheet, encoding="utf-8")
+        (runs / "review_sheet.csv").write_text(sheet, encoding="utf-8")
+        published: Path = args.results
+        published.mkdir(parents=True, exist_ok=True)
+        (published / "evaluation.md").write_text(report, encoding="utf-8")
+        numbers = write_public_table(questions, search_run, answer_run, judged)
+        (published / "questions.csv").write_text(numbers, encoding="utf-8")
         print(report)
 
 
@@ -230,7 +234,14 @@ def build_parser() -> argparse.ArgumentParser:
     command = commands.add_parser("evaluate", help="measure the quality with test questions")
     command.add_argument("step", choices=["search", "answers", "judge", "report"])
     command.add_argument("--questions", type=Path, default=Path("eval/questions.yaml"))
-    command.add_argument("--results", type=Path, default=Path("results"))
+    command.add_argument(
+        "--runs",
+        type=Path,
+        help="complete runs, not for publication (default: <storage>/evaluation)",
+    )
+    command.add_argument(
+        "--results", type=Path, default=Path("results"), help="tables of 'report', for publication"
+    )
     command.set_defaults(run=run_evaluate)
     return parser
 
