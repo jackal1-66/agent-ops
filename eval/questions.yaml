@@ -802,7 +802,7 @@ questions:
     lang: fr
     question: Combien de panneaux solaires faut-il pour une maison de 150 m² ?
     answerable: false
-    distance: far
+    distance: near
     reference: Question technique.
   - id: q092
     lang: fr

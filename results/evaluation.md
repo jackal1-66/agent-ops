@@ -47,8 +47,8 @@ Language model: Qwen3-14B-Q4_K_M. 100 questions. These numbers need no judge.
 | … although the right passage was there | 3% [0%, 6%] | 2 of 77 |
 | … when the right passage was missing | 100% [44%, 100%]\* | 3 of 3 |
 | unanswerable, but answered | 0% [0%, 16%]\* | 0 of 20 |
-| … question near the topic | 0% [0%, 24%]\* | 0 of 12 |
-| … question on another topic | 0% [0%, 32%]\* | 0 of 8 |
+| … question near the topic | 0% [0%, 23%]\* | 0 of 13 |
+| … question on another topic | 0% [0%, 35%]\* | 0 of 7 |
 | statements removed because no quote was verbatim | 5% [1%, 11%] | 7 of 134 |
 
 Median time per question: 1.85 s for search, 7.8 s for the language model; slowest 3.55 s and 18.6 s. One question at a time. The times depend on the machine that ran 'evaluate answers'.
