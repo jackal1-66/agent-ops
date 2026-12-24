@@ -20,6 +20,8 @@ questions:
       - web-faq-basic-supply#was-bedeutet-grundversorgung-was-gibt-es-sonst-noch
       - web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-base-quels-sont-les-autres-types-dapprovision
       - stromvg#art_6
+      - web-basic-supply-and-free-market#basic-supply-and-free-market
+      - web-electricity-prices-and-tariffs#basic-supply-and-free-market
     reference: Nein. Haushalte unter 100 MWh (100 000 kWh) pro Jahr sind in der Grundversorgung gebunden.
   - id: q002
     lang: de
@@ -29,7 +31,6 @@ questions:
       - web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben
       - web-faq-tariffs#quand-les-tarifs-sont-ils-publies
       - stromvv#art_7_b
-      - stromvv#art_8
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
     reference: Bis zum 31. August.
@@ -44,7 +45,9 @@ questions:
       - web-faq-tariffs#a-quelle-frequence-les-tarifs-peuvent-ils-etre-adaptes-autrement-dit-quand-dois
       - stromvg#art_6
       - stromvv#art_4
-    reference: Nein, die Tarife sind für ein Jahr fest.
+      - web-faq-tariffs#darf-der-netzbetreiber-die-schlussrechnung-fur-das-jahr-2026-z-b-auf-grundlage-d
+      - web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-de-calculer-le-decompte-final-de-lanne
+    reference: Nein, in der Grundversorgung sind die Tarife für ein Jahr fest.
   - id: q004
     lang: de
     question: Mein Zähler wurde im Oktober abgelesen. Darf der neue Tarif ab da schon gelten?
@@ -52,7 +55,9 @@ questions:
     sections:
       - web-faq-tariffs#darf-der-netzbetreiber-die-ab-dem-1-januar-2027-geltenden-tarife-bereits-ab-dem
       - web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-dappliquer-les-tarifs-en-vigueur-a-par
-    reference: Nein, der neue Tarif gilt erst für den Verbrauch ab dem 1. Januar.
+      - web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben
+      - web-faq-tariffs#quand-les-tarifs-sont-ils-publies
+    reference: Nein, erst für den Verbrauch ab dem 1. Januar.
   - id: q005
     lang: de
     question: Darf mein Verbrauch geschätzt werden, wenn ich noch einen alten Zähler habe?
@@ -81,7 +86,9 @@ questions:
       - web-faq-tariffs#was-ist-eigentlich-ein-stromtarif
       - web-faq-tariffs#quest-ce-quun-tarif-de-lelectricite
       - stromvg#art_12
-      - stromvg#art_6
+      - directive-2025-5#n2
+      - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
+      - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
     reference: Energie, Netznutzung, Messung, Abgaben an Gemeinwesen und Netzzuschlag.
   - id: q008
     lang: de
@@ -117,7 +124,7 @@ questions:
       - web-faq-basic-supply#gibt-es-moglichkeiten-fur-grossverbraucher-in-die-grundversorgung-zuruckzukehren
       - web-faq-basic-supply#les-grands-consommateurs-ont-ils-la-possibilite-de-retourner-dans-lapprovisionne
       - stromvv#art_11
-    reference: 'Nein: einmal frei, immer frei.'
+    reference: 'Grundsätzlich nein: einmal frei, immer frei. Ausnahme: Teilnahme an einem Zusammenschluss zum Eigenverbrauch (ZEV); allenfalls Neubeurteilung, wenn sich die Verbrauchsstätte völlig verändert.'
   - id: q012
     lang: de
     question: Was passiert, wenn mein Stromlieferant im freien Markt ausfällt?
@@ -143,8 +150,8 @@ questions:
     sections:
       - web-faq-basic-supply#was-gilt-fur-die-kompetenzaufteilung-bei-der-ruckliefervergutung
       - web-faq-basic-supply#comment-se-repartissent-les-competences-en-matiere-de-retribution-de-reprise
-      - faq-energy-strategy#n1.3
-    reference: Ohne Vereinbarung die ElCom; bei vereinbarter Vergütung die Zivilgerichte.
+      - faq-energy-strategy#n6.22
+    reference: Ohne Vereinbarung die ElCom; bei vereinbarter Vergütung die Zivilgerichte oder kantonale Verwaltungsbehörden.
   - id: q015
     lang: de
     question: Was ist ein Herkunftsnachweis?
@@ -162,13 +169,18 @@ questions:
       - web-faq-basic-supply#comment-un-detenteur-de-flexibilite-doit-il-proceder-pour-interdire-la-poursuite
       - stromvv#art_19_d
       - faq-energy-strategy#n8.4
-    reference: Schriftlich, innert 30 Tagen nach der jährlichen Information oder mit drei Monaten Frist auf Ende Kalenderjahr.
+    reference: Schriftlich per Briefpost, innert 30 Tagen nach der jährlichen Information oder mit drei Monaten Frist auf Ende Kalenderjahr.
   - id: q017
     lang: de
     question: Bekomme ich Geld, wenn der Netzbetreiber meine Einspeisung im garantierten Umfang drosselt?
     answerable: true
     sections:
       - stromvv#art_19_c
+      - faq-energy-strategy#n8.10
+      - pv-flexibility#n1.1
+      - pv-flexibility#n3.1
+      - pv-flexibility#n4.4.1
+      - pv-flexibility#n4.4.3
     reference: Nein, die garantierte Nutzung von Flexibilität wird nicht vergütet.
   - id: q018
     lang: de
@@ -178,6 +190,7 @@ questions:
       - stromvv#art_19_c
       - pv-flexibility#n1.1
       - pv-flexibility#n3.1
+      - faq-energy-strategy#n8.10
     reference: Höchstens 3 Prozent der jährlich erzeugten Energie am Anschlusspunkt.
   - id: q019
     lang: de
@@ -188,8 +201,6 @@ questions:
       - web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel
       - smart-meter-notice#n2
       - smart-meter-notice#n1
-      - web-faq-smart-meters#gibt-es-grunde-fur-den-zwingenden-einbau-eines-smartmeters
-      - web-faq-smart-meters#y-a-t-il-des-raisons-pour-lesquelles-linstallation-dun-compteur-intelligent-est
     reference: Ja, es braucht keine Zustimmung und es gibt keinen Anspruch auf den alten Zähler.
   - id: q020
     lang: de
@@ -198,8 +209,6 @@ questions:
     sections:
       - web-faq-smart-meters#darf-der-netzbetreiber-mehrkosten-fur-die-manuelle-ablesung-im-zusammenhang-mit
       - web-faq-smart-meters#le-gestionnaire-de-reseau-a-t-il-le-droit-de-facturer-individuellement-des-couts
-      - stromvv#art_8_a_ter
-      - smart-meter-notice#n3.2
     reference: Mehrkosten können individuell verrechnet werden; etwa 90 bis 120 Franken pro Jahr gelten als unauffällig.
   - id: q021
     lang: de
@@ -267,6 +276,8 @@ questions:
       - web-faq-smart-meters#y-a-t-il-des-raisons-pour-lesquelles-linstallation-dun-compteur-intelligent-est
       - stromvv#art_31_e
       - web-metering#metering
+      - smart-meter-duty#text
+      - web-network#metering
     reference: 80 Prozent im Netzgebiet.
   - id: q029
     lang: de
@@ -274,8 +285,7 @@ questions:
     answerable: true
     sections:
       - stromvv#art_19_h
-      - stromvg#art_17_e
-    reference: 40 Prozent, 20 Prozent wenn die Spannung transformiert werden muss.
+    reference: 40 Prozent auf dem Bezug von selbst erzeugtem Strom; 20 Prozent, wenn die Spannung transformiert werden muss.
   - id: q030
     lang: de
     question: Kann ich mich einer LEG im Nachbardorf anschliessen?
@@ -283,7 +293,9 @@ questions:
     sections:
       - faq-energy-strategy#n9.3
       - stromvg#art_17_d
-    reference: Nein, sie darf höchstens das Gebiet einer Gemeinde umfassen.
+      - faq-energy-strategy#n9.2
+      - faq-energy-strategy#n2.17
+    reference: Nur wenn das Dorf zur gleichen Gemeinde gehört; über die Gemeindegrenze hinaus ist es ausgeschlossen.
   - id: q031
     lang: de
     question: Wie viel Produktionsleistung braucht eine lokale Elektrizitätsgemeinschaft mindestens?
@@ -291,6 +303,7 @@ questions:
     sections:
       - stromvv#art_19_e
       - faq-energy-strategy#n9.6
+      - faq-energy-strategy#n9.2
     reference: 5 Prozent der Anschlussleistung aller teilnehmenden Endverbraucher.
   - id: q032
     lang: de
@@ -305,6 +318,7 @@ questions:
     answerable: true
     sections:
       - self-consumption-model#n2.1
+      - faq-energy-strategy#n2.19
     reference: Ja, ausdrücklich; blosse Information ohne Ablehnung genügt nicht.
   - id: q034
     lang: de
@@ -315,7 +329,7 @@ questions:
     reference: Nein, die Mitteilung muss direkt an die Endverbraucher gehen, grundsätzlich schriftlich.
   - id: q035
     lang: de
-    question: Bis wann muss die persönliche Mitteilung über Tarifänderungen spätestens bei den Kunden sein?
+    question: Bis wann müssen wir die persönliche Mitteilung über Tarifänderungen spätestens an die Kunden verschicken?
     answerable: true
     sections:
       - directive-2024-4#n2
@@ -326,7 +340,7 @@ questions:
     answerable: true
     sections:
       - faq-energy-strategy#n4.1
-    reference: Keine Vorschrift; eine Rechnung pro Jahr reicht.
+    reference: Keine Vorschrift; eine Rechnung pro Jahr reicht, sofern die Weisung 5/2025 eingehalten ist.
   - id: q037
     lang: de
     question: Gilt die 60-Franken-Regel noch für die Tarife 2026?
@@ -370,6 +384,8 @@ questions:
       - web-faq-basic-supply#was-bedeutet-grundversorgung-was-gibt-es-sonst-noch
       - web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-base-quels-sont-les-autres-types-dapprovision
       - stromvg#art_6
+      - web-basic-supply-and-free-market#basic-supply-and-free-market
+      - web-electricity-prices-and-tariffs#basic-supply-and-free-market
     reference: Non, en dessous de 100 MWh par an on reste dans l’approvisionnement de base.
   - id: q042
     lang: fr
@@ -379,7 +395,6 @@ questions:
       - web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben
       - web-faq-tariffs#quand-les-tarifs-sont-ils-publies
       - stromvv#art_7_b
-      - stromvv#art_8
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
     reference: Au plus tard le 31 août.
@@ -391,6 +406,8 @@ questions:
       - web-faq-tariffs#mein-stromversorger-hat-einen-leistungstarif-eingefuhrt-ist-dies-zulassig
       - web-faq-tariffs#mon-fournisseur-delectricite-a-introduit-un-tarif-de-puissance-est-ce-autorise
       - stromvv#art_18_a
+      - faq-energy-strategy#n2.24
+      - web-tariff-and-product-structures#various-ways-of-structuring-tariffs
     reference: Oui, la législation actuelle l’autorise.
   - id: q044
     lang: fr
@@ -407,8 +424,6 @@ questions:
     sections:
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-      - web-faq-tariffs#warum-sinken-die-tarife-2027-zwar-vielerorts-leicht-aber-nicht-uberall
-      - web-faq-tariffs#pourquoi-les-tarifs-baissent-ils-legerement-en-2027-mais-pas-partout
     reference: D’environ 1,2 ct./kWh, à 26,5 ct./kWh.
   - id: q046
     lang: fr
@@ -419,6 +434,7 @@ questions:
       - web-faq-tariffs#was-tut-die-elcom-gegen-die-tariferhohungen
       - web-faq-tariffs#que-fait-lelcom-contre-les-augmentations-tarifaires
       - web-tasks#tasks
+      - web-electricity-prices-and-tariffs#electricity-prices-and-tariffs
     reference: Oui, elle peut ordonner une réduction ou interdire une augmentation.
   - id: q047
     lang: fr
@@ -447,6 +463,7 @@ questions:
       - web-faq-smart-meters#quen-est-il-de-la-protection-des-donnees-quelles-donnees-sont-relevees-et-a-quel
       - web-faq-smart-meters#was-sind-lastgangdaten-und-wozu-sind-sie-nutzlich
       - web-faq-smart-meters#que-sont-les-donnees-relatives-aux-courbes-de-charge-et-a-quoi-servent-elles
+      - stromvv#art_8_d
     reference: En règle générale une fois par jour.
   - id: q050
     lang: fr
@@ -455,6 +472,11 @@ questions:
     sections:
       - stromvv#art_8_a_decies
       - stromvv#art_8_a_septies
+      - directive-2025-5#n2
+      - faq-energy-strategy#n7.5
+      - faq-energy-strategy#n7.9
+      - faq-energy-strategy#n9.9
+      - smart-meter-duty#text
     reference: Pendant les cinq dernières années.
   - id: q051
     lang: fr
@@ -483,7 +505,6 @@ questions:
     answerable: true
     sections:
       - stromvv#art_19_f
-      - stromvg#art_17_d
     reference: La représentation, la rétribution, la répartition des coûts, l’entrée et la sortie, etc.
   - id: q055
     lang: fr
@@ -519,14 +540,10 @@ questions:
     question: Comment la rétribution de reprise est-elle fixée si le producteur et le gestionnaire ne se mettent pas d’accord ?
     answerable: true
     sections:
-      - web-faq-basic-supply#was-ist-eine-ruckliefervergutung
-      - web-faq-basic-supply#quest-ce-que-la-retribution-de-reprise-de-lelectricite
-      - web-faq-basic-supply#werden-die-ruckliefervergutungen-aufgrund-der-hohen-grosshandelspreise-auch-stei
-      - web-faq-basic-supply#les-retributions-de-reprise-de-lelectricite-vont-elles-egalement-augmenter-en-ra
-      - web-faq-basic-supply#durfen-ruckliefervergutungen-ruckwirkend-angepasst-werden
-      - web-faq-basic-supply#peut-on-adapter-retroactivement-les-retributions-de-reprise-de-lelectricite
-      - faq-energy-strategy#n1.8
-    reference: Depuis 2026 selon le prix de marché de référence publié par l’OFEN, avec des rétributions minimales.
+      - faq-energy-strategy#n1.2
+      - web-faq-basic-supply#was-gilt-fur-die-kompetenzaufteilung-bei-der-ruckliefervergutung
+      - web-faq-basic-supply#comment-se-repartissent-les-competences-en-matiere-de-retribution-de-reprise
+    reference: '2026: prix de marché de référence de l’OFEN; dès 2027: prix spot; dans les deux cas avec un minimum garanti selon l’installation.'
   - id: q060
     lang: fr
     question: Qui est compétent pour un litige entre le propriétaire et un locataire dans un RCP ?
@@ -563,7 +580,9 @@ questions:
     answerable: true
     sections:
       - stromvv#art_4_a
-      - faq-energy-strategy#n6.2
+      - faq-energy-strategy#n6.29
+      - faq-energy-strategy#n6.34
+      - faq-energy-strategy#n6.35
     reference: 20 pour cent de l’électricité vendue; 50 pour cent de la production propre élargie renouvelable.
   - id: q065
     lang: fr
@@ -596,6 +615,7 @@ questions:
       - web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-base-quels-sont-les-autres-types-dapprovision
       - stromvg#art_6
       - web-basic-supply-and-free-market#basic-supply-and-free-market
+      - web-electricity-prices-and-tariffs#basic-supply-and-free-market
     reference: No, only consumers above 100 MWh a year.
   - id: q068
     lang: en
@@ -607,7 +627,8 @@ questions:
       - web-faq-smart-meters#pourquoi-faut-il-installer-des-compteurs-intelligents
       - web-faq-smart-meters#gibt-es-grunde-fur-den-zwingenden-einbau-eines-smartmeters
       - web-faq-smart-meters#y-a-t-il-des-raisons-pour-lesquelles-linstallation-dun-compteur-intelligent-est
-      - stromvv#art_31_e
+      - web-network#metering
+      - smart-meter-duty#text
     reference: By 1 January 2028 (end of 2027).
   - id: q069
     lang: en
@@ -616,7 +637,8 @@ questions:
     sections:
       - web-quality-of-supply#quality-of-supply
       - web-security-of-supply#quality-of-supply
-    reference: SAIDI is the average duration, SAIFI the average frequency of interruptions per end user.
+      - stromvv#art_6
+    reference: 'SAIDI: mean interruption time per end user; SAIFI: mean number of interruptions per end user.'
   - id: q070
     lang: en
     question: Where are the reserve power plants?
@@ -632,11 +654,13 @@ questions:
     sections:
       - web-tariff-and-product-structures#metering-tariff-from-2026
       - stromvg#art_17_a
-      - stromvv#art_8
+      - faq-energy-strategy#n7.1
+      - faq-energy-strategy#n7.7
+      - directive-2025-5#n2
     reference: Separately since 2026, at a flat rate per month or year and per metering point.
   - id: q072
     lang: en
-    question: May I have to pay a fee when I send ElCom a question?
+    question: Might I have to pay a fee if I send ElCom a question?
     answerable: true
     sections:
       - web-contacts#contact
@@ -660,15 +684,15 @@ questions:
       - web-faq-tariffs#comment-les-fournisseurs-denergie-etablissent-ils-leurs-tarifs
       - web-faq-sunshine#warum-braucht-es-die-sunshine-regulierung-uberhaupt
       - web-faq-sunshine#pourquoi-la-regulation-sunshine-est-elle-necessaire
-    reference: About 580.
+      - web-network#network
+    reference: About 580; one ElCom page says around 600.
   - id: q075
     lang: en
     question: How big a discount on the grid tariff do members of a local electricity community get?
     answerable: true
     sections:
       - stromvv#art_19_h
-      - stromvg#art_17_e
-    reference: 40 percent, or 20 percent if the voltage has to be transformed.
+    reference: 40 percent, but only on electricity produced within the community; 20 percent if the voltage has to be transformed.
   - id: q076
     lang: en
     question: How long does it take to replace an old meter with a smart meter?
@@ -694,7 +718,7 @@ questions:
       - web-faq-tariffs#comment-les-fournisseurs-denergie-etablissent-ils-leurs-tarifs
       - directive-2024-4#n1
       - directive-2024-4#n2
-    reference: Yes, with the cost changes that led to it.
+    reference: Yes, to customers in basic supply, with the cost changes that led to it.
   - id: q079
     lang: en
     question: What is the maximum the grid operator must pay for the installation of an additional meter?
@@ -710,6 +734,9 @@ questions:
       - web-faq-basic-supply#was-ist-eine-ruckliefervergutung
       - web-faq-basic-supply#quest-ce-que-la-retribution-de-reprise-de-lelectricite
       - faq-energy-strategy#n1.7
+      - faq-energy-strategy#n2.17
+      - faq-energy-strategy#n9.7
+      - pv-flexibility#n4.3
     reference: Yes, to a third party on the free market.
   - id: q081
     lang: de
@@ -782,7 +809,7 @@ questions:
     question: Quel est le montant de la caution que mon fournisseur peut demander ?
     answerable: false
     distance: near
-    reference: Non réglé.
+    reference: Le montant d’une caution ne figure pas dans les documents.
   - id: q093
     lang: fr
     question: Puis-je déduire mon installation photovoltaïque de mes impôts dans le canton de Vaud ?
