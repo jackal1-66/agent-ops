@@ -10,32 +10,32 @@ Written by `agent-ops evaluate report`. Square brackets: 95 % interval from 10 0
 
 | mode | hit@1 | hit@6 | hit@10 | MRR@10 |
 | --- | --- | --- | --- | --- |
-| keyword | 45% [34%, 56%] | 76% [66%, 85%] | 82% [74%, 90%] | 59% [51%, 68%] |
-| vector | 68% [57%, 78%] | 95% [90%, 99%] | 99% [96%, 100%] | 79% [72%, 86%] |
-| vector_rerank | 84% [75%, 91%] | 96% [91%, 100%] | 99% [96%, 100%] | 89% [83%, 94%] |
-| hybrid | 59% [48%, 70%] | 91% [85%, 96%] | 92% [86%, 98%] | 73% [65%, 80%] |
-| hybrid_rerank | 84% [75%, 91%] | 96% [91%, 100%] | 99% [96%, 100%] | 89% [83%, 94%] |
+| keyword | 11% [5%, 19%] | 34% [24%, 45%] | 42% [31%, 54%] | 19% [13%, 27%] |
+| vector | 72% [62%, 82%] | 92% [86%, 98%] | 96% [91%, 100%] | 80% [73%, 87%] |
+| vector_rerank | 76% [66%, 85%] | 94% [88%, 99%] | 98% [94%, 100%] | 84% [77%, 91%] |
+| hybrid | 35% [25%, 45%] | 66% [55%, 76%] | 84% [75%, 91%] | 47% [38%, 56%] |
+| hybrid_rerank | 74% [64%, 84%] | 94% [88%, 99%] | 98% [94%, 100%] | 83% [76%, 89%] |
 
 What each step adds, in percentage points, on the same questions:
 
 | step | hit@1 | hit@6 | hit@10 | MRR@10 |
 | --- | --- | --- | --- | --- |
-| vector search added to keyword search | +14 [+2, +25] | +15 [+8, +22] | +10 [+4, +18] | +13 [+7, +20] |
-| keyword search added to vector search | -9 [-20, +2] | -4 [-10, +2] | -6 [-12, -1] | -6 [-14, +2] |
-| re-ranking added to vector search | +16 [+6, +26] | +1 [-2, +5] | +0 (no question changed) | +11 [+4, +17] |
-| re-ranking added to both | +25 [+15, +36] | +5 [+0, +11] | +6 [+1, +12] | +17 [+9, +24] |
-| keyword search added to vector search with re-ranking | +0 (no question changed) | +0 (no question changed) | +0 (no question changed) | +0 [+0, +0] |
-| everything compared with vector search | +16 [+6, +26] | +1 [-2, +5] | +0 (no question changed) | +11 [+4, +17] |
+| vector search added to keyword search | +24 [+15, +34] | +32 [+21, +44] | +41 [+29, +54] | +28 [+21, +35] |
+| keyword search added to vector search | -38 [-49, -26] | -26 [-38, -15] | -12 [-21, -5] | -33 [-41, -24] |
+| re-ranking added to vector search | +4 [-4, +11] | +1 [-4, +6] | +1 [+0, +4] | +4 [-1, +10] |
+| re-ranking added to both | +39 [+28, +50] | +28 [+16, +39] | +14 [+6, +22] | +36 [+27, +44] |
+| keyword search added to vector search with re-ranking | -2 [-6, +0] | +0 (no question changed) | +0 [-4, +4] | -1 [-3, +0] |
+| everything compared with vector search | +1 [-6, +9] | +1 [-4, +6] | +1 [-2, +5] | +3 [-2, +8] |
 
 hit@6 by the language of the question:
 
-| mode | de (n=40) | en (n=14) | fr (n=26) |
-| --- | --- | --- | --- |
-| keyword | 75% [60%, 88%] | 57% [29%, 79%] | 88% [77%, 100%] |
-| vector | 98% [92%, 100%] | 100% [78%, 100%]\* | 88% [77%, 100%] |
-| vector_rerank | 98% [92%, 100%] | 93% [79%, 100%] | 96% [88%, 100%] |
-| hybrid | 88% [78%, 98%] | 93% [79%, 100%] | 96% [88%, 100%] |
-| hybrid_rerank | 98% [92%, 100%] | 93% [79%, 100%] | 96% [88%, 100%] |
+| mode | en (n=80) |
+| --- | --- |
+| keyword | 34% [24%, 45%] |
+| vector | 92% [86%, 98%] |
+| vector_rerank | 94% [88%, 99%] |
+| hybrid | 66% [55%, 76%] |
+| hybrid_rerank | 94% [88%, 99%] |
 
 ## Answering or refusing
 
@@ -43,15 +43,15 @@ Language model: Qwen3-14B-Q4_K_M. 100 questions. These numbers need no judge.
 
 |  | share | count |
 | --- | --- | --- |
-| wrong refusals: answerable, but refused | 6% [1%, 12%] | 5 of 80 |
-| … although the right passage was there | 3% [0%, 6%] | 2 of 77 |
-| … when the right passage was missing | 100% [44%, 100%]\* | 3 of 3 |
+| wrong refusals: answerable, but refused | 10% [4%, 18%] | 8 of 80 |
+| … although the right passage was there | 4% [0%, 9%] | 3 of 75 |
+| … when the right passage was missing | 100% [57%, 100%]\* | 5 of 5 |
 | unanswerable, but answered | 0% [0%, 16%]\* | 0 of 20 |
 | … question near the topic | 0% [0%, 23%]\* | 0 of 13 |
 | … question on another topic | 0% [0%, 35%]\* | 0 of 7 |
-| statements removed because no quote was verbatim | 5% [1%, 11%] | 7 of 134 |
+| statements removed because no quote was verbatim | 2% [0%, 4%] | 2 of 126 |
 
-Median time per question: 1.85 s for search, 7.8 s for the language model; slowest 3.55 s and 18.6 s. One question at a time. The times depend on the machine that ran 'evaluate answers'.
+Median time per question: 1.83 s for search, 7.2 s for the language model; slowest 4.49 s and 22.4 s. One question at a time. The times depend on the machine that ran 'evaluate answers'.
 
 ## Quality of the answers
 
@@ -59,10 +59,10 @@ Judged by another language model, Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M, no
 
 |  | share | count |
 | --- | --- | --- |
-| statements fully supported by their quotes | 83% [77%, 90%] | 106 of 127 |
-| statements partly supported | 12% [7%, 17%] | 15 of 127 |
-| statements not supported | 5% [2%, 9%] | 6 of 127 |
-| answers correct | 56% [44%, 67%] | 42 of 75 |
-| answers incomplete | 33% [23%, 44%] | 25 of 75 |
-| answers wrong | 11% [4%, 19%] | 8 of 75 |
-| planted errors noticed by the judge | 100% [88%, 100%]\* | 27 of 27 |
+| statements fully supported by their quotes | 86% [80%, 93%] | 107 of 124 |
+| statements partly supported | 14% [7%, 20%] | 17 of 124 |
+| statements not supported | 0% [0%, 3%]\* | 0 of 124 |
+| answers correct | 62% [51%, 74%] | 45 of 72 |
+| answers incomplete | 31% [21%, 42%] | 22 of 72 |
+| answers wrong | 7% [1%, 14%] | 5 of 72 |
+| planted errors noticed by the judge | 90% [79%, 100%] | 28 of 31 |

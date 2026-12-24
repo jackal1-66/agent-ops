@@ -5,14 +5,15 @@
 #
 # sections:  passages that answer the question, as work#anchor. Finding any one of them counts.
 #            The lists may be incomplete, so the measured hit rates are rather too low.
+# question:  all in English. Most of the passages exist only in German and French.
 # reference: the expected answer in short; for unanswerable questions, why there is none.
 # distance:  near = the documents treat the topic but not the question; far = another topic.
 
 reviewed: false
 questions:
   - id: q001
-    lang: de
-    question: Ich wohne in einer Mietwohnung und möchte einen günstigeren Stromanbieter. Geht das?
+    lang: en
+    question: I live in a rented flat and want a cheaper electricity supplier. Is that possible?
     answerable: true
     sections:
       - web-faq-tariffs#kann-ich-meinen-energielieferanten-wechseln
@@ -22,10 +23,10 @@ questions:
       - stromvg#art_6
       - web-basic-supply-and-free-market#basic-supply-and-free-market
       - web-electricity-prices-and-tariffs#basic-supply-and-free-market
-    reference: Nein. Haushalte unter 100 MWh (100 000 kWh) pro Jahr sind in der Grundversorgung gebunden.
+    reference: No. Households using less than 100 MWh (100,000 kWh) a year are tied to the basic supply.
   - id: q002
-    lang: de
-    question: Bis wann muss unser Netzbetreiber die Tarife für das nächste Jahr veröffentlichen?
+    lang: en
+    question: By when does our grid operator have to publish the tariffs for next year?
     answerable: true
     sections:
       - web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben
@@ -33,10 +34,10 @@ questions:
       - stromvv#art_7_b
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-    reference: Bis zum 31. August.
+    reference: By 31 August.
   - id: q003
-    lang: de
-    question: Kann der Strompreis mitten im Jahr erhöht werden?
+    lang: en
+    question: Can the electricity price be raised in the middle of the year?
     answerable: true
     sections:
       - web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben
@@ -47,20 +48,20 @@ questions:
       - stromvv#art_4
       - web-faq-tariffs#darf-der-netzbetreiber-die-schlussrechnung-fur-das-jahr-2026-z-b-auf-grundlage-d
       - web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-de-calculer-le-decompte-final-de-lanne
-    reference: Nein, in der Grundversorgung sind die Tarife für ein Jahr fest.
+    reference: No, in the basic supply the tariffs are fixed for one year.
   - id: q004
-    lang: de
-    question: Mein Zähler wurde im Oktober abgelesen. Darf der neue Tarif ab da schon gelten?
+    lang: en
+    question: My meter was read in October. Can the new tariff already apply from then?
     answerable: true
     sections:
       - web-faq-tariffs#darf-der-netzbetreiber-die-ab-dem-1-januar-2027-geltenden-tarife-bereits-ab-dem
       - web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-dappliquer-les-tarifs-en-vigueur-a-par
       - web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben
       - web-faq-tariffs#quand-les-tarifs-sont-ils-publies
-    reference: Nein, erst für den Verbrauch ab dem 1. Januar.
+    reference: No, only to consumption from 1 January.
   - id: q005
-    lang: de
-    question: Darf mein Verbrauch geschätzt werden, wenn ich noch einen alten Zähler habe?
+    lang: en
+    question: May my consumption be estimated if I still have an old meter?
     answerable: true
     sections:
       - web-faq-tariffs#darf-der-netzbetreiber-einen-teil-des-jahresverbrauchs-schatzen-oder-hochrechnen
@@ -69,18 +70,18 @@ questions:
       - web-faq-tariffs#le-gestionnaire-du-reseau-a-t-il-le-droit-de-calculer-le-decompte-final-de-lanne
       - web-faq-tariffs#gibt-es-vorgaben-wie-der-netzbetreiber-den-jahresverbrauch-schatzen-oder-hochrec
       - web-faq-tariffs#existe-t-il-des-dispositions-sur-la-maniere-dont-le-gestionnaire-du-reseau-doit
-    reference: Ja, sofern kein Smart Meter installiert ist, nachvollziehbar und nach sachlichen Kriterien.
+    reference: Yes, as long as no smart meter is installed; the estimate must be traceable and based on objective criteria.
   - id: q006
-    lang: de
-    question: Ich war fast das ganze Jahr im Ausland, die Schätzung meines Verbrauchs stimmt nicht. Was kann ich tun?
+    lang: en
+    question: I was abroad for almost the whole year and the estimate of my consumption is wrong. What can I do?
     answerable: true
     sections:
       - web-faq-tariffs#mein-jahresverbrauch-weicht-erheblich-vom-vorjahresverbrauch-ab-darf-der-netzbet
       - web-faq-tariffs#ma-consommation-annuelle-differe-beaucoup-de-celle-de-lannee-derniere-le-gestion
-    reference: Den Netzbetreiber informieren; er muss erhebliche Abweichungen berücksichtigen, allenfalls Zwischenablesung.
+    reference: Tell the grid operator; it must take considerable deviations into account, if necessary with an interim reading.
   - id: q007
-    lang: de
-    question: Aus welchen Teilen besteht der Strompreis?
+    lang: en
+    question: What parts make up the electricity price?
     answerable: true
     sections:
       - web-faq-tariffs#was-ist-eigentlich-ein-stromtarif
@@ -89,90 +90,90 @@ questions:
       - directive-2025-5#n2
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-    reference: Energie, Netznutzung, Messung, Abgaben an Gemeinwesen und Netzzuschlag, dazu kleinere Posten wie die Stromreserve.
+    reference: Energy, grid use, metering, charges to public authorities and the grid surcharge, plus smaller items such as the electricity reserve.
   - id: q008
-    lang: de
-    question: Wie hoch ist der Netzzuschlag?
+    lang: en
+    question: How high is the grid surcharge?
     answerable: true
     sections:
       - web-faq-tariffs#was-ist-eigentlich-ein-stromtarif
       - web-faq-tariffs#quest-ce-quun-tarif-de-lelectricite
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-    reference: 2,3 Rappen pro kWh.
+    reference: 2.3 centimes per kWh.
   - id: q009
-    lang: de
-    question: Was kostet Strom 2027 im Mittel für einen typischen Haushalt mit 4500 kWh?
+    lang: en
+    question: What does electricity cost on average in 2027 for a typical household using 4500 kWh?
     answerable: true
     sections:
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-    reference: 26,5 Rp./kWh, rund 1194 Franken im Jahr (Median).
+    reference: 26.5 centimes per kWh, about 1194 francs a year (median).
   - id: q010
-    lang: de
-    question: Um wie viel sinkt der mittlere Energietarif 2027 gegenüber 2026?
+    lang: en
+    question: By how much does the average energy tariff fall in 2027 compared with 2026?
     answerable: true
     sections:
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-    reference: Von 12,11 auf 11,35 Rp./kWh, also um 6,28 Prozent.
+    reference: From 12.11 to 11.35 centimes per kWh, so by 6.28 percent.
   - id: q011
-    lang: de
-    question: Unser Betrieb ist seit Jahren im freien Markt. Können wir zurück in die Grundversorgung?
+    lang: en
+    question: Our company has been in the free market for years. Can we return to the basic supply?
     answerable: true
     sections:
       - web-faq-basic-supply#gibt-es-moglichkeiten-fur-grossverbraucher-in-die-grundversorgung-zuruckzukehren
       - web-faq-basic-supply#les-grands-consommateurs-ont-ils-la-possibilite-de-retourner-dans-lapprovisionne
       - stromvv#art_11
-    reference: 'Grundsätzlich nein: einmal frei, immer frei. Ausnahme: Teilnahme an einem Zusammenschluss zum Eigenverbrauch (ZEV); allenfalls Neubeurteilung, wenn sich die Verbrauchsstätte völlig verändert.'
+    reference: 'In principle no: once free, always free. Exception: joining a self-consumption group (ZEV); possibly a new assessment if the site has changed completely.'
   - id: q012
-    lang: de
-    question: Was passiert, wenn mein Stromlieferant im freien Markt ausfällt?
+    lang: en
+    question: What happens if my electricity supplier in the free market fails?
     answerable: true
     sections:
       - web-faq-basic-supply#was-heisst-ersatzversorgung
       - web-faq-basic-supply#quest-ce-que-lapprovisionnement-de-remplacement
-    reference: 'Ersatzversorgung: Strom kommt weiter aus dem lokalen Netz, gesetzlich nicht geregelt, vertraglich zu vereinbaren.'
+    reference: 'Substitute supply: electricity still comes from the local grid; this is not regulated by law and should be agreed by contract.'
   - id: q013
-    lang: de
-    question: Muss der Netzbetreiber den überschüssigen Strom meiner Solaranlage abnehmen?
+    lang: en
+    question: Does the grid operator have to take the surplus electricity from my solar panels?
     answerable: true
     sections:
       - web-faq-basic-supply#was-ist-eine-ruckliefervergutung
       - web-faq-basic-supply#quest-ce-que-la-retribution-de-reprise-de-lelectricite
       - faq-energy-strategy#n1.7
       - faq-energy-strategy#n1.8
-    reference: Ja, der lokale Netzbetreiber ist zur Abnahme und Vergütung verpflichtet.
+    reference: Yes, the local grid operator must take it and pay for it.
   - id: q014
-    lang: de
-    question: Wer entscheidet bei Streit über die Vergütung für eingespeisten Strom, wenn es keinen Vertrag gibt?
+    lang: en
+    question: Who decides in a dispute about the payment for electricity fed into the grid if there is no contract?
     answerable: true
     sections:
       - web-faq-basic-supply#was-gilt-fur-die-kompetenzaufteilung-bei-der-ruckliefervergutung
       - web-faq-basic-supply#comment-se-repartissent-les-competences-en-matiere-de-retribution-de-reprise
       - faq-energy-strategy#n6.22
-    reference: Ohne Vereinbarung die ElCom; bei vereinbarter Vergütung die Zivilgerichte oder kantonale Verwaltungsbehörden.
+    reference: Without an agreement, ElCom; if the payment was agreed, the civil courts or cantonal administrative authorities.
   - id: q015
-    lang: de
-    question: Was ist ein Herkunftsnachweis?
+    lang: en
+    question: What is a guarantee of origin?
     answerable: true
     sections:
       - web-faq-basic-supply#was-sind-herkunftsnachweise
       - web-faq-basic-supply#quest-ce-quune-garantie-dorigine
-    reference: Digitales Zertifikat über Zeitraum, Ort und Art der Stromerzeugung, eines pro kWh.
+    reference: A digital certificate of the period, place and type of electricity production, one per kWh.
   - id: q016
-    lang: de
-    question: Wie widerspreche ich der weiteren Steuerung meines Boilers durch den Netzbetreiber?
+    lang: en
+    question: How do I object to the grid operator continuing to control my water heater?
     answerable: true
     sections:
       - web-faq-basic-supply#wie-muss-ein-flexibilitatsinhaber-vorgehen-um-die-weiternutzung-seiner-bestehend
       - web-faq-basic-supply#comment-un-detenteur-de-flexibilite-doit-il-proceder-pour-interdire-la-poursuite
       - stromvv#art_19_d
       - faq-energy-strategy#n8.4
-    reference: Schriftlich per Briefpost, innert 30 Tagen nach der jährlichen Information oder mit drei Monaten Frist auf Ende Kalenderjahr.
+    reference: In writing by post, within 30 days of the yearly information, or with three months' notice to the end of a calendar year.
   - id: q017
-    lang: de
-    question: Bekomme ich Geld, wenn der Netzbetreiber meine Einspeisung im garantierten Umfang drosselt?
+    lang: en
+    question: Do I get money if the grid operator curtails my feed-in within the guaranteed limit?
     answerable: true
     sections:
       - stromvv#art_19_c
@@ -181,93 +182,93 @@ questions:
       - pv-flexibility#n3.1
       - pv-flexibility#n4.4.1
       - pv-flexibility#n4.4.3
-    reference: Nein, die garantierte Nutzung von Flexibilität wird nicht vergütet.
+    reference: No, the guaranteed use of flexibility is not paid for.
   - id: q018
-    lang: de
-    question: Wie viel Prozent meiner Solarproduktion darf der Verteilnetzbetreiber ohne meine Zustimmung abregeln?
+    lang: en
+    question: What percentage of my solar production may the distribution grid operator curtail without my consent?
     answerable: true
     sections:
       - stromvv#art_19_c
       - pv-flexibility#n1.1
       - pv-flexibility#n3.1
       - faq-energy-strategy#n8.10
-    reference: Höchstens 3 Prozent der jährlich erzeugten Energie am Anschlusspunkt.
+    reference: At most 3 percent of the energy produced per year at the connection point.
   - id: q019
-    lang: de
-    question: Bin ich verpflichtet, einen digitalen Stromzähler einbauen zu lassen?
+    lang: en
+    question: Am I obliged to have a digital electricity meter installed?
     answerable: true
     sections:
       - web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer
       - web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel
       - smart-meter-notice#n2
       - smart-meter-notice#n1
-    reference: Ja, es braucht keine Zustimmung und es gibt keinen Anspruch auf den alten Zähler.
+    reference: Yes, no consent is needed and there is no right to keep the old meter.
   - id: q020
-    lang: de
-    question: Was kostet mich die Ablesung von Hand, wenn ich den Smart Meter ablehne?
+    lang: en
+    question: What does manual meter reading cost me if I refuse the smart meter?
     answerable: true
     sections:
       - web-faq-smart-meters#darf-der-netzbetreiber-mehrkosten-fur-die-manuelle-ablesung-im-zusammenhang-mit
       - web-faq-smart-meters#le-gestionnaire-de-reseau-a-t-il-le-droit-de-facturer-individuellement-des-couts
-    reference: Mehrkosten können individuell verrechnet werden; etwa 90 bis 120 Franken pro Jahr gelten als unauffällig.
+    reference: Extra costs can be charged individually; about 90 to 120 francs a year are considered unremarkable.
   - id: q021
-    lang: de
-    question: Wie lange ist der Strom weg, wenn der neue Zähler montiert wird?
+    lang: en
+    question: How long is the power off while the new meter is being installed?
     answerable: true
     sections:
       - web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer
       - web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel
-    reference: 20 bis 30 Minuten.
+    reference: 20 to 30 minutes.
   - id: q022
-    lang: de
-    question: Wie teuer ist ein Verfahren vor der ElCom, wenn ich den Smart Meter verweigere?
+    lang: en
+    question: How expensive are proceedings before ElCom if I refuse the smart meter?
     answerable: true
     sections:
       - smart-meter-notice#n3.1
-    reference: Mit einem vierstelligen Betrag ist zu rechnen; die unterliegende Partei zahlt.
+    reference: Expect a four-digit amount in francs; the losing party pays.
   - id: q023
-    lang: de
-    question: Sind Smart Meter wegen der Strahlung gefährlich?
+    lang: en
+    question: Are smart meters dangerous because of their radiation?
     answerable: true
     sections:
       - web-faq-smart-meters#wie-steht-es-um-den-gesundheitsschutz-und-die-strahlenbelastung
       - web-faq-smart-meters#quen-est-il-de-la-protection-de-la-sante-et-de-lexposition-au-rayonnement
-    reference: Sie müssen die Grenzwerte der NISV einhalten; die Emissionen sind im Vergleich zu Handys gering.
+    reference: They must respect the limits of the ordinance on non-ionising radiation (NISV); their emissions are low compared with mobile phones.
   - id: q024
-    lang: de
-    question: Wem gehören die Daten meines Smart Meters?
+    lang: en
+    question: Who owns the data from my smart meter?
     answerable: true
     sections:
       - web-faq-smart-meters#wie-steht-es-um-den-datenschutz-welche-daten-werden-erhoben-und-gespeichert-und
       - web-faq-smart-meters#quen-est-il-de-la-protection-des-donnees-quelles-donnees-sont-relevees-et-a-quel
-    reference: Dem Kunden; er entscheidet, wer sie ausser dem Netzbetreiber erhält.
+    reference: The customer, who decides who receives them apart from the grid operator.
   - id: q025
-    lang: de
-    question: Darf der Versorger mir per Fernschaltung den Strom abstellen, wenn ich nicht zahle?
+    lang: en
+    question: May the supplier cut off my power remotely if I don't pay?
     answerable: true
     sections:
       - web-faq-smart-meters#ist-es-erlaubt-einen-smartmeter-mit-circuit-breaker-zu-installieren-und-im-falle
       - web-faq-smart-meters#est-il-permis-dinstaller-un-compteur-intelligent-avec-disjoncteur-et-de-couper-l
       - faq-energy-strategy#n8.1
       - faq-energy-strategy#n8.2
-    reference: Nur in engen Grenzen; grundsätzlich braucht es eine separate Zustimmung, eine Klausel in den AGB genügt nicht.
+    reference: Only within narrow limits; in principle separate consent is needed, and a clause in the general terms and conditions is not enough.
   - id: q026
-    lang: de
-    question: Wie viele Tage muss ein intelligenter Zähler die Lastgänge speichern?
+    lang: en
+    question: For how many days must a smart meter store the load profiles?
     answerable: true
     sections:
       - stromvv#art_8_a_decies
-    reference: Mindestens sechzig Tage.
+    reference: At least sixty days.
   - id: q027
-    lang: de
-    question: Wie schnell muss der Netzbetreiber einen Smart Meter installieren, wenn unser ZEV das verlangt?
+    lang: en
+    question: How quickly must the grid operator install a smart meter if our self-consumption group (ZEV) asks for it?
     answerable: true
     sections:
       - stromvv#art_8_a_decies
-    reference: Innerhalb von drei Monaten.
+    reference: Within three months.
   - id: q028
-    lang: de
-    question: Welcher Anteil der Zähler muss bis Ende 2027 ersetzt sein?
+    lang: en
+    question: What share of the meters must be replaced by the end of 2027?
     answerable: true
     sections:
       - web-faq-smart-meters#weshalb-werden-smartmeter-eingebaut
@@ -278,80 +279,80 @@ questions:
       - web-metering#metering
       - smart-meter-duty#text
       - web-network#metering
-    reference: 80 Prozent im Netzgebiet.
+    reference: 80 percent in the grid area.
   - id: q029
-    lang: de
-    question: Wie gross ist der Rabatt auf die Netznutzung in einer lokalen Elektrizitätsgemeinschaft?
+    lang: en
+    question: How big is the discount on grid use in a local electricity community?
     answerable: true
     sections:
       - stromvv#art_19_h
-    reference: 40 Prozent auf dem Bezug von selbst erzeugtem Strom; 20 Prozent, wenn die Spannung transformiert werden muss.
+    reference: 40 percent on electricity produced within the community; 20 percent if the voltage has to be transformed.
   - id: q030
-    lang: de
-    question: Kann ich mich einer LEG im Nachbardorf anschliessen?
+    lang: en
+    question: Can I join a local electricity community (LEG) in the next village?
     answerable: true
     sections:
       - faq-energy-strategy#n9.3
       - stromvg#art_17_d
       - faq-energy-strategy#n9.2
       - faq-energy-strategy#n2.17
-    reference: Nur wenn das Dorf zur gleichen Gemeinde gehört; über die Gemeindegrenze hinaus ist es ausgeschlossen.
+    reference: Only if the village belongs to the same municipality; it is not possible across the municipal boundary.
   - id: q031
-    lang: de
-    question: Wie viel Produktionsleistung braucht eine lokale Elektrizitätsgemeinschaft mindestens?
+    lang: en
+    question: How much production capacity does a local electricity community need at least?
     answerable: true
     sections:
       - stromvv#art_19_e
       - faq-energy-strategy#n9.6
       - faq-energy-strategy#n9.2
-    reference: 5 Prozent der Anschlussleistung aller teilnehmenden Endverbraucher.
+    reference: 5 percent of the connection capacity of all participating end users.
   - id: q032
-    lang: de
-    question: Wie lange im Voraus muss die Gründung einer LEG gemeldet werden?
+    lang: en
+    question: How far in advance must the founding of a local electricity community (LEG) be announced?
     answerable: true
     sections:
       - stromvv#art_19_g
-    reference: Drei Monate im Voraus auf das Ende eines Monats.
+    reference: Three months in advance, to the end of a month.
   - id: q033
-    lang: de
-    question: Muss ich als Mieter zustimmen, wenn der Vermieter mir im Praxismodell Solarstrom verkauft?
+    lang: en
+    question: As a tenant, do I have to agree if the landlord sells me solar power under the "Praxismodell"?
     answerable: true
     sections:
       - self-consumption-model#n2.1
       - faq-energy-strategy#n2.19
-    reference: Ja, ausdrücklich; blosse Information ohne Ablehnung genügt nicht.
+    reference: Yes, explicitly; merely being informed and not objecting is not enough.
   - id: q034
-    lang: de
-    question: Reicht eine Mitteilung auf unserer Webseite, um Kunden über höhere Tarife zu informieren?
+    lang: en
+    question: Is a notice on our website enough to inform customers about higher tariffs?
     answerable: true
     sections:
       - directive-2024-4#n2
-    reference: Nein, die Mitteilung muss direkt an die Endverbraucher gehen, grundsätzlich schriftlich.
+    reference: No, the notice must go directly to the end users, in principle in writing.
   - id: q035
-    lang: de
-    question: Bis wann müssen wir die persönliche Mitteilung über Tarifänderungen spätestens an die Kunden verschicken?
+    lang: en
+    question: What is the latest date for sending customers the personal notice about tariff changes?
     answerable: true
     sections:
       - directive-2024-4#n2
-    reference: Bis 30. November; nach dem 31. August nur, wenn sie vorher auf der Webseite steht.
+    reference: 30 November; after 31 August only if the notice was on the website before.
   - id: q036
-    lang: de
-    question: Wie oft im Jahr müssen wir den Kunden eine Rechnung schicken?
+    lang: en
+    question: How many times a year do we have to send customers a bill?
     answerable: true
     sections:
       - faq-energy-strategy#n4.1
-    reference: Keine Vorschrift; eine Rechnung pro Jahr reicht, sofern die Weisung 5/2025 eingehalten ist.
+    reference: There is no rule; one bill a year is enough if directive 5/2025 is followed.
   - id: q037
-    lang: de
-    question: Gilt die 60-Franken-Regel noch für die Tarife 2026?
+    lang: en
+    question: Does the 60-franc rule still apply to the 2026 tariffs?
     answerable: true
     sections:
       - directive-2022-3#n0
       - faq-energy-strategy#n6.12
-    reference: Nein, sie gilt bis und mit Tarifjahr 2025.
+    reference: No, it applies up to and including the 2025 tariff year.
   - id: q038
-    lang: de
-    question: Innert welcher Zeit müssen wir eine Überdeckung an die Kunden zurückgeben?
+    lang: en
+    question: Within what time must we return a surplus cover to the customers?
     answerable: true
     sections:
       - stromvv#art_4_f
@@ -359,24 +360,24 @@ questions:
       - directive-2024-3#n1
       - directive-2024-3#n8
       - stromvv#art_8_a_quater
-    reference: Innert der nächsten drei Tarifjahre.
+    reference: Within the next three tariff years.
   - id: q039
-    lang: de
-    question: Wie hoch kann die Busse sein, wenn der Netzzugang vorsätzlich widerrechtlich verweigert wird?
+    lang: en
+    question: How high can the fine be if access to the grid is unlawfully and intentionally refused?
     answerable: true
     sections:
       - stromvg#art_29
-    reference: Bis zu 100 000 Franken.
+    reference: Up to 100,000 francs.
   - id: q040
-    lang: de
-    question: Wie viele Mitglieder hat die ElCom und wer wählt sie?
+    lang: en
+    question: How many members does ElCom have and who appoints them?
     answerable: true
     sections:
       - stromvg#art_21
-    reference: Fünf bis sieben Mitglieder, vom Bundesrat bestellt.
+    reference: Five to seven members, appointed by the Federal Council.
   - id: q041
-    lang: fr
-    question: Je suis locataire. Est-ce que je peux choisir un autre fournisseur d’électricité ?
+    lang: en
+    question: I am a tenant. Can I choose another electricity supplier?
     answerable: true
     sections:
       - web-faq-tariffs#kann-ich-meinen-energielieferanten-wechseln
@@ -386,10 +387,10 @@ questions:
       - stromvg#art_6
       - web-basic-supply-and-free-market#basic-supply-and-free-market
       - web-electricity-prices-and-tariffs#basic-supply-and-free-market
-    reference: Non, en dessous de 100 MWh par an on reste dans l’approvisionnement de base.
+    reference: No, below 100 MWh a year you stay in the basic supply.
   - id: q042
-    lang: fr
-    question: Jusqu’à quelle date les tarifs de l’année suivante doivent-ils être publiés ?
+    lang: en
+    question: What is the deadline for publishing the following year's tariffs?
     answerable: true
     sections:
       - web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben
@@ -397,10 +398,10 @@ questions:
       - stromvv#art_7_b
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-    reference: Au plus tard le 31 août.
+    reference: 31 August at the latest.
   - id: q043
-    lang: fr
-    question: Mon fournisseur a introduit un tarif basé sur la puissance. A-t-il le droit ?
+    lang: en
+    question: My supplier has introduced a tariff based on power. Is it allowed to?
     answerable: true
     sections:
       - web-faq-tariffs#mein-stromversorger-hat-einen-leistungstarif-eingefuhrt-ist-dies-zulassig
@@ -408,26 +409,26 @@ questions:
       - stromvv#art_18_a
       - faq-energy-strategy#n2.24
       - web-tariff-and-product-structures#various-ways-of-structuring-tariffs
-    reference: Oui, la législation actuelle l’autorise.
+    reference: Yes, current law allows it.
   - id: q044
-    lang: fr
-    question: À quoi servent les tarifs dynamiques ?
+    lang: en
+    question: What are dynamic tariffs for?
     answerable: true
     sections:
       - web-faq-tariffs#was-hat-es-mit-den-neuen-tarifmodellen-auf-sich-wozu-sind-zum-beispiel-dynamisch
       - web-faq-tariffs#qu-en-est-il-des-nouveaux-modeles-tarifaires-a-quoi-servent-par-exemple-les-tari
-    reference: À mieux utiliser le réseau et à réduire le besoin d’extension.
+    reference: To make better use of the grid and reduce the need to expand it.
   - id: q045
-    lang: fr
-    question: De combien baisse le tarif total d’un ménage type en 2027 ?
+    lang: en
+    question: By how much does the total tariff of a typical household fall in 2027?
     answerable: true
     sections:
       - web-faq-tariffs#wie-entwickeln-sich-die-tarife-2027
       - web-faq-tariffs#comment-evoluent-les-tarifs-en-2027
-    reference: D’environ 1,2 ct./kWh, à 26,5 ct./kWh.
+    reference: By about 1.2 centimes per kWh, to 26.5 centimes per kWh.
   - id: q046
-    lang: fr
-    question: L’ElCom peut-elle ordonner une baisse des tarifs ?
+    lang: en
+    question: Can ElCom order tariffs to be lowered?
     answerable: true
     sections:
       - stromvg#art_22
@@ -435,28 +436,28 @@ questions:
       - web-faq-tariffs#que-fait-lelcom-contre-les-augmentations-tarifaires
       - web-tasks#tasks
       - web-electricity-prices-and-tariffs#electricity-prices-and-tariffs
-    reference: Oui, elle peut ordonner une réduction ou interdire une augmentation.
+    reference: Yes, it can order a reduction or prohibit an increase.
   - id: q047
-    lang: fr
-    question: Puis-je refuser le compteur intelligent parce que je suis électrosensible ?
+    lang: en
+    question: Can I refuse the smart meter because I am electrosensitive?
     answerable: true
     sections:
       - smart-meter-notice#n3.2
       - smart-meter-notice#n2
       - web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer
       - web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel
-    reference: Pas de droit de refus; le gestionnaire peut laisser l’ancien compteur jusqu’à sa fin de vie et facturer les surcoûts.
+    reference: There is no right to refuse; the grid operator may leave the old meter until the end of its life and charge the extra costs.
   - id: q048
-    lang: fr
-    question: Combien coûte un compteur intelligent avec l’installation ?
+    lang: en
+    question: How much does a smart meter cost, including installation?
     answerable: true
     sections:
       - web-faq-smart-meters#darf-der-endverbraucher-den-einsatz-eines-smartmeters-verweigern-wie-lange-dauer
       - web-faq-smart-meters#le-consommateur-final-a-t-il-le-droit-de-refuser-lutilisation-dun-compteur-intel
-    reference: Environ 250 francs, payés d’abord par le gestionnaire de réseau.
+    reference: About 250 francs, paid at first by the grid operator.
   - id: q049
-    lang: fr
-    question: À quelle fréquence le compteur intelligent envoie-t-il les données au gestionnaire de réseau ?
+    lang: en
+    question: How often does the smart meter send data to the grid operator?
     answerable: true
     sections:
       - web-faq-smart-meters#wie-steht-es-um-den-datenschutz-welche-daten-werden-erhoben-und-gespeichert-und
@@ -464,10 +465,10 @@ questions:
       - web-faq-smart-meters#was-sind-lastgangdaten-und-wozu-sind-sie-nutzlich
       - web-faq-smart-meters#que-sont-les-donnees-relatives-aux-courbes-de-charge-et-a-quoi-servent-elles
       - stromvv#art_8_d
-    reference: En règle générale une fois par jour.
+    reference: As a rule once a day.
   - id: q050
-    lang: fr
-    question: Pendant combien d’années puis-je consulter mes courbes de charge de quinze minutes ?
+    lang: en
+    question: For how many years back can I look at my fifteen-minute load profiles?
     answerable: true
     sections:
       - stromvv#art_8_a_decies
@@ -477,124 +478,124 @@ questions:
       - faq-energy-strategy#n7.9
       - faq-energy-strategy#n9.9
       - smart-meter-duty#text
-    reference: Pendant les cinq dernières années.
+    reference: For the last five years.
   - id: q051
-    lang: fr
-    question: Ma facture a augmenté à cause du nouveau tarif de mesure alors que ma consommation est la même. Est-ce légal ?
+    lang: en
+    question: My bill went up because of the new metering tariff although I use the same amount. Is that legal?
     answerable: true
     sections:
       - faq-energy-strategy#n7.7
-    reference: 'Oui, en principe: depuis 2026 les coûts de mesure sont facturés séparément.'
+    reference: 'Yes, in principle: since 2026 metering costs are billed separately.'
   - id: q052
-    lang: fr
-    question: Qui doit payer la rémunération de mesure dans une communauté électrique locale ?
+    lang: en
+    question: Who has to pay the metering charge in a local electricity community?
     answerable: true
     sections:
       - faq-energy-strategy#n9.5
-    reference: Les consommateurs finaux individuels.
+    reference: The individual end users.
   - id: q053
-    lang: fr
-    question: Quelle est la réduction du tarif d’utilisation du réseau pour une CEL qui utilise plusieurs niveaux de tension ?
+    lang: en
+    question: What is the reduction of the grid tariff for a local electricity community that uses several voltage levels?
     answerable: true
     sections:
       - stromvv#art_19_h
-    reference: 20 pour cent.
+    reference: 20 percent.
   - id: q054
-    lang: fr
-    question: Que doivent régler par écrit les participants d’une CEL entre eux ?
+    lang: en
+    question: What must the members of a local electricity community settle among themselves in writing?
     answerable: true
     sections:
       - stromvv#art_19_f
-    reference: La représentation, la rétribution, la répartition des coûts, l’entrée et la sortie, etc.
+    reference: Representation, payment, sharing of costs, joining and leaving, etc.
   - id: q055
-    lang: fr
-    question: Quelles positions doivent figurer séparément sur la facture d’électricité ?
+    lang: en
+    question: Which items must be shown separately on the electricity bill?
     answerable: true
     sections:
       - stromvg#art_12
       - directive-2025-5#n2
-    reference: Énergie, réseau, mesure, redevances, supplément réseau, réserve, renforcements, mesures de soutien.
+    reference: Energy, grid, metering, public charges, grid surcharge, reserve, reinforcements, support measures.
   - id: q056
-    lang: fr
-    question: Un client qui change de fournisseur peut-il être facturé pour ce changement ?
+    lang: en
+    question: Can a customer be charged for changing supplier?
     answerable: true
     sections:
       - stromvg#art_12
-    reference: Non, pas à l’échéance contractuelle prévue.
+    reference: No, not if the change is at the end of the notice period in the contract.
   - id: q057
-    lang: fr
-    question: Dans quel délai un refus d’accès au réseau doit-il être motivé ?
+    lang: en
+    question: Within what time must a refusal of access to the grid be justified?
     answerable: true
     sections:
       - stromvg#art_13
-    reference: Dans les dix jours ouvrables suivant la demande, par écrit.
+    reference: Within ten working days of the request, in writing.
   - id: q058
-    lang: fr
-    question: Quand un gros consommateur doit-il annoncer qu’il veut passer sur le marché libre ?
+    lang: en
+    question: When must a large consumer announce that it wants to move to the free market?
     answerable: true
     sections:
       - stromvv#art_11
-    reference: Jusqu’au 31 octobre, pour le 1er janvier suivant.
+    reference: By 31 October, for the following 1 January.
   - id: q059
-    lang: fr
-    question: Comment la rétribution de reprise est-elle fixée si le producteur et le gestionnaire ne se mettent pas d’accord ?
+    lang: en
+    question: How is the payment for electricity fed into the grid set if the producer and the grid operator cannot agree?
     answerable: true
     sections:
       - faq-energy-strategy#n1.2
       - web-faq-basic-supply#was-gilt-fur-die-kompetenzaufteilung-bei-der-ruckliefervergutung
       - web-faq-basic-supply#comment-se-repartissent-les-competences-en-matiere-de-retribution-de-reprise
-    reference: '2026: prix de marché de référence de l’OFEN; dès 2027: prix spot; dans les deux cas avec un minimum garanti selon l’installation.'
+    reference: '2026: reference market price of the Federal Office of Energy; from 2027: spot price; in both cases with a guaranteed minimum depending on the installation.'
   - id: q060
-    lang: fr
-    question: Qui est compétent pour un litige entre le propriétaire et un locataire dans un RCP ?
+    lang: en
+    question: Who is responsible for a dispute between the owner and a tenant in a self-consumption group (ZEV)?
     answerable: true
     sections:
       - web-faq-basic-supply#wie-ist-die-kompetenzaufteilung-bei-zusammenschlussen-zum-eigenverbrauch-zev-und
       - web-faq-basic-supply#comment-se-repartissent-les-competences-en-matiere-de-regroupements-en-vue-de-la
       - faq-energy-strategy#n2.10
-    reference: Les tribunaux civils (relation interne); pour un bail, les autorités de conciliation peuvent être saisies.
+    reference: The civil courts (internal relationship); for a lease, the conciliation authorities can be called on.
   - id: q061
-    lang: fr
-    question: Un groupe électrogène diesel donne-t-il droit à la reprise de l’électricité ?
+    lang: en
+    question: Does the grid operator have to take electricity from a diesel generator?
     answerable: true
     sections:
       - faq-energy-strategy#n1.8
-    reference: Non. L’obligation de reprise ne vaut que pour l’électricité renouvelable et les installations de couplage chaleur-force.
+    reference: No. The obligation only covers renewable electricity and combined heat and power plants.
   - id: q062
-    lang: fr
-    question: Après combien de temps la plateforme de données doit-elle détruire les données de mesure ?
+    lang: en
+    question: After what time must the data platform destroy the metering data?
     answerable: true
     sections:
       - stromvv#art_8_a_octies
-    reference: Les données de mesure sont détruites après cinq ans, sauf si utiles au décompte ou anonymisées.
+    reference: After five years, unless they are needed for billing or anonymised.
   - id: q063
-    lang: fr
-    question: À qui appartient le réseau de transport suisse ?
+    lang: en
+    question: Who owns the Swiss transmission grid?
     answerable: true
     sections:
       - stromvg#art_18
-    reference: À la société nationale du réseau de transport, détenue en majorité par les cantons et les communes.
+    reference: The national grid company, which is majority-owned by the cantons and municipalities.
   - id: q064
-    lang: fr
-    question: Quelle part minimale d’énergie renouvelable indigène faut-il dans l’approvisionnement de base dès 2026 ?
+    lang: en
+    question: What minimum share of domestic renewable energy must the basic supply contain from 2026?
     answerable: true
     sections:
       - stromvv#art_4_a
       - faq-energy-strategy#n6.29
       - faq-energy-strategy#n6.34
       - faq-energy-strategy#n6.35
-    reference: 20 pour cent de l’électricité vendue; 50 pour cent de la production propre élargie renouvelable.
+    reference: 20 percent of the electricity sold; 50 percent of the extended own production from renewables.
   - id: q065
-    lang: fr
-    question: Les cotisations volontaires à un fonds écologique peuvent-elles être incluses dans le tarif de l’énergie ?
+    lang: en
+    question: Can voluntary contributions to an ecological fund be included in the energy tariff?
     answerable: true
     sections:
       - directive-2025-7#n3
       - directive-2025-7#n4
-    reference: Non, ce ne sont pas des coûts énergétiques imputables.
+    reference: No, they are not chargeable energy costs.
   - id: q066
-    lang: fr
-    question: Qu’est-ce que la régulation Sunshine apporte aux ménages ?
+    lang: en
+    question: What does the Sunshine regulation do for households?
     answerable: true
     sections:
       - web-faq-sunshine#was-bringt-die-sunshine-regulierung-der-offentlichkeit
@@ -603,7 +604,7 @@ questions:
       - web-faq-sunshine#quest-ce-que-la-regulation-sunshine
       - web-faq-sunshine#warum-braucht-es-die-sunshine-regulierung-uberhaupt
       - web-faq-sunshine#pourquoi-la-regulation-sunshine-est-elle-necessaire
-    reference: Plus de transparence sur les prix et la qualité.
+    reference: More transparency about prices and quality.
   - id: q067
     lang: en
     question: Can a household in Switzerland choose its electricity supplier?
@@ -739,95 +740,95 @@ questions:
       - pv-flexibility#n4.3
     reference: Yes, to a third party on the free market.
   - id: q081
-    lang: de
-    question: Wie hoch ist der Strompreis in der Stadt Zürich im Jahr 2027?
+    lang: en
+    question: How high is the electricity price in the city of Zurich in 2027?
     answerable: false
     distance: near
-    reference: Tarife einzelner Versorger stehen nicht in den Dokumenten.
+    reference: The documents do not contain the tariffs of individual suppliers.
   - id: q082
-    lang: de
-    question: Welche Wärmepumpe soll ich für mein Einfamilienhaus kaufen?
+    lang: en
+    question: Which heat pump should I buy for my house?
     answerable: false
     distance: far
-    reference: Kaufberatung.
+    reference: Buying advice.
   - id: q083
-    lang: de
-    question: Wie viel Förderung bekomme ich 2027 vom Kanton Bern für eine Batterie?
+    lang: en
+    question: How much funding will I get from the canton of Bern for a battery in 2027?
     answerable: false
     distance: near
-    reference: Kantonale Förderung.
+    reference: Cantonal funding.
   - id: q084
-    lang: de
-    question: Kann ich meine Stromrechnung in Raten bezahlen?
+    lang: en
+    question: Can I pay my electricity bill in instalments?
     answerable: false
     distance: near
-    reference: Zahlungsbedingungen des Versorgers.
+    reference: Terms of payment of the supplier.
   - id: q085
-    lang: de
-    question: Wie hoch sind die Mahngebühren bei verspäteter Zahlung der Stromrechnung?
+    lang: en
+    question: How high are the reminder fees if I pay my electricity bill late?
     answerable: false
     distance: near
-    reference: Nicht geregelt.
+    reference: Not regulated.
   - id: q086
-    lang: de
-    question: Wie viel Strom verbraucht ein Elektroauto auf 100 Kilometer?
+    lang: en
+    question: How much electricity does an electric car use per 100 kilometres?
     answerable: false
     distance: far
-    reference: Technische Frage.
+    reference: Technical question.
   - id: q087
-    lang: de
-    question: Bis zu welchem Betrag haftet der Netzbetreiber, wenn wegen eines Stromausfalls mein Gefriergut verdirbt?
+    lang: en
+    question: Up to what amount is the grid operator liable if my frozen food spoils because of a power cut?
     answerable: false
     distance: near
-    reference: Haftung.
+    reference: Liability.
   - id: q088
-    lang: de
-    question: Wie melde ich meinen Umzug beim Stromversorger an?
+    lang: en
+    question: How do I tell my electricity supplier that I am moving?
     answerable: false
     distance: near
-    reference: Kundenprozess.
+    reference: Supplier process.
   - id: q089
-    lang: de
-    question: Wie hoch ist der Gaspreis im Winter 2027?
+    lang: en
+    question: How high is the gas price in winter 2027?
     answerable: false
     distance: far
     reference: Gas.
   - id: q090
-    lang: fr
-    question: Quel est le prix de l’électricité à Lausanne en 2027 ?
+    lang: en
+    question: What is the price of electricity in Lausanne in 2027?
     answerable: false
     distance: near
-    reference: Tarif d’un fournisseur particulier.
+    reference: Tariff of an individual supplier.
   - id: q091
-    lang: fr
-    question: Combien de panneaux solaires faut-il pour une maison de 150 m² ?
+    lang: en
+    question: How many solar panels does a house of 150 m² need?
     answerable: false
     distance: near
-    reference: Question technique.
+    reference: Technical question.
   - id: q092
-    lang: fr
-    question: Quel est le montant de la caution que mon fournisseur peut demander ?
+    lang: en
+    question: How high is the deposit that my supplier can ask for?
     answerable: false
     distance: near
-    reference: Le montant d’une caution ne figure pas dans les documents.
+    reference: The documents do not give the amount of a deposit.
   - id: q093
-    lang: fr
-    question: Puis-je déduire mon installation photovoltaïque de mes impôts dans le canton de Vaud ?
+    lang: en
+    question: Can I deduct my solar installation from my taxes in the canton of Vaud?
     answerable: false
     distance: far
-    reference: Droit fiscal.
+    reference: Tax law.
   - id: q094
-    lang: fr
-    question: Quels sont les horaires du service clientèle le samedi ?
+    lang: en
+    question: What are the opening hours of customer service on Saturdays?
     answerable: false
     distance: far
-    reference: Information du fournisseur.
+    reference: Information from the supplier.
   - id: q095
-    lang: fr
-    question: Combien l’ElCom compte-t-elle d’employés au secrétariat technique ?
+    lang: en
+    question: How many people work in ElCom's technical secretariat?
     answerable: false
     distance: near
-    reference: L’effectif ne figure pas dans les documents.
+    reference: The documents do not give the number of staff.
   - id: q096
     lang: en
     question: What was the average electricity price in Germany in 2025?

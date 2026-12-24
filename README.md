@@ -82,10 +82,10 @@ echo "AGENT_OPS_LLM_API_KEY=$(cat data/run/llm-key)" >> .env
 ## Use
 
 ```bash
-agent-ops ask "Combien coûte un compteur intelligent ?"
+agent-ops ask "How much does a smart meter cost?"
 agent-ops search "smart meter data protection" --mode vector
 agent-ops serve                 # http://127.0.0.1:58000, documentation at /docs
-curl -s 127.0.0.1:58000/ask -H 'content-type: application/json' -d '{"question": "Darf mein Verbrauch geschätzt werden?"}'
+curl -s 127.0.0.1:58000/ask -H 'content-type: application/json' -d '{"question": "May my consumption be estimated?"}'
 ```
 
 The service has no login. It only listens on 127.0.0.1 and must not be opened to a network as it is.
@@ -107,7 +107,7 @@ AGENT_OPS_TEST_MODELS=1 ./scripts/check.sh
 
 ## Evaluation
 
-`eval/questions.yaml` holds 100 questions, 20 of which the documents do not answer. **Nobody has reviewed them yet**, so this page
+`eval/questions.yaml` holds 100 questions in English, 20 of which the documents do not answer. **Nobody has reviewed them yet**, so this page
 quotes no scores; the preliminary ones are in [results/evaluation.md](results/evaluation.md).
 
 ```bash
@@ -124,6 +124,7 @@ published without its consent. `results/` holds only numbers, verdicts and the i
 ## Limits
 
 - It is not legal advice, and it knows only the 55 documents: no tariffs of single suppliers, no contracts, no cantonal rules.
+- Questions in German and French work too, but the evaluation only covers English ones.
 - A literal quote can still be misread. The language model sometimes picks a true sentence that answers a neighbouring question.
 - Questions are stored with their answers in the table `requests`. Delete them according to your own rules on data protection.
 
