@@ -12,6 +12,12 @@ from psycopg import Connection
 from pydantic import BaseModel, ValidationError
 
 from agent_ops.answer import Assistant, Draft
+from agent_ops.evaluation.comparison import (
+    outcomes,
+    sign_test,
+    write_comparison,
+    write_outcomes,
+)
 from agent_ops.evaluation.judge import (
     CorrectnessVerdict,
     Judgement,
@@ -271,3 +277,50 @@ def test_report_and_sheet() -> None:
     assert (first["judge_support"], second["judge_support"]) == ("", "full")
     for text in ("Zitat", "90 Tage", "Il pleut", "Art. 1", FULL.reason):
         assert text not in public, "published tables hold no quotes, answers or reasons"
+
+
+def test_sign_test() -> None:
+    assert sign_test(0, 0) == 1
+    assert sign_test(3, 3) == 1
+    assert sign_test(5, 0) == sign_test(0, 5) == pytest.approx(2 / 32)
+    assert sign_test(8, 2) == pytest.approx(2 * (1 + 10 + 45) / 1024)
+
+
+def test_comparison() -> None:
+    questions = QuestionSet(reviewed=False, questions=(ASKED, UNANSWERABLE))
+    refusal = {"refusal_reason": "not_in_documents", "statements": []}
+    refused = [answered(key, "x").model_copy(update=refusal) for key in ("a", "b")]
+    replied = [answered("a", "90 Tage."), answered("b", "Il pleut.")]
+    correct = CorrectnessVerdict(reason="r", verdict="correct")
+
+    def judged(answers: AnswerRun, *judgements: Judgement) -> JudgeRun:
+        return JudgeRun(
+            reviewed=False,
+            judge_model="j",
+            answers_sha256=answers.sha256,
+            judgements=list(judgements),
+            controls=[],
+        )
+
+    before = AnswerRun(reviewed=False, language_model="m", results=refused)
+    after = AnswerRun(reviewed=False, language_model="m", results=replied)
+    verdict = Judgement(question="a", support=[FULL], correctness=correct)
+    old = outcomes(questions, before, judged(before))
+    new = outcomes(questions, after, judged(after, verdict))
+    text = write_comparison(questions, old, new, "j")
+    assert "No person has" in text
+    assert "Only the version after is correct: 1 questions. Only the version before: 0." in text
+    assert "p = 1.00" in text
+    rows = list(csv.DictReader(io.StringIO(write_outcomes(old, new))))
+    assert [(r["before"], r["after"]) for r in rows] == [
+        ("refused", "correct"),
+        ("refused", "answered"),
+    ]
+
+    with pytest.raises(MismatchError, match="other answers"):
+        outcomes(questions, after, judged(before))
+    with pytest.raises(MismatchError, match="no verdict"):
+        outcomes(questions, after, judged(after))
+    partial = after.model_copy(update={"results": replied[:1]})
+    with pytest.raises(MismatchError, match="other questions"):
+        outcomes(questions, partial, judged(partial))

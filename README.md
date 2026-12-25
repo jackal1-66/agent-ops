@@ -117,6 +117,7 @@ agent-ops evaluate search       # is the right passage found, with and without r
 agent-ops evaluate answers      # wrong refusals, answers without a source
 agent-ops evaluate judge        # a model of another family grades the answers (second server, see .env.example)
 agent-ops evaluate report       # tables with bootstrap intervals, and a sheet for checking by hand
+agent-ops evaluate compare --before DIR   # two versions on the same questions, with a sign test
 ```
 
 Complete runs, with answers and quotes, go to `data/evaluation/` and stay out of the repository, because quotes from ElCom may not be

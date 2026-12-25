@@ -13,6 +13,7 @@ import psycopg
 from agent_ops.answer import Assistant, record
 from agent_ops.config import Settings, load_settings
 from agent_ops.db import MigrationError, migrate, open_pool
+from agent_ops.evaluation.comparison import outcomes, write_comparison, write_outcomes
 from agent_ops.evaluation.judge import JudgeRun, judge_answers, run_controls
 from agent_ops.evaluation.questions import load_questions, unknown_sections
 from agent_ops.evaluation.report import MismatchError, write_public_table, write_report, write_sheet
@@ -183,6 +184,21 @@ def run_evaluate(settings: Settings, args: argparse.Namespace) -> None:
                 controls=run_controls(judge, answers, judgements),
             ),
         )
+    elif args.step == "compare":
+        if args.before is None:
+            raise EvaluationError("'compare' needs --before, the runs of the other version")
+        verdicts = [read(path / "judgements.json", JudgeRun) for path in (args.before, runs)]
+        if verdicts[0].judge_model != verdicts[1].judge_model:
+            raise EvaluationError("two different judges graded the versions")
+        old, new = (
+            outcomes(questions, read(path / "answers.json", AnswerRun), verdict)
+            for path, verdict in zip((args.before, runs), verdicts, strict=True)
+        )
+        comparison = write_comparison(questions, old, new, verdicts[0].judge_model)
+        args.results.mkdir(parents=True, exist_ok=True)
+        (args.results / "comparison.md").write_text(comparison, encoding="utf-8")
+        (args.results / "comparison.csv").write_text(write_outcomes(old, new), encoding="utf-8")
+        print(comparison)
     else:
         judged_path = runs / "judgements.json"
         judged = read(judged_path, JudgeRun) if judged_path.exists() else None
@@ -232,7 +248,7 @@ def build_parser() -> argparse.ArgumentParser:
     command.set_defaults(run=run_serve)
 
     command = commands.add_parser("evaluate", help="measure the quality with test questions")
-    command.add_argument("step", choices=["search", "answers", "judge", "report"])
+    command.add_argument("step", choices=["search", "answers", "judge", "report", "compare"])
     command.add_argument("--questions", type=Path, default=Path("eval/questions.yaml"))
     command.add_argument(
         "--runs",
@@ -240,7 +256,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="complete runs, not for publication (default: <storage>/evaluation)",
     )
     command.add_argument(
-        "--results", type=Path, default=Path("results"), help="tables of 'report', for publication"
+        "--before", type=Path, help="for 'compare': runs of the other version, same questions"
+    )
+    command.add_argument(
+        "--results", type=Path, default=Path("results"), help="tables, for publication"
     )
     command.set_defaults(run=run_evaluate)
     return parser
