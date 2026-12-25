@@ -27,6 +27,7 @@ class Outcome:
     # "refused", a verdict of the judge or, for unanswerable questions, "answered".
     result: str
     passage_found: bool
+    statements: tuple[str, ...] = ()
 
 
 def outcomes(questions: QuestionSet, answers: AnswerRun, judged: JudgeRun) -> list[Outcome]:
@@ -47,7 +48,8 @@ def outcomes(questions: QuestionSet, answers: AnswerRun, judged: JudgeRun) -> li
             result = verdict.verdict
         else:
             raise MismatchError(f"no verdict on the answer to {q.id}: run 'evaluate judge' again")
-        found.append(Outcome(q.id, q.answerable, result, answer.passage_found))
+        texts = tuple(s.text for s in answer.statements)
+        found.append(Outcome(q.id, q.answerable, result, answer.passage_found, texts))
     return found
 
 
@@ -74,6 +76,9 @@ def write_comparison(
     pairs = [(b, a) for b, a in zip(old, new, strict=True) if b.answerable]
     wins = sum(a.result == "correct" != b.result for b, a in pairs)
     losses = sum(b.result == "correct" != a.result for b, a in pairs)
+    # The judge should give the same answer the same verdict; if not, that is its noise.
+    same = [(b, a) for b, a in pairs if b.statements and b.statements == a.statements]
+    noise = sum(b.result != a.result for b, a in same)
     parts = ["# Comparison of two versions"]
     if not questions.reviewed:
         parts.append(UNREVIEWED)
@@ -98,6 +103,8 @@ def write_comparison(
         ),
         f"Only the version after is correct: {wins} questions. Only the version before: {losses}. "
         f"Two-sided sign test: p = {sign_test(wins, losses):.2f}.",
+        f"Both versions gave {len(same)} answerable questions exactly the same answer. The judge "
+        f"contradicted itself on {noise} of them.",
     ]
     return "\n\n".join(parts) + "\n"
 

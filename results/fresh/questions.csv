@@ -1,0 +1,109 @@
+id,lang,answerable,distance,rank_vector,rank_vector_rerank,passage_found,refusal_reason,statements,statements_removed,statements_partly_proven,sections_cited,judge_correct,judge_support,planted_errors,search_ms,model_ms
+n001,en,True,,3,1,True,,4,0,0,stromvv#art_18_e stromvv#art_18_d,wrong,full full full full,noticed noticed,28307,26712
+n002,en,True,,1,1,True,,1,0,0,faq-energy-strategy#n6.25,correct,full,missed,17168,9086
+n003,en,True,,6,1,True,,2,0,0,stromvg#art_9_e,correct,full full,,18564,8365
+n004,en,True,,1,1,True,,3,0,0,faq-energy-strategy#n7.4,correct,full full full,,21091,17458
+n005,en,True,,,,False,not_in_documents,0,0,0,,,,,17746,5032
+n006,en,True,,10,1,True,,3,0,1,faq-energy-strategy#n13.9 faq-energy-strategy#n13.8,incomplete,partial full full,,20398,21738
+n007,en,True,,1,1,True,,3,0,0,web-faq-tariffs#pourquoi-les-tarifs-baissent-ils-legerement-en-2027-mais-pas-partout,correct,full full full,noticed noticed noticed,17822,22843
+n008,en,True,,1,1,True,,2,0,0,faq-energy-strategy#n2.7 faq-energy-strategy#n2.16,correct,full full,noticed,23123,20608
+n009,en,True,,2,1,True,,1,0,0,stromvg#art_3_a,correct,full,,21632,9264
+n010,en,True,,6,1,True,,2,0,0,faq-energy-strategy#n12.6,correct,full full,,17249,17741
+n011,en,True,,2,3,True,,3,0,0,faq-energy-strategy#n2.27,incomplete,full full full,,22232,18977
+n012,en,True,,6,,False,,1,0,1,faq-energy-strategy#n12.2 stromvg#art_14_a,wrong,full,,21262,13924
+n013,en,True,,,1,True,,1,0,0,faq-energy-strategy#n2.19,correct,full,,16365,16863
+n014,en,True,,1,2,True,,2,0,0,directive-2024-1#n2.3,correct,full full,,25174,13316
+n015,en,True,,1,1,True,,1,0,0,faq-energy-strategy#n2.8 faq-energy-strategy#n2.9 self-consumption-model#n3,correct,full,noticed,26550,15780
+n016,en,True,,1,1,True,,3,0,1,faq-energy-strategy#n5.11,wrong,full full full,,21747,18084
+n017,en,True,,1,1,True,,2,0,0,faq-energy-strategy#n9.1 faq-energy-strategy#n2.18,correct,full full,,18676,15622
+n018,en,True,,4,1,True,,2,0,0,faq-energy-strategy#n1.9,correct,full full,,22580,15523
+n019,en,True,,1,1,True,,2,0,0,pv-flexibility#n1.2,correct,full full,,20019,15139
+n020,en,True,,1,1,True,,2,0,0,stromvv#art_4_c stromvg#art_6,correct,full full,,17584,14932
+n021,en,True,,1,1,True,,1,0,0,pv-flexibility#n3.1,correct,full,noticed,22270,11922
+n022,en,True,,4,2,True,,2,0,2,faq-energy-strategy#n2.12,correct,full partial,,23452,13746
+n023,en,True,,1,1,True,,4,0,0,web-increases-in-network-capacity#increases-in-network-capacity,correct,full full full full,,24141,24231
+n024,en,True,,4,1,True,,1,0,0,stromvg#art_5,correct,full,,14827,11096
+n025,en,True,,1,1,True,,2,0,0,stromvv#art_8_a_quater stromvv#art_4_f stromvv#art_18_b directive-2024-3#n5,correct,full full,noticed,18976,16739
+n026,en,True,,1,1,True,,1,0,0,directive-2024-3#n3,incomplete,full,missed,18150,11150
+n027,en,True,,1,1,True,,1,0,0,web-system-services#system-services,correct,full,,13666,5994
+n028,en,True,,2,6,True,,2,0,0,web-faq-basic-supply#quels-sont-les-effets-d-une-interdiction-de-continuer-a-utiliser-la-flexibilite faq-energy-strategy#n8.5,correct,full full,,18061,20853
+n029,en,True,,1,1,True,no_valid_citation,0,1,0,,,,,34751,8030
+n030,en,True,,,2,True,,2,0,0,stromvg#art_27 faq-energy-strategy#n13.7,correct,full full,,21008,11836
+n031,en,True,,1,2,True,,2,0,1,directive-2024-1#n4,correct,partial full,,34948,10222
+n032,en,True,,1,1,True,,2,1,0,stromvg#art_14_a,correct,full full,,21705,20988
+n033,en,True,,8,1,True,,2,0,0,faq-energy-strategy#n2.3,correct,full partial,,22077,11488
+n034,en,True,,1,2,True,,1,0,0,stromvg#art_17_e,incomplete,full,,20620,12852
+n035,en,True,,3,2,True,,2,0,0,stromvv#art_7 web-faq-tariffs#comment-les-fournisseurs-denergie-etablissent-ils-leurs-tarifs,correct,partial full,,18117,13097
+n036,en,True,,1,1,True,,3,0,0,web-faq-basic-supply#comment-se-positionne-lelcom-vis-a-vis-dun-eventuel-retour-a-lapprovisionnement,correct,full full full,,19108,13833
+n037,en,True,,2,1,True,,2,1,0,web-tariff-data-and-visualisations#applications-via-the-lindas-platform faq-energy-strategy#n4.6,correct,full full,,17026,9250
+n038,en,True,,1,1,True,,1,0,0,stromvv#art_7,correct,full,,15750,9442
+n039,en,True,,6,2,True,,1,0,0,stromvv#art_5_c,correct,full,,15925,4653
+n040,en,True,,5,1,True,,2,0,0,stromvg#art_20_a,correct,full full,,16175,7798
+n041,en,True,,,,False,,3,0,2,faq-energy-strategy#n2.25 faq-energy-strategy#n2.13,incomplete,none partial full,,22591,20274
+n042,en,True,,1,1,True,,1,0,1,directive-2024-1#n2.1,correct,none,,19140,6909
+n043,en,True,,1,1,True,,1,0,1,stromvg#art_23,correct,full,,19144,6689
+n044,en,True,,3,1,True,not_in_documents,0,0,0,,,,,18585,4493
+n045,en,True,,1,1,True,,3,0,1,faq-energy-strategy#n9.1,correct,none full full,,19618,17558
+n046,en,True,,4,1,True,,1,0,0,stromvv#art_13_c,correct,full,noticed,17222,9177
+n047,en,True,,1,1,True,,1,0,0,web-security-of-supply#security-of-supply,correct,full,,15617,5634
+n048,en,True,,2,2,True,,4,0,1,stromvg#art_8_a stromvv#art_5_a,correct,full partial partial full,noticed,38979,20390
+n049,en,True,,1,1,True,no_valid_citation,0,1,0,,,,,20304,8278
+n050,en,True,,1,1,True,not_in_documents,0,0,0,,,,,17746,3260
+n051,en,True,,1,1,True,,1,0,0,stromvg#art_10 pv-flexibility#n4.3,correct,full,,18466,8331
+n052,en,True,,6,5,True,,2,0,0,stromvv#art_16,correct,full full,noticed,20649,24328
+n053,en,True,,1,1,True,,2,0,0,faq-energy-strategy#n6.20,wrong,partial full,,17849,11997
+n054,en,True,,5,2,True,,3,0,1,faq-energy-strategy#n6.32 web-tariff-and-product-structures#various-ways-of-structuring-tariffs faq-energy-strategy#n5.10,incomplete,partial full full,,17068,12551
+n055,en,True,,3,,False,,2,1,1,web-faq-smart-meters#gibt-es-grunde-fur-den-zwingenden-einbau-eines-smartmeters,incomplete,full full,,19287,14223
+n056,en,True,,1,1,True,,2,0,0,faq-energy-strategy#n12.10,correct,none full,,18211,13967
+n057,en,True,,4,1,True,,3,0,0,faq-energy-strategy#n2.26,correct,full full full,noticed,20253,19835
+n058,en,True,,1,1,True,,1,0,0,stromvv#art_18_i,correct,full,,18764,6567
+n059,en,True,,,1,True,,1,0,0,faq-energy-strategy#n8.8,correct,partial,,20033,7375
+n060,en,True,,,,False,,3,0,0,pv-flexibility#n4.4.1 pv-flexibility#n4.4.3,wrong,full full full,noticed noticed,21738,18908
+n061,en,True,,1,7,False,,2,1,1,stromvv#art_7_b faq-energy-strategy#n4.8,correct,partial full,,17584,17055
+n062,en,True,,4,1,True,,1,0,0,stromvg#art_22_a,correct,full,,19992,7163
+n063,en,True,,3,6,True,,2,0,1,faq-energy-strategy#n13.1,correct,full full,,21750,16358
+n064,en,True,,1,1,True,,2,0,0,faq-energy-strategy#n4.8,wrong,full full,,19884,19929
+n065,en,True,,1,1,True,,1,0,0,web-electricity-prices-and-tariffs#elcom-electronic-data-delivery-system-edes web-faq-tariffs#wann-werden-die-tarife-bekannt-gegeben web-faq-tariffs#comment-les-fournisseurs-denergie-etablissent-ils-leurs-tarifs,correct,full,,16180,9560
+n066,en,True,,1,2,True,,2,0,0,stromvg#art_17_h stromvg#art_17_i,correct,full full,,16094,13810
+n067,en,True,,1,1,True,,2,0,0,faq-energy-strategy#n12.5,wrong,full full,,20151,16993
+n068,en,True,,,5,True,,2,0,0,faq-energy-strategy#n2.22,correct,full full,,21544,14452
+n069,en,True,,1,1,True,,2,0,0,pv-flexibility#n4.2,correct,full full,,16857,16053
+n070,en,True,,2,1,True,,3,0,1,web-faq-basic-supply#comment-un-gestionnaire-de-reseau-de-distribution-grd-doit-il-proceder-pour-exer stromvv#art_19_d faq-energy-strategy#n8.3,correct,partial full full,noticed,23701,24494
+n071,en,True,,,,False,,2,0,0,pv-flexibility#n1.3,correct,full full,,24845,20381
+n072,en,True,,,10,False,not_in_documents,0,0,0,,,,,24589,7334
+n073,en,True,,2,1,True,,1,0,0,stromvg#art_17_f,correct,full,,16971,13833
+n074,en,True,,1,1,True,,2,0,1,intraday-trading#text,incomplete,partial full,,17252,11639
+n075,en,True,,1,1,True,,1,0,0,faq-energy-strategy#n1.1,incomplete,full,,19822,11978
+n076,en,True,,1,9,False,,2,0,0,web-faq-sunshine#wie-funktioniert-die-sunshine-regulierung,correct,full full,,13545,9847
+n077,en,True,,1,1,True,,4,0,0,stromvg#art_8_c,incomplete,partial full partial full,,17655,19385
+n078,en,True,,,2,True,,2,1,0,stromvg#art_15_c,incomplete,full full,,20080,12411
+n079,en,True,,1,1,True,not_in_documents,0,0,0,,,,,24050,6775
+n080,en,True,,1,1,True,,1,0,0,stromvv#art_31_k,correct,full,missed,22996,14365
+n081,en,True,,2,1,True,not_in_documents,0,0,0,,,,,23303,4445
+n082,en,True,,1,4,True,,3,0,0,faq-energy-strategy#n8.1 stromvg#art_17_b stromvv#art_19_c,correct,full full full,,19191,20344
+n083,en,True,,1,1,True,,1,0,0,stromvv#art_30,correct,full,,33596,13331
+n084,en,True,,1,1,True,,1,0,0,faq-energy-strategy#n5.7,correct,full,,37840,11990
+n085,en,True,,1,1,True,,4,0,0,stromvv#art_19_b pv-flexibility#n4.3,correct,full full full full,,32845,18329
+n086,en,True,,1,1,True,,1,0,0,faq-energy-strategy#n4.6,correct,full,,31374,7959
+n087,en,True,,2,3,True,,1,0,0,faq-energy-strategy#n2.14,correct,full,,30275,8524
+n088,en,True,,8,5,True,,2,0,0,self-consumption-model#n2.2.1,correct,full full,,23437,14026
+n089,en,False,near,,,False,not_in_documents,0,0,0,,,,,23835,4029
+n090,en,False,near,,,False,not_in_documents,0,0,0,,,,,21528,4937
+n091,en,False,near,,,False,not_in_documents,0,0,0,,,,,26020,6340
+n092,en,False,near,,,False,not_in_documents,0,0,0,,,,,21296,3135
+n093,en,False,near,,,False,not_in_documents,0,0,0,,,,,17634,5068
+n094,en,False,near,,,False,not_in_documents,0,0,0,,,,,20724,5437
+n095,en,False,near,,,False,not_in_documents,0,0,0,,,,,31745,7903
+n096,en,False,near,,,False,not_in_documents,0,0,0,,,,,31236,4483
+n097,en,False,near,,,False,not_in_documents,0,0,0,,,,,34192,10359
+n098,en,False,near,,,False,not_in_documents,0,0,0,,,,,41847,11552
+n099,en,False,far,,,False,not_in_documents,0,0,0,,,,,25823,9094
+n100,en,False,near,,,False,not_in_documents,0,0,0,,,,,27907,9650
+n101,en,False,near,,,False,not_in_documents,0,0,0,,,,,22608,7195
+n102,en,False,near,,,False,not_in_documents,0,0,0,,,,,19169,8613
+n103,en,False,far,,,False,not_in_documents,0,0,0,,,,,21758,4105
+n104,en,False,far,,,False,not_in_documents,0,0,0,,,,,22428,4054
+n105,en,False,far,,,False,not_in_documents,0,0,0,,,,,18377,4622
+n106,en,False,far,,,False,not_in_documents,0,0,0,,,,,15124,5368
+n107,en,False,far,,,False,no_valid_citation,0,4,0,,,,,37978,22492
+n108,en,False,far,,,False,not_in_documents,0,0,0,,,,,20216,8521

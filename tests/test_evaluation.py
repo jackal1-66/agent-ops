@@ -311,6 +311,16 @@ def test_comparison() -> None:
     assert "No person has" in text
     assert "Only the version after is correct: 1 questions. Only the version before: 0." in text
     assert "p = 1.00" in text
+    assert "gave 0 answerable questions exactly the same answer" in text
+    incomplete = Judgement(
+        question="a",
+        support=[FULL],
+        correctness=CorrectnessVerdict(reason="r", verdict="incomplete"),
+    )
+    noisy = outcomes(questions, after, judged(after, incomplete))
+    text = write_comparison(questions, noisy, new, "j")
+    assert "gave 1 answerable questions exactly the same answer" in text
+    assert "contradicted itself on 1 of them" in text
     rows = list(csv.DictReader(io.StringIO(write_outcomes(old, new))))
     assert [(r["before"], r["after"]) for r in rows] == [
         ("refused", "correct"),

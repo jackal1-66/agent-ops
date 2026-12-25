@@ -112,6 +112,10 @@ AGENT_OPS_TEST_MODELS=1 ./scripts/check.sh
 `eval/questions.yaml` holds 106 questions in English, 20 of which the documents do not answer. **Several language models have checked them,
 no person has**, so this page quotes no scores; the estimates are in [results/evaluation.md](results/evaluation.md).
 
+`eval/fresh_questions.yaml` holds 108 more, checked in the same way. They were written after the design was finished, and the rules for using them
+were fixed before the first run. [results/fresh/](results/fresh/) has their results and a [comparison](results/fresh/comparison.md) with the
+version that still had a keyword search. Its times are long because the search ran on the CPU, with both versions at once.
+
 ```bash
 agent-ops evaluate search       # is the right passage found, with and without re-ranking?
 agent-ops evaluate answers      # wrong refusals, answers without a source
