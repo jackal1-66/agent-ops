@@ -2,6 +2,7 @@
 
 import os
 import re
+import threading
 import uuid
 import zlib
 from collections.abc import Iterator, Sequence
@@ -17,6 +18,7 @@ from agent_ops.answer import Support, SupportCheck
 from agent_ops.db import migrate
 from agent_ops.models import EMBEDDING_SIZE, Vectors
 from agent_ops.sources import Download, Source
+from tests.fake_model_server import make_server
 
 DATABASE_VARIABLE = "AGENT_OPS_TEST_DATABASE_URL"
 
@@ -141,3 +143,16 @@ def conn(schema_url: str) -> Iterator[psycopg.Connection[Any]]:
     with psycopg.connect(schema_url, autocommit=True) as connection:
         migrate(connection)
         yield connection
+
+
+@pytest.fixture
+def model_server(monkeypatch: pytest.MonkeyPatch) -> Iterator[str]:
+    """Address of a stand-in for the llama.cpp servers. Its key is 'right'."""
+    monkeypatch.setenv("LLAMA_API_KEY", "right")
+    server = make_server(0)
+    thread = threading.Thread(target=server.serve_forever)
+    thread.start()
+    yield f"http://127.0.0.1:{server.server_port}"
+    server.shutdown()
+    thread.join()
+    server.server_close()

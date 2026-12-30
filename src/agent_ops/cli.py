@@ -9,6 +9,7 @@ from pathlib import Path
 
 import httpx
 import psycopg
+from prometheus_client import start_http_server
 
 from agent_ops.answer import Assistant, record
 from agent_ops.config import Settings, load_settings
@@ -21,35 +22,55 @@ from agent_ops.evaluation.runs import AnswerRun, SearchRun, read, run_answers, s
 from agent_ops.evaluation.runs import run_search as run_search_questions
 from agent_ops.ingest import ingest
 from agent_ops.llm import QWEN_OPTIONS, ChatModel, LanguageModelError
-from agent_ops.models import BgeEmbedder, BgeReranker, ModelNotFoundError, download_model
+from agent_ops.models import (
+    BgeEmbedder,
+    BgeReranker,
+    Embedder,
+    ModelNotFoundError,
+    Reranker,
+    download_model,
+)
 from agent_ops.parsing import ParseError
+from agent_ops.remote import ModelServerError, RemoteEmbedder, RemoteReranker
 from agent_ops.search import MODES, Searcher
 from agent_ops.sources import DownloadError, fetch_all, load, load_sources
+from agent_ops.telemetry import add_traces
 
 
 class EvaluationError(RuntimeError):
     """The evaluation cannot run with these settings or questions."""
 
 
-def make_embedder(settings: Settings) -> BgeEmbedder:
+def server_key(settings: Settings) -> str | None:
+    return settings.llm_api_key.get_secret_value() if settings.llm_api_key else None
+
+
+def make_embedder(settings: Settings) -> Embedder:
+    if settings.embedder_url:
+        return RemoteEmbedder(settings.embedder_url, server_key(settings), settings.llm_timeout_s)
     return BgeEmbedder(settings.embedding_model, settings.embedding_revision, settings.device)
+
+
+def make_reranker(settings: Settings) -> Reranker:
+    if settings.reranker_url:
+        return RemoteReranker(settings.reranker_url, server_key(settings), settings.llm_timeout_s)
+    return BgeReranker(settings.reranker_model, settings.reranker_revision, settings.device)
 
 
 def make_searcher(settings: Settings) -> Searcher:
     return Searcher(
         make_embedder(settings),
-        BgeReranker(settings.reranker_model, settings.reranker_revision, settings.device),
+        make_reranker(settings),
         settings.candidates,
         settings.rerank_depth,
     )
 
 
 def make_language_model(settings: Settings) -> ChatModel:
-    key = settings.llm_api_key
     return ChatModel(
         settings.llm_url,
         settings.llm_model,
-        api_key=key.get_secret_value() if key else None,
+        api_key=server_key(settings),
         timeout_s=settings.llm_timeout_s,
         extra=QWEN_OPTIONS if "qwen3" in settings.llm_model.lower() else None,
     )
@@ -58,11 +79,10 @@ def make_language_model(settings: Settings) -> ChatModel:
 def make_judge(settings: Settings) -> ChatModel:
     if settings.judge_url is None or settings.judge_model is None:
         raise EvaluationError("set AGENT_OPS_JUDGE_URL and AGENT_OPS_JUDGE_MODEL")
-    key = settings.llm_api_key
     return ChatModel(
         settings.judge_url,
         settings.judge_model,
-        api_key=key.get_secret_value() if key else None,
+        api_key=server_key(settings),
         timeout_s=settings.llm_timeout_s,
     )
 
@@ -137,8 +157,13 @@ def run_serve(settings: Settings, args: argparse.Namespace) -> None:
             model.close()
             pool.close()
 
-    # There is no login, so only this machine may connect.
-    uvicorn.run(create_app(open_services), host="127.0.0.1", port=args.port)
+    app = create_app(open_services)
+    add_traces(app)
+    if args.metrics_port:
+        # A port of its own: the metrics are for Prometheus, not for the users.
+        start_http_server(args.metrics_port, addr=args.host)
+    # No access log: it would contain the questions of GET /search.
+    uvicorn.run(app, host=args.host, port=args.port, access_log=False)
 
 
 def run_evaluate(settings: Settings, args: argparse.Namespace) -> None:
@@ -243,7 +268,10 @@ def build_parser() -> argparse.ArgumentParser:
     command.add_argument("question")
     command.set_defaults(run=run_ask)
 
-    command = commands.add_parser("serve", help="start the HTTP service on 127.0.0.1")
+    command = commands.add_parser("serve", help="start the HTTP service")
+    # There is no login, so by default only this machine may connect.
+    command.add_argument("--host", default="127.0.0.1")
+    command.add_argument("--metrics-port", type=int, help="serve metrics for Prometheus here")
     command.add_argument("--port", type=int, default=58000)
     command.set_defaults(run=run_serve)
 
@@ -278,6 +306,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         MigrationError,
         MismatchError,
         ModelNotFoundError,
+        ModelServerError,
         ParseError,
         psycopg.OperationalError,
     ) as error:

@@ -17,8 +17,10 @@ from pydantic import BaseModel, StringConstraints
 
 from agent_ops.answer import Answer, Assistant, RefusalReason, record
 from agent_ops.llm import LanguageModelError
+from agent_ops.remote import ModelServerError
 from agent_ops.search import Mode, Passage, Searcher
 from agent_ops.sources import Lang
+from agent_ops.telemetry import ANSWERS, add_metrics
 
 log = logging.getLogger(__name__)
 
@@ -150,17 +152,36 @@ def create_app(open_services: Callable[[], AbstractContextManager[Services]]) ->
             await run_in_threadpool(manager.__exit__, None, None, None)
 
     app = FastAPI(title="agent-ops", version="0.1.0", lifespan=lifespan)
+    add_metrics(app)
 
     @app.exception_handler(LanguageModelError)
     async def language_model_failed(_: Request, error: LanguageModelError) -> JSONResponse:
         log.error("language model: %s", error)
         return JSONResponse({"detail": "The language model is not available."}, status_code=503)
 
+    @app.exception_handler(ModelServerError)
+    async def search_model_failed(_: Request, error: ModelServerError) -> JSONResponse:
+        log.error("search model: %s", error)
+        return JSONResponse({"detail": "The search is not available."}, status_code=503)
+
     @app.exception_handler(psycopg.OperationalError)
     @app.exception_handler(PoolTimeout)
     async def database_failed(_: Request, error: Exception) -> JSONResponse:
         log.error("database: %s", error)
         return JSONResponse({"detail": "The database is not available."}, status_code=503)
+
+    # The only async function: it needs no thread, so it answers even if all threads are busy.
+    @app.get("/livez", include_in_schema=False)
+    async def alive() -> dict[str, str]:
+        """Whether the process still reacts. If not, a restart helps."""
+        return {"status": "ok"}
+
+    @app.get("/readyz", include_in_schema=False)
+    def ready(services: Injected) -> dict[str, str]:
+        """Whether requests can be sent here. A restart would not help: the database is missing."""
+        with services.pool.connection(timeout=2) as conn:
+            conn.execute("SELECT 1")
+        return {"status": "ok"}
 
     # Plain functions, not async: FastAPI runs them in threads, so slow calls to the database
     # and the models do not stop other requests.
@@ -177,6 +198,7 @@ def create_app(open_services: Callable[[], AbstractContextManager[Services]]) ->
         with services.pool.connection() as conn:
             found = services.assistant.find(conn, body.question)
         answer = services.assistant.write(body.question, body.lang, found)
+        ANSWERS.labels(answer.refusal_reason or "answered").inc()
         with services.pool.connection() as conn:
             return to_response(record(conn, answer), answer)
 

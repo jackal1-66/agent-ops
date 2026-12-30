@@ -78,7 +78,14 @@ def open_pool(
     would, and it would stay open while the language model is writing.
     """
     pool: ConnectionPool[Connection[TupleRow]] = ConnectionPool(
-        database_url, kwargs={"autocommit": True}, min_size=1, max_size=max_size, open=False
+        database_url,
+        kwargs={"autocommit": True},
+        min_size=1,
+        max_size=max_size,
+        open=False,
+        # Test a connection before lending it: after a failover of the database the old ones are
+        # dead, and without the test each of them would cost one failed request.
+        check=ConnectionPool.check_connection,
     )
     try:
         pool.open(wait=True, timeout=timeout)

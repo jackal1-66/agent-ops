@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
     reranker_revision: str = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
     device: str = "auto"
+    # Servers for the two models above, for example llama.cpp. Without them they run in this
+    # process. They get the same key as the language model.
+    embedder_url: str | None = None
+    reranker_url: str | None = None
 
     # Candidates of the vector search, passages re-ranked, passages shown to the language model.
     candidates: int = Field(default=50, ge=1, le=200)
