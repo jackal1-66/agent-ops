@@ -1,0 +1,24 @@
+{{- if .Values.monitoring.enabled }}
+# Tells Prometheus which pods to ask for metrics.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "api") | nindent 4 }}
+spec:
+  selector:
+    matchLabels: {{- include "agent-ops.selector" (dict "root" $ "component" "api") | nindent 6 }}
+  podMetricsEndpoints:
+    - {port: metrics, interval: 10s}
+---
+# Grafana loads every ConfigMap with this label as a dashboard.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-dashboard
+  labels:
+    {{- include "agent-ops.labels" (dict "root" $ "component" "dashboard") | nindent 4 }}
+    grafana_dashboard: "1"
+data:
+  agent-ops.json: |- {{- .Files.Get "files/dashboard.json" | nindent 4 }}
+{{- end }}

@@ -1,0 +1,85 @@
+# Defaults: the real models on a computer without a GPU. values-ci.yaml replaces them for CI.
+
+image:
+  repository: localhost:5001/agent-ops-api
+  # Required, a git commit: --set image.tag=...
+  tag: ""
+
+# Made outside of this chart, by Terraform.
+# Keys: AGENT_OPS_DATABASE_URL, AGENT_OPS_LLM_API_KEY
+secretName: agent-ops
+# Changes when the secrets change, so that the pods restart and read them again.
+secretRevision: "0"
+serviceAccountName: agent-ops
+
+api:
+  replicas: 2
+  resources:
+    requests: {cpu: 250m, memory: 256Mi}
+    limits: {cpu: "2", memory: 512Mi}
+  # A rolling update waits this long for answers that are being written.
+  terminationGracePeriodSeconds: 300
+
+# Settings of the program, see src/agent_ops/config.py.
+config:
+  AGENT_OPS_STORAGE_DIR: /data
+  AGENT_OPS_LLM_MODEL: Qwen3-4B-Q4_K_M
+  AGENT_OPS_LLM_TIMEOUT_S: "900"
+  # Half of the default: every passage costs about a second of re-ranking without a GPU.
+  AGENT_OPS_RERANK_DEPTH: "20"
+
+tracing:
+  # Empty: no traces.
+  endpoint: ""
+
+ingress:
+  className: traefik
+  host: agent-ops.localhost
+  # The namespace of the ingress controller, the only one that may reach the service.
+  controllerNamespace: traefik
+
+monitoring:
+  enabled: true
+  namespace: monitoring
+
+ingest:
+  storage: 200Mi
+  resources:
+    requests: {cpu: 250m, memory: 512Mi}
+    limits: {cpu: "2", memory: 1Gi}
+
+modelServer:
+  image: ghcr.io/ggml-org/llama.cpp@sha256:78a923e719db95803ffc5d1ab7f2c34e75eaebf12aad0d22e4eeb2ecc6d1c97c
+  # true: fixed answers from modelServer.image, no model files. For CI.
+  fake: false
+
+# One Deployment and one Service each. "model" is an image that contains only the file model.gguf.
+models:
+  embedder:
+    model: localhost:5001/agent-ops-model-bge-m3:daec91ffb5dd
+    args: [--embedding, --pooling, cls, --ctx-size, "8192", --parallel, "4", --batch-size, "2048", --ubatch-size, "2048"]
+    threads: 2
+    resources:
+      requests: {cpu: "1", memory: 1500Mi}
+      limits: {cpu: "2", memory: 3Gi}
+    autoscaling:
+      minReplicas: 2
+      maxReplicas: 6
+      # Percent of the requested CPU, on average over the pods.
+      targetCPU: 80
+  reranker:
+    model: localhost:5001/agent-ops-model-bge-reranker-v2-m3:5df93be121c0
+    args: [--reranking, --ctx-size, "8192", --parallel, "4", --batch-size, "2048", --ubatch-size, "2048"]
+    threads: 8
+    replicas: 1
+    resources:
+      requests: {cpu: "2", memory: 1500Mi}
+      limits: {cpu: "8", memory: 3Gi}
+  llm:
+    model: localhost:5001/agent-ops-model-qwen3-4b:7485fe6f11af
+    args: [--ctx-size, "16384", --parallel, "2"]
+    threads: 12
+    replicas: 1
+    resources:
+      requests: {cpu: "4", memory: 5Gi}
+      limits: {cpu: "12", memory: 8Gi}

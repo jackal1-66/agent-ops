@@ -1,0 +1,60 @@
+# Only the service (and its jobs) may reach the database.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  podSelector:
+    matchExpressions:
+      # Also the copy that scripts/restore_test.sh makes.
+      - {key: cnpg.io/cluster, operator: In, values: [{{ .Release.Name }}, {{ .Release.Name }}-restored]}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: agent-ops}
+            matchExpressions:
+              - {key: app.kubernetes.io/component, operator: In, values: [api, migrate, ingest, evaluate]}
+        # Primary and standby copy from each other.
+        - podSelector:
+            matchLabels: {cnpg.io/cluster: {{ .Release.Name }}}
+      ports: [{port: 5432}]
+    # The operator asks every instance how it is.
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ .Values.operatorNamespace }}}
+        - podSelector:
+            matchLabels: {cnpg.io/cluster: {{ .Release.Name }}}
+      ports: [{port: 8000}]
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ .Values.monitoring.namespace }}}
+      ports: [{port: 9187}]
+---
+# Only the database may reach its backups.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-object-store
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: object-store}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - {key: cnpg.io/cluster, operator: Exists}
+      ports: [{port: 9000}]
+  egress: []
+{{- if .Values.monitoring.enabled }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  selector:
+    matchLabels: {cnpg.io/cluster: {{ .Release.Name }}}
+  podMetricsEndpoints: [{port: metrics}]
+{{- end }}

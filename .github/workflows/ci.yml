@@ -35,3 +35,47 @@ jobs:
       - run: pip install -c constraints.txt -e ".[dev]"
       # The tests with the real models are skipped here: they need 5 GB of files.
       - run: ./scripts/check.sh
+
+  # A new cluster for every run, thrown away with the computer it runs on. The same scripts as on
+  # a developer's computer, but with a fake model that gives fixed answers.
+  cluster:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: constraints.txt
+      - run: pip install -c constraints.txt -e ".[dev]"
+      - name: Install kind, kubectl, helm and terraform
+        run: ./scripts/tools.sh
+      - name: Check the charts and the Terraform files
+        run: ./scripts/check_deploy.sh
+      - name: Create the cluster
+        run: ./scripts/cluster.sh create
+      - name: Build the images
+        run: ./scripts/images.sh --ci
+      # A step runs only if all steps before it succeeded.
+      - name: Deploy
+        run: ./scripts/deploy.sh apply --ci
+      - name: Smoke test
+        run: ./scripts/smoke_test.sh --ci
+      - name: Evaluation with the fake model (only that it works, not its scores)
+        run: |
+          ./scripts/evaluate_in_cluster.sh /tmp/runs --ci
+          AGENT_OPS_DATABASE_URL=not-used agent-ops evaluate report --runs /tmp/runs --results /tmp/results
+      - name: What went wrong
+        if: failure()
+        run: |
+          . scripts/env.sh
+          kubectl get pods -A -o wide
+          kubectl get events -A --field-selector type=Warning --sort-by=.lastTimestamp | tail -40
+          kubectl -n agent-ops logs -l app.kubernetes.io/name=agent-ops --all-containers --prefix --tail 30
+      - name: Remove everything
+        if: always()
+        run: |
+          ./scripts/deploy.sh destroy --ci
+          ./scripts/cluster.sh delete

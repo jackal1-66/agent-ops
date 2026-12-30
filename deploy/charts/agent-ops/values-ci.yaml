@@ -1,0 +1,18 @@
+# For CI: small, and fixed answers instead of models. It tests the deployment, not the models.
+config:
+  AGENT_OPS_LLM_MODEL: fake
+api:
+  resources:
+    requests: {cpu: 50m, memory: 192Mi}
+ingest:
+  resources:
+    requests: {cpu: 50m, memory: 256Mi}
+modelServer:
+  fake: true
+models:
+  embedder: &small
+    resources:
+      requests: {cpu: 50m, memory: 32Mi}
+      limits: {cpu: "1", memory: 128Mi}
+  reranker: *small
+  llm: *small

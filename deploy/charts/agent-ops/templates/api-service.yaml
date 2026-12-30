@@ -1,0 +1,21 @@
+# One fixed name and address for all ready pods of the service.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "api") | nindent 4 }}
+spec:
+  selector: {{- include "agent-ops.selector" (dict "root" $ "component" "api") | nindent 4 }}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+# Planned work on a node (kubectl drain) must leave at least one pod running.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "api") | nindent 4 }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {{- include "agent-ops.selector" (dict "root" $ "component" "api") | nindent 6 }}

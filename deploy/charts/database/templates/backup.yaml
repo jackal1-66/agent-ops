@@ -1,0 +1,28 @@
+# Where the backups go, and how long they stay.
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: {{ .Release.Name }}-backups
+spec:
+  retentionPolicy: {{ .Values.backup.retention }}
+  configuration:
+    destinationPath: s3://backups/
+    endpointURL: http://{{ .Release.Name }}-object-store:9000
+    s3Credentials:
+      accessKeyId: {name: {{ .Values.backup.credentialsSecret }}, key: ACCESS_KEY_ID}
+      secretAccessKey: {name: {{ .Values.backup.credentialsSecret }}, key: SECRET_ACCESS_KEY}
+    wal: {compression: gzip}
+    data: {compression: gzip}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: {{ .Release.Name }}-nightly
+spec:
+  schedule: {{ .Values.backup.schedule | quote }}
+  # The first one now, not only tonight.
+  immediate: true
+  backupOwnerReference: self
+  cluster: {name: {{ .Release.Name }}}
+  method: plugin
+  pluginConfiguration: {name: barman-cloud.cloudnative-pg.io}

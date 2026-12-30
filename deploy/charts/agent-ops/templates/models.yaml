@@ -1,0 +1,126 @@
+# The model servers: embedder, reranker and llm. Same program, different model and arguments.
+{{- range $name, $m := .Values.models }}
+{{- $labels := dict "root" $ "component" $name }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+  labels: {{- include "agent-ops.labels" $labels | nindent 4 }}
+spec:
+  {{- if not $m.autoscaling }}
+  replicas: {{ $m.replicas }}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "agent-ops.selector" $labels | nindent 6 }}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      # Without the version label: a new version of the API must not restart the models.
+      labels: {{- include "agent-ops.selector" $labels | nindent 8 }}
+      annotations:
+        checksum/secret: {{ $.Values.secretRevision | quote }}
+    spec:
+      {{- include "agent-ops.podSecurity" $ | nindent 6 }}
+      {{- include "agent-ops.tolerations" $ | nindent 6 }}
+      {{- include "agent-ops.spread" $labels | nindent 6 }}
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: server
+          image: {{ $.Values.modelServer.image }}
+          {{- if not $.Values.modelServer.fake }}
+          args:
+            - --model
+            - /model/model.gguf
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+            - --threads
+            - {{ $m.threads | quote }}
+            {{- toYaml $m.args | nindent 12 }}
+          {{- end }}
+          env:
+            - name: LLAMA_API_KEY
+              valueFrom:
+                secretKeyRef: {name: {{ $.Values.secretName }}, key: AGENT_OPS_LLM_API_KEY}
+          ports:
+            - {name: http, containerPort: 8080}
+          # Loading a model takes time. The other probes wait until this one has succeeded.
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 2
+            failureThreshold: 90
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 10
+            failureThreshold: 6
+          lifecycle:
+            preStop:
+              sleep: {seconds: 5}
+          resources: {{- toYaml $m.resources | nindent 12 }}
+          {{- include "agent-ops.containerSecurity" $ | nindent 10 }}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            {{- if not $.Values.modelServer.fake }}
+            - {name: model, mountPath: /model, readOnly: true}
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 100Mi}
+        {{- if not $.Values.modelServer.fake }}
+        - name: model
+          image: {reference: {{ $m.model }}, pullPolicy: IfNotPresent}
+        {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+  labels: {{- include "agent-ops.labels" $labels | nindent 4 }}
+spec:
+  selector: {{- include "agent-ops.selector" $labels | nindent 4 }}
+  ports:
+    - {name: http, port: 8080, targetPort: http}
+{{- with $m.autoscaling }}
+---
+# More pods when they are busy, fewer when they are not.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+  labels: {{- include "agent-ops.labels" $labels | nindent 4 }}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: {{ $.Release.Name }}-{{ $name }}}
+  minReplicas: {{ .minReplicas }}
+  maxReplicas: {{ .maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: {{ .targetCPU }}}
+  behavior:
+    scaleUp:
+      # The default allows doubling every 15 seconds; do not wait before the first step.
+      stabilizationWindowSeconds: 0
+    scaleDown:
+      # Two quiet minutes before a pod goes, so that the number does not jump up and down.
+      stabilizationWindowSeconds: 120
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+  labels: {{- include "agent-ops.labels" $labels | nindent 4 }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {{- include "agent-ops.selector" $labels | nindent 6 }}
+{{- end }}
+{{- end }}

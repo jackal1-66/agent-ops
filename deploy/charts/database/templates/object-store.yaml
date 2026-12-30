@@ -1,0 +1,65 @@
+# A small S3 server for the backups. In the same cluster it only protects against losing the
+# database, not against losing the cluster. A company would use a bucket somewhere else.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-object-store
+  labels: &labels {app.kubernetes.io/name: object-store, app.kubernetes.io/instance: {{ .Release.Name }}}
+spec:
+  replicas: 1
+  selector: {matchLabels: *labels}
+  # The volume can only belong to one pod: stop the old one first.
+  strategy: {type: Recreate}
+  template:
+    metadata: {labels: *labels}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: rustfs
+          image: {{ .Values.objectStore.image }}
+          env:
+            - {name: RUSTFS_VOLUMES, value: /data}
+            - {name: RUSTFS_ADDRESS, value: ":9000"}
+            - {name: RUSTFS_CONSOLE_ENABLE, value: "false"}
+            - name: RUSTFS_ACCESS_KEY
+              valueFrom: {secretKeyRef: {name: {{ .Values.backup.credentialsSecret }}, key: ACCESS_KEY_ID}}
+            - name: RUSTFS_SECRET_KEY
+              valueFrom: {secretKeyRef: {name: {{ .Values.backup.credentialsSecret }}, key: SECRET_ACCESS_KEY}}
+          ports: [{name: s3, containerPort: 9000}]
+          readinessProbe:
+            tcpSocket: {port: s3}
+            periodSeconds: 5
+          resources: {{- toYaml .Values.objectStore.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: logs, mountPath: /logs}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: {{ .Release.Name }}-object-store}
+        - name: logs
+          emptyDir: {sizeLimit: 200Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-object-store
+spec:
+  selector: {app.kubernetes.io/name: object-store, app.kubernetes.io/instance: {{ .Release.Name }}}
+  ports: [{name: s3, port: 9000, targetPort: s3}]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-object-store
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: {{ .Values.objectStore.storage }}}}

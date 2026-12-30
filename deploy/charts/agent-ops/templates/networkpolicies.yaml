@@ -1,0 +1,43 @@
+# Terraform forbids all incoming connections in the namespace. These rules open what is needed.
+# The rule for the database is in the chart "database".
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "api") | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "agent-ops.selector" (dict "root" $ "component" "api") | nindent 6 }}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ .Values.ingress.controllerNamespace }}}
+      ports: [{port: http}]
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ .Values.monitoring.namespace }}}
+      ports: [{port: metrics}]
+---
+# The model servers: only the programs of this release that use them. They call nobody themselves.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-models
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "models") | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+    matchExpressions:
+      - {key: app.kubernetes.io/component, operator: In, values: [{{ keys .Values.models | sortAlpha | join ", " }}]}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: {{ .Release.Name }}
+            matchExpressions:
+              - {key: app.kubernetes.io/component, operator: In, values: [api, ingest, evaluate]}
+      ports: [{port: http}]
+  egress: []

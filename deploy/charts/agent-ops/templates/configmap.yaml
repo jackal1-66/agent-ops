@@ -1,0 +1,19 @@
+# Everything that is not secret. The pods get it as environment variables.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "config") | nindent 4 }}
+data:
+  {{- range $name, $value := .Values.config }}
+  {{ $name }}: {{ $value | quote }}
+  {{- end }}
+  # The names of the Services: the DNS of the cluster turns them into addresses.
+  AGENT_OPS_EMBEDDER_URL: http://{{ .Release.Name }}-embedder:8080
+  AGENT_OPS_RERANKER_URL: http://{{ .Release.Name }}-reranker:8080
+  AGENT_OPS_LLM_URL: http://{{ .Release.Name }}-llm:8080
+  {{- with .Values.tracing.endpoint }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: {{ . | quote }}
+  OTEL_SERVICE_NAME: agent-ops-api
+  OTEL_RESOURCE_ATTRIBUTES: service.version={{ $.Values.image.tag }}
+  {{- end }}

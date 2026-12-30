@@ -1,0 +1,7 @@
+apiVersion: v2
+name: agent-ops
+description: Question answering with checked citations, with its model servers
+type: application
+# Version of the chart. The version of the program is the image tag, a git commit.
+version: 0.2.0
+appVersion: "0.1.0"

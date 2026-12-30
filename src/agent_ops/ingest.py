@@ -40,23 +40,29 @@ def ingest(
     """Bring the database in line with the given downloads.
 
     Documents that did not change are skipped (unless force is set, needed after a change of the
-    parser). Documents that are no longer listed are deleted. Everything happens in one
+    parser). Documents that are no longer listed are deleted. Every change happens in one
     transaction, so a search never sees half of a document.
     """
-    report = Report()
+    changed = [item for item in items if force or not _is_stored(conn, item)]
+    report = Report(unchanged=len(items) - len(changed))
+    prepared = []
+    for item in changed:
+        sections = parse(item.source, item.content)
+        prepared.append((item, sections, _cut(item.source, sections)))
+    # The slow part, minutes without a GPU. All documents at once, so that several model servers
+    # can share the work, and before the transaction, so that it stays short.
+    texts = [passage_input(c.context, c.text) for _, _, chunks in prepared for c in chunks]
+    vectors = embedder.embed(texts)
+    if vectors.shape != (len(texts), EMBEDDING_SIZE):
+        raise ValueError(f"embeddings have shape {vectors.shape}")
     with conn.transaction():
         keep = [f"{item.source.work}/{item.source.lang}" for item in items]
         conn.execute("DELETE FROM documents WHERE work || '/' || lang <> ALL (%s)", (keep,))
-        for item in items:
-            if not force and _is_stored(conn, item):
-                report = _add(report, unchanged=1)
-                continue
-            sections = parse(item.source, item.content)
-            chunks = _cut(item.source, sections)
-            vectors = embedder.embed([passage_input(c.context, c.text) for c in chunks])
-            if vectors.shape != (len(chunks), EMBEDDING_SIZE):
-                raise ValueError(f"unexpected shape of the embeddings: {vectors.shape}")
-            _store(conn, item, sections, chunks, vectors)
+        start = 0
+        for item, sections, chunks in prepared:
+            end = start + len(chunks)
+            _store(conn, item, sections, chunks, vectors[start:end])
+            start = end
             report = _add(report, documents=1, sections=len(sections), chunks=len(chunks))
     # Fresh statistics for the query planner.
     conn.execute("ANALYZE documents, sections, chunks")

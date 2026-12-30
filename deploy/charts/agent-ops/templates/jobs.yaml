@@ -1,0 +1,100 @@
+# Creates or updates the tables. As a "hook" it runs before anything else of a new version, and if
+# it fails, the old version keeps running. `helm rollback` does not undo a migration.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "migrate") | nindent 4 }}
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  backoffLimit: 5
+  template:
+    metadata:
+      labels: {{- include "agent-ops.labels" (dict "root" $ "component" "migrate") | nindent 8 }}
+    spec:
+      {{- include "agent-ops.podSecurity" . | nindent 6 }}
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: {{ include "agent-ops.image" . }}
+          args: [migrate]
+          envFrom:
+            - secretRef: {name: {{ .Values.secretName }}}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: "1", memory: 256Mi}
+          {{- include "agent-ops.containerSecurity" . | nindent 10 }}
+---
+# Loads the documents. A Job cannot be changed, so every release gets a new one. Documents that are
+# in the database already are skipped: only the first run is long.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-ingest-{{ .Release.Revision }}
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "ingest") | nindent 4 }}
+spec:
+  backoffLimit: 5
+  template:
+    metadata:
+      labels: {{- include "agent-ops.labels" (dict "root" $ "component" "ingest") | nindent 8 }}
+    spec:
+      {{- include "agent-ops.podSecurity" . | nindent 6 }}
+      restartPolicy: Never
+      # Init containers run one after the other before the main container.
+      initContainers:
+        - name: fetch
+          image: {{ include "agent-ops.image" . }}
+          args: [fetch]
+          envFrom: &env
+            - configMapRef: {name: {{ .Release.Name }}-config}
+            - secretRef: {name: {{ .Values.secretName }}}
+          resources: &resources {{- toYaml .Values.ingest.resources | nindent 12 }}
+          {{- include "agent-ops.containerSecurity" . | nindent 10 }}
+          volumeMounts: &mounts
+            - {name: documents, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
+        # In a new cluster the model server is still loading. Without this step the job would fail
+        # and start again, with longer and longer pauses.
+        - name: wait-for-embedder
+          image: {{ include "agent-ops.image" . }}
+          command:
+            - python
+            - -c
+            - |
+              import sys, time, urllib.request
+              while True:
+                  try:
+                      urllib.request.urlopen(sys.argv[1], timeout=5)
+                      break
+                  except OSError as error:
+                      print("waiting:", error, flush=True)
+                      time.sleep(5)
+            - http://{{ .Release.Name }}-embedder:8080/health
+          resources: *resources
+          {{- include "agent-ops.containerSecurity" . | nindent 10 }}
+      containers:
+        - name: ingest
+          image: {{ include "agent-ops.image" . }}
+          args: [ingest]
+          envFrom: *env
+          resources: *resources
+          {{- include "agent-ops.containerSecurity" . | nindent 10 }}
+          volumeMounts: *mounts
+      volumes:
+        - name: documents
+          persistentVolumeClaim: {claimName: {{ .Release.Name }}-documents}
+        - name: tmp
+          emptyDir: {sizeLimit: 100Mi}
+---
+# Keeps the downloaded documents, so that a new release does not download them again.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-documents
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "ingest") | nindent 4 }}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: {{ .Values.ingest.storage }}}

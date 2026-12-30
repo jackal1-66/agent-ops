@@ -1,0 +1,63 @@
+# The HTTP service: several identical pods that share the work.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "agent-ops.labels" (dict "root" $ "component" "api") | nindent 4 }}
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels: {{- include "agent-ops.selector" (dict "root" $ "component" "api") | nindent 6 }}
+  strategy:
+    rollingUpdate:
+      # First a new pod must be ready, then an old one goes: never fewer than `replicas`.
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels: {{- include "agent-ops.labels" (dict "root" $ "component" "api") | nindent 8 }}
+      annotations:
+        # Pods read the ConfigMap only when they start. A new checksum makes new pods.
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/secret: {{ .Values.secretRevision | quote }}
+    spec:
+      {{- include "agent-ops.podSecurity" . | nindent 6 }}
+      {{- include "agent-ops.tolerations" . | nindent 6 }}
+      {{- include "agent-ops.spread" (dict "root" $ "component" "api") | nindent 6 }}
+      terminationGracePeriodSeconds: {{ .Values.api.terminationGracePeriodSeconds }}
+      containers:
+        - name: api
+          image: {{ include "agent-ops.image" . }}
+          # The arguments are in the image: serve on port 8000, metrics on port 9000.
+          ports:
+            - {name: http, containerPort: 8000}
+            - {name: metrics, containerPort: 9000}
+          envFrom:
+            - configMapRef: {name: {{ .Release.Name }}-config}
+            - secretRef: {name: {{ .Values.secretName }}}
+          # Not ready: the pod gets no requests.
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 2
+          # Not alive: the container is restarted. Asks nothing about the database, because a
+          # restart does not repair a database.
+          livenessProbe:
+            httpGet: {path: /livez, port: http}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              # The ingress needs a moment to learn that this pod is leaving. Until then it still
+              # sends requests, and the server must still accept them.
+              sleep: {seconds: 10}
+          resources: {{- toYaml .Values.api.resources | nindent 12 }}
+          {{- include "agent-ops.containerSecurity" . | nindent 10 }}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {sizeLimit: 100Mi}

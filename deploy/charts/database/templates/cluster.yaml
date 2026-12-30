@@ -1,0 +1,36 @@
+# A kind of object that CloudNativePG adds to Kubernetes. The operator reads it and makes the pods,
+# volumes, certificates and Services, and replaces the primary if it is lost.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  imageName: {{ .Values.image }}
+  instances: {{ .Values.instances }}
+  storage:
+    size: {{ .Values.storage }}
+  resources: {{- toYaml .Values.resources | nindent 4 }}
+  affinity:
+    # Never two copies on one node: it would take both with it.
+    podAntiAffinityType: required
+    tolerations:
+      - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 30}
+  postgresql:
+    parameters:
+      shared_buffers: 256MB
+      max_connections: "60"
+    # A transaction is confirmed when the standby has it too, so that a failover loses nothing.
+    # "preferred": without a standby, go on alone instead of stopping.
+    synchronous: {method: any, number: 1, dataDurability: preferred}
+  bootstrap:
+    initdb:
+      database: {{ .Values.database }}
+      owner: {{ .Values.owner }}
+      secret: {name: {{ .Values.credentialsSecret }}}
+      # Needs a superuser. The service is not one, so its migrations cannot do it.
+      postInitApplicationSQL: [CREATE EXTENSION vector]
+  plugins:
+    # Copies every finished piece of the write-ahead log to the object store, all the time.
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters: {barmanObjectName: {{ .Release.Name }}-backups}

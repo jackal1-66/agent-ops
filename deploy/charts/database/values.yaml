@@ -1,0 +1,31 @@
+# PostgreSQL 17 with pgvector, built by the project of the operator.
+image: ghcr.io/cloudnative-pg/postgresql:17-standard-trixie@sha256:7952707d4da68ed4ae7d2cc4e2d6f773536aac128409c09f55f4a1108b084ba1
+# One primary and one standby on different nodes.
+instances: 2
+storage: 2Gi
+database: agent_ops
+owner: agent_ops
+# Made by Terraform. Keys: username, password
+credentialsSecret: agent-ops-db-owner
+resources:
+  requests: {cpu: 250m, memory: 512Mi}
+  limits: {cpu: "2", memory: 1Gi}
+
+backup:
+  # Six fields, the first one is seconds: every night at 02:00.
+  schedule: "0 0 2 * * *"
+  retention: 14d
+  # Made by Terraform. Keys: ACCESS_KEY_ID, SECRET_ACCESS_KEY
+  credentialsSecret: agent-ops-object-store
+
+objectStore:
+  image: rustfs/rustfs:1.1.0
+  storage: 5Gi
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: "1", memory: 1Gi}
+
+operatorNamespace: cnpg-system
+monitoring:
+  enabled: true
+  namespace: monitoring

@@ -1,0 +1,28 @@
+# The local cluster: one control-plane node and two workers. scripts/cluster.sh fills in ${...}.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: agent-ops
+networking:
+  # Only this computer can reach the API server.
+  apiServerAddress: 127.0.0.1
+  apiServerPort: 56443
+nodes:
+  - role: control-plane
+    image: ${NODE_IMAGE}
+    # The way in: port 58088 of this computer -> port 30080 of the node -> Traefik (the ingress).
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 58088
+        listenAddress: 127.0.0.1
+  - role: worker
+    image: ${NODE_IMAGE}
+  - role: worker
+    image: ${NODE_IMAGE}
+# The nodes are containers on one computer, and each believes that it has all of it. Reserving the
+# rest gives every node an honest share, so that the scheduler can run out of space as in reality.
+kubeadmConfigPatches:
+  - |
+    kind: KubeletConfiguration
+    systemReserved:
+      cpu: "${RESERVED_CPU}"
+      memory: "${RESERVED_MEMORY}Mi"

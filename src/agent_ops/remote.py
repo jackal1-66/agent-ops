@@ -18,7 +18,7 @@ from agent_ops.models import EMBEDDING_SIZE, Vectors
 
 # Small, so that the parts of a long list spread over all copies of the server.
 BATCH = 4
-PARALLEL = 8
+PARALLEL = 12
 
 
 class ModelServerError(RuntimeError):
