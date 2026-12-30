@@ -35,7 +35,7 @@ class FixedSearcher(Searcher):
         super().__init__(FakeEmbedder(), FakeReranker())
         self.passages = passages
 
-    def search(
+    def search_from(
         self, conn: Any, query: str, limit: int, mode: Mode = "vector_rerank"
     ) -> list[Passage]:
         return self.passages[:limit]

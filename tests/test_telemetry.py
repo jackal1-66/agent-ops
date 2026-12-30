@@ -40,7 +40,7 @@ def count(route: str, status: int, method: str = "GET") -> float:
 
 
 def test_requests_are_counted_by_pattern_and_status(client: TestClient, services: Any) -> None:
-    services.searcher.search.return_value = []
+    services.searcher.search_from.return_value = []
     before = count("/search", 200), count("/search", 422), count("unknown", 404)
     client.get("/search", params={"q": SECRET})
     client.get("/search")
@@ -51,14 +51,14 @@ def test_requests_are_counted_by_pattern_and_status(client: TestClient, services
 
 
 def test_a_crash_counts_as_an_error(client: TestClient, services: Any) -> None:
-    services.searcher.search.side_effect = ZeroDivisionError
+    services.searcher.search_from.side_effect = ZeroDivisionError
     before = count("/search", 500)
     assert client.get("/search", params={"q": "Frage"}).status_code == 500
     assert count("/search", 500) == before + 1
 
 
 def test_model_server_missing(client: TestClient, services: Any) -> None:
-    services.searcher.search.side_effect = ModelServerError("gone")
+    services.searcher.search_from.side_effect = ModelServerError("gone")
     response = client.get("/search", params={"q": "Frage"})
     assert (response.status_code, response.json()["detail"]) == (
         503,
@@ -101,7 +101,7 @@ def test_traces_join_the_calls_and_hide_the_question(services: Any, model_server
             embedder.embed([SECRET])
             return []
 
-        services.searcher.search.side_effect = search
+        services.searcher.search_from.side_effect = search
         with TestClient(app) as client:
             assert client.get("/search", params={"q": SECRET}).status_code == 200
             client.get("/readyz")

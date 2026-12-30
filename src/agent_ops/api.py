@@ -8,6 +8,7 @@ from datetime import date
 from typing import Annotated, Any
 
 import psycopg
+from anyio import CapacityLimiter, to_thread
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
@@ -87,7 +88,8 @@ class SectionOut(BaseModel):
     text: str
 
 
-def get_services(request: Request) -> Services:
+# Async, because FastAPI runs plain functions in the shared threads, and the probe needs this too.
+async def get_services(request: Request) -> Services:
     services: Services = request.app.state.services
     return services
 
@@ -170,17 +172,25 @@ def create_app(open_services: Callable[[], AbstractContextManager[Services]]) ->
         log.error("database: %s", error)
         return JSONResponse({"detail": "The database is not available."}, status_code=503)
 
-    # The only async function: it needs no thread, so it answers even if all threads are busy.
+    # Async and without a thread, so it answers even if all threads are busy.
     @app.get("/livez", include_in_schema=False)
     async def alive() -> dict[str, str]:
         """Whether the process still reacts. If not, a restart helps."""
         return {"status": "ok"}
 
+    # A thread only for this. If it waited for one of the shared threads, a busy pod would count as
+    # not ready, its requests would go to the others, and soon no pod would be ready.
+    own_thread = CapacityLimiter(1)
+
     @app.get("/readyz", include_in_schema=False)
-    def ready(services: Injected) -> dict[str, str]:
+    async def ready(services: Injected) -> dict[str, str]:
         """Whether requests can be sent here. A restart would not help: the database is missing."""
-        with services.pool.connection(timeout=2) as conn:
-            conn.execute("SELECT 1")
+
+        def ask_database() -> None:
+            with services.pool.connection(timeout=2) as conn:
+                conn.execute("SELECT 1")
+
+        await to_thread.run_sync(ask_database, limiter=own_thread)
         return {"status": "ok"}
 
     # Plain functions, not async: FastAPI runs them in threads, so slow calls to the database
@@ -194,9 +204,8 @@ def create_app(open_services: Callable[[], AbstractContextManager[Services]]) ->
     @app.post("/ask")
     def ask(body: AskRequest, services: Injected) -> AskResponse:
         """Answer a question with citations, or say that the documents do not answer it."""
-        # Not `Database`: the model needs seconds, and slow questions would hold all connections.
-        with services.pool.connection() as conn:
-            found = services.assistant.find(conn, body.question)
+        # Not `Database`: the models need seconds, and slow questions would hold all connections.
+        found = services.assistant.find(services.pool.connection, body.question)
         answer = services.assistant.write(body.question, body.lang, found)
         ANSWERS.labels(answer.refusal_reason or "answered").inc()
         with services.pool.connection() as conn:
@@ -205,13 +214,15 @@ def create_app(open_services: Callable[[], AbstractContextManager[Services]]) ->
     @app.get("/search")
     def search(
         services: Injected,
-        conn: Database,
         q: Annotated[Question, Query()],
         limit: Annotated[int, Query(ge=1, le=50)] = 10,
         mode: Mode = "vector_rerank",
     ) -> list[PassageOut]:
         """Only find passages, without an answer."""
-        return [to_passage(p) for p in services.searcher.search(conn, q, limit, mode)]
+        return [
+            to_passage(p)
+            for p in services.searcher.search_from(services.pool.connection, q, limit, mode)
+        ]
 
     @app.get("/sections/{section_id}")
     def section(section_id: Annotated[int, Path(ge=1, lt=2**63)], conn: Database) -> SectionOut:

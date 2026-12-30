@@ -147,8 +147,13 @@ def all_ready() -> bool:
         and d["status"].get("updatedReplicas", 0) == d["status"].get("replicas", 0)
         for d in deployments
     )
+    return good and database_ready()
+
+
+def database_ready() -> bool:
     cluster = json.loads(kubectl("get", "cluster", "agent-ops-db", "-o", "json"))
-    return good and cluster["status"].get("readyInstances") == cluster["spec"]["instances"]
+    ready: bool = cluster["status"].get("readyInstances") == cluster["spec"]["instances"]
+    return ready
 
 
 @contextmanager
@@ -234,7 +239,7 @@ def api_pod_killed() -> None:
         victim = pods(API)[0]["metadata"]["name"]
         test.note(f"killed {victim}")
         kubectl("delete", "pod", victim, "--grace-period=0", "--force")
-        wait_until(all_ready, 60, "a new pod")
+        wait_until(lambda: sum(map(is_ready, pods(API))) >= 2, 60, "a new pod")
         test.note("two pods ready again")
 
 
@@ -251,7 +256,7 @@ def database_primary_killed() -> None:
         kubectl("delete", "pod", victim, "--grace-period=0", "--force")
         wait_until(lambda: primary() != victim, 60, "another primary")
         test.note(f"{primary()} is the primary")
-        wait_until(all_ready, 120, "two database pods")
+        wait_until(database_ready, 120, "two database pods")
         test.note("primary and standby ready")
 
 

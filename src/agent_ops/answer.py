@@ -4,6 +4,7 @@ import re
 import time
 import unicodedata
 from collections.abc import Iterable, Sequence
+from contextlib import nullcontext
 from dataclasses import dataclass, replace
 from typing import Any, Literal
 
@@ -12,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from agent_ops.language import detect_language
 from agent_ops.llm import LanguageModel
-from agent_ops.search import Mode, Passage, Searcher
+from agent_ops.search import Connect, Mode, Passage, Searcher
 from agent_ops.sources import Lang
 
 LANGUAGE_NAMES: dict[Lang, str] = {"de": "German", "fr": "French", "en": "English"}
@@ -223,11 +224,11 @@ class Assistant:
         lang: Lang | None = None,
         mode: Mode = "vector_rerank",
     ) -> Answer:
-        return self.write(question, lang, self.find(conn, question, mode))
+        return self.write(question, lang, self.find(lambda: nullcontext(conn), question, mode))
 
-    def find(self, conn: Connection[Any], question: str, mode: Mode = "vector_rerank") -> Found:
+    def find(self, connect: Connect, question: str, mode: Mode = "vector_rerank") -> Found:
         start = time.perf_counter()
-        passages = self._searcher.search(conn, question, self._context_passages, mode)
+        passages = self._searcher.search_from(connect, question, self._context_passages, mode)
         return Found(tuple(passages), round((time.perf_counter() - start) * 1000))
 
     def write(self, question: str, lang: Lang | None, found: Found) -> Answer:

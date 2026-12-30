@@ -1,6 +1,7 @@
 """Find passages: vector search, then re-ranking."""
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, replace
 from typing import Any, Literal, LiteralString
 
@@ -9,6 +10,9 @@ from psycopg import Connection
 from agent_ops.ingest import vector_literal
 from agent_ops.models import Embedder, Reranker, Vectors
 from agent_ops.passages import passage_input
+
+# Lends a connection for a "with" block, as pool.connection does.
+type Connect = Callable[[], AbstractContextManager[Connection[Any]]]
 
 # "vector" exists to measure what re-ranking adds.
 type Mode = Literal["vector", "vector_rerank"]
@@ -101,8 +105,16 @@ class Searcher:
         self, conn: Connection[Any], query: str, limit: int, mode: Mode = "vector_rerank"
     ) -> list[Passage]:
         """The best passages, best first. Fewer than limit if little was found."""
+        return self.search_from(lambda: nullcontext(conn), query, limit, mode)
+
+    def search_from(
+        self, connect: Connect, query: str, limit: int, mode: Mode = "vector_rerank"
+    ) -> list[Passage]:
+        """For servers: borrows a connection only for the SQL, milliseconds, and not while the
+        models work. Otherwise a few slow searches would hold all connections."""
         vector = self._embedder.embed([query])[0]
-        passages = load_passages(conn, vector_search(conn, vector, self._candidates))
+        with connect() as conn:
+            passages = load_passages(conn, vector_search(conn, vector, self._candidates))
         if mode == "vector_rerank":
             passages = self._rerank(query, passages[: self._rerank_depth])
         return drop_translations(passages)[:limit]
