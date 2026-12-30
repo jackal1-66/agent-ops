@@ -1,0 +1,31 @@
+{
+ "time": "2026-12-30T17:05:36+00:00",
+ "image": "agent-ops-api:1339abfa5f3c",
+ "load": "8:75s",
+ "asked": 600,
+ "requests": 599,
+ "failed": 303,
+ "failures_by_code": {
+  "1050": 79,
+  "1503": 224
+ },
+ "first_failure_s": 19.1,
+ "last_failure_s": 47.1,
+ "p50_ms": 254,
+ "p95_ms": 366,
+ "p99_ms": 470,
+ "events": [
+  {
+   "second": 10.1,
+   "event": "killed agent-ops-db-1, the primary"
+  },
+  {
+   "second": 33.1,
+   "event": "agent-ops-db-2 is the primary"
+  },
+  {
+   "second": 44.5,
+   "event": "primary and standby ready"
+  }
+ ]
+}

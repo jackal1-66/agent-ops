@@ -1,0 +1,32 @@
+{
+ "time": "2026-12-30T17:03:35+00:00",
+ "image": "agent-ops-api:1339abfa5f3c",
+ "load": "8:75s",
+ "asked": 600,
+ "requests": 599,
+ "failed": 0,
+ "failures_by_code": {},
+ "first_failure_s": null,
+ "last_failure_s": null,
+ "p50_ms": 249,
+ "p95_ms": 387,
+ "p99_ms": 520,
+ "events": [
+  {
+   "second": 5.0,
+   "event": "helm upgrade with a setting that the program refuses (0 candidates)"
+  },
+  {
+   "second": 42.8,
+   "event": "helm gave up after 30 seconds, status: failed"
+  },
+  {
+   "second": 43.0,
+   "event": "1 new pod not ready, 2 old ones ready"
+  },
+  {
+   "second": 43.9,
+   "event": "helm rollback to revision 3 finished"
+  }
+ ]
+}

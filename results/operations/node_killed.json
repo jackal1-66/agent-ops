@@ -1,0 +1,42 @@
+{
+ "time": "2026-12-30T17:08:36+00:00",
+ "image": "agent-ops-api:1339abfa5f3c",
+ "load": "8:180s",
+ "asked": 1440,
+ "requests": 1439,
+ "failed": 643,
+ "failures_by_code": {
+  "1000": 32,
+  "1050": 130,
+  "1502": 2,
+  "1503": 244,
+  "1504": 235
+ },
+ "first_failure_s": 9.6,
+ "last_failure_s": 89.6,
+ "p50_ms": 259,
+ "p95_ms": 418,
+ "p99_ms": 585,
+ "events": [
+  {
+   "second": 10.3,
+   "event": "killed node agent-ops-worker with 5 of our pods and the primary agent-ops-db-2"
+  },
+  {
+   "second": 58.4,
+   "event": "Kubernetes marks the node as not ready"
+  },
+  {
+   "second": 81.2,
+   "event": "agent-ops-db-1 is the primary"
+  },
+  {
+   "second": 95.4,
+   "event": "two pods of the service ready on the other nodes"
+  },
+  {
+   "second": 95.7,
+   "event": "node started again"
+  }
+ ]
+}

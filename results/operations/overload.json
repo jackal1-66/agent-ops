@@ -1,0 +1,57 @@
+{
+ "time": "2026-12-30T17:24:16+00:00",
+ "image": "agent-ops-api:1339abfa5f3c",
+ "load": "5:30s,20:150s",
+ "asked": 3150,
+ "requests": 3149,
+ "failed": 225,
+ "failures_by_code": {
+  "1050": 225
+ },
+ "first_failure_s": 48.6,
+ "last_failure_s": 70.6,
+ "p50_ms": 401,
+ "p95_ms": 7960,
+ "p99_ms": 9403,
+ "events": [
+  {
+   "second": 0.2,
+   "event": "embedder: 2 pods wanted, 2 ready"
+  },
+  {
+   "second": 39.1,
+   "event": "embedder: 3 pods wanted, 2 ready"
+  },
+  {
+   "second": 43.5,
+   "event": "embedder: 3 pods wanted, 3 ready"
+  },
+  {
+   "second": 54.4,
+   "event": "embedder: 5 pods wanted, 3 ready"
+  },
+  {
+   "second": 58.8,
+   "event": "embedder: 5 pods wanted, 5 ready"
+  },
+  {
+   "second": 69.8,
+   "event": "embedder: 6 pods wanted, 5 ready"
+  },
+  {
+   "second": 74.2,
+   "event": "embedder: 6 pods wanted, 6 ready"
+  },
+  {
+   "p95_ms_by_30s": {
+    "0": 340,
+    "30": 9218,
+    "60": 9043,
+    "90": 753,
+    "120": 835,
+    "150": 778
+   },
+   "target_ms": 500
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "time": "2026-12-30T17:04:20+00:00",
+ "image": "agent-ops-api:1339abfa5f3c",
+ "load": "8:45s",
+ "asked": 360,
+ "requests": 359,
+ "failed": 1,
+ "failures_by_code": {
+  "1502": 1
+ },
+ "first_failure_s": 12.6,
+ "last_failure_s": 12.6,
+ "p50_ms": 260,
+ "p95_ms": 397,
+ "p99_ms": 572,
+ "events": [
+  {
+   "second": 10.1,
+   "event": "killed agent-ops-api-6df64ccd97-2sr65"
+  },
+  {
+   "second": 16.8,
+   "event": "two pods ready again"
+  }
+ ]
+}

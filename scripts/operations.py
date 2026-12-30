@@ -9,7 +9,6 @@ Needs the environment of scripts/env.sh and the tools k6, kubectl, helm and dock
 
 import csv
 import json
-import os
 import statistics
 import subprocess
 import sys
@@ -287,13 +286,24 @@ def node_killed() -> None:
 
 
 def autoscaling() -> None:
-    """Little load, then much more: are there enough pods in time, and is the target kept?"""
+    """Little load, then more than two pods can carry: do the others come, is the target kept?"""
+    scale("autoscaling", "5:30s,12:210s")
+
+
+def overload() -> None:
+    """More load than all pods can carry: does the service become slow, or does it fail?"""
+    scale("overload", "5:30s,20:150s")
+
+
+def scale(name: str, rates: str) -> None:
     path = "jsonpath={.status.desiredReplicas}"
-    warm, busy = os.environ.get("AUTOSCALING_LOAD", "5:30s,20:210s").split(",")
-    with load("autoscaling", f"{warm},{busy}") as test:
+    embedders = "app.kubernetes.io/component=embedder"
+    # The autoscaler removes pods only after five quiet minutes.
+    wait_until(lambda: len(pods(embedders)) == 2, 600, "a start with two embedders")
+    with load(name, rates) as test:
         seen = ""
         while test.process.poll() is None:
-            ready = sum(map(is_ready, pods("app.kubernetes.io/component=embedder")))
+            ready = sum(map(is_ready, pods(embedders)))
             wanted = kubectl("get", "hpa", f"{RELEASE}-embedder", "-o", path)
             state = f"embedder: {wanted} pods wanted, {ready} ready"
             if state != seen:
@@ -317,6 +327,7 @@ TESTS = {
         database_primary_killed,
         node_killed,
         autoscaling,
+        overload,
     )
 }
 

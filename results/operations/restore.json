@@ -1,0 +1,14 @@
+{
+ "time": "2026-12-30T17:25:34+00:00",
+ "restore_seconds": 51,
+ "all_tables_equal": true,
+ "rows": {
+  "schema_migrations": 4,
+  "documents": 55,
+  "sections": 900,
+  "chunks": 1236,
+  "requests": 1,
+  "citations": 0,
+  "restore_test": 1
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "time": "2026-12-30T17:02:19+00:00",
+ "image": "agent-ops-api:1339abfa5f3c",
+ "load": "8:100s",
+ "asked": 800,
+ "requests": 799,
+ "failed": 0,
+ "failures_by_code": {},
+ "first_failure_s": null,
+ "last_failure_s": null,
+ "p50_ms": 265,
+ "p95_ms": 523,
+ "p99_ms": 700,
+ "events": [
+  {
+   "second": 5.0,
+   "event": "helm upgrade to 1339abfa5f3c-next"
+  },
+  {
+   "second": 26.2,
+   "event": "helm: all pods of the new version are ready"
+  },
+  {
+   "second": 29.2,
+   "event": "helm rollback to revision 1"
+  },
+  {
+   "second": 43.6,
+   "event": "helm: all pods of the old version are ready"
+  }
+ ]
+}
