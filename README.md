@@ -1,14 +1,24 @@
 # agent-ops
 
+[![checks](https://github.com/jackal1-66/agent-ops/actions/workflows/ci.yml/badge.svg)](https://github.com/jackal1-66/agent-ops/actions/workflows/ci.yml)
+
 A local assistant for the support team of a small Swiss electricity supplier. It answers questions about electricity supply law in
 German, French and English. Every statement of an answer carries a quote from an official document, and a program checks that the quote
 really stands there. If the documents do not answer a question, it says so.
 
 ```console
-$ agent-ops ask "Kann ich meinen Stromlieferanten wechseln?"
+$ agent-ops ask "For how many days must a smart meter store the load profiles?"
+A smart meter must store load profiles for at least 60 days. [1]
+
+[1] StromVV, Art. 8adecies: Intelligente Messsysteme (3. Kapitel: Netznutzung > 1c. Abschnitt: Intelligente Mess-, Steuer- und Regelsysteme)
+    «2. Lastgänge mit einer Periode von fünfzehn Minuten ermittelt und mindestens sechzig Tage speichert,»
+    https://www.fedlex.admin.ch/eli/cc/2008/226/20270101/de#art_8_a_decies
+
+$ agent-ops ask "What is the capital of Australia?"
+The available documents do not contain an answer to this question.
 ```
 
-prints the answer with numbered citations, and for each one the article, the quoted sentence and a link to the source.
+The quote stays in the language of the source: here the ordinance says "and stores them for at least sixty days".
 
 ## How it works
 
@@ -58,7 +68,7 @@ You need Linux, Python 3.12, about 25 GB of disk space and, for reasonable speed
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # or the index for your GPU
-pip install -e ".[dev,models]"
+pip install -c constraints.txt -e ".[dev,models]"   # the exact versions that were tested
 ```
 
 Large files go to `./data`, which can be a link to a bigger disk. PostgreSQL 17 with pgvector must be on the `PATH` (for example
