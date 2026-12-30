@@ -44,6 +44,7 @@ spec:
     - <<: *step
       name: done
       command: [sleep, "86400"]
+      args: []
   volumes: [{name: runs, emptyDir: {}}]
 YAML
 if ! k wait pod evaluate --for=condition=Ready --timeout="$timeout"; then

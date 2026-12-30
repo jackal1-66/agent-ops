@@ -20,6 +20,12 @@ backup:
 
 objectStore:
   image: rustfs/rustfs:1.1.0
+  # Never on a node with a database: a standby asks this store for the last log file before it
+  # becomes the primary, so losing both at once would stop the failover. In this small cluster
+  # only the node of the control plane is left; a company would use a bucket somewhere else.
+  nodeSelector: {node-role.kubernetes.io/control-plane: ""}
+  tolerations:
+    - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
   storage: 5Gi
   resources:
     requests: {cpu: 100m, memory: 256Mi}

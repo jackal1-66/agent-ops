@@ -42,7 +42,16 @@ spec:
   method: plugin
   pluginConfiguration: {name: barman-cloud.cloudnative-pg.io}
 YAML
-k wait backup "$source-restore-test" --for=jsonpath='{.status.phase}'=completed --timeout=180s >/dev/null
+# A backup of the standby ends when the primary has closed the current piece of its log. Without
+# work that takes up to five minutes, so close it from here.
+phase=""
+for _ in {1..36}; do
+  phase=$(k get backup "$source-restore-test" -o 'jsonpath={.status.phase}')
+  [[ $phase != completed ]] || break
+  k exec "$pod" -c postgres -- psql -XAtq -c 'SELECT pg_switch_wal()' >/dev/null
+  sleep 5
+done
+[[ $phase == completed ]] || { echo "the backup did not finish: $phase" >&2; exit 1; }
 
 echo "2. a row after the backup, which exists only in the write-ahead log"
 sql "$pod" "INSERT INTO restore_test VALUES ('written after the backup')" >/dev/null

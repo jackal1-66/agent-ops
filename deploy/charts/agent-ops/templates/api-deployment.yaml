@@ -23,7 +23,7 @@ spec:
     spec:
       {{- include "agent-ops.podSecurity" . | nindent 6 }}
       {{- include "agent-ops.tolerations" . | nindent 6 }}
-      {{- include "agent-ops.spread" (dict "root" $ "component" "api") | nindent 6 }}
+      {{- include "agent-ops.spread" (dict "root" $ "component" "api" "strict" true) | nindent 6 }}
       terminationGracePeriodSeconds: {{ .Values.api.terminationGracePeriodSeconds }}
       containers:
         - name: api

@@ -45,12 +45,18 @@ tolerations:
   {{- end }}
 {{- end }}
 
-{{/* Prefer different nodes for the copies of one component. */}}
+{{/*
+Different nodes for the copies of one component: a preference, or a condition with "strict".
+matchLabelKeys: count only pods of the same version. Otherwise an update counts the old pods too,
+and both new ones can end on one node. nodeTaintsPolicy: do not count nodes that are dead.
+*/}}
 {{- define "agent-ops.spread" -}}
 topologySpreadConstraints:
   - maxSkew: 1
     topologyKey: kubernetes.io/hostname
-    whenUnsatisfiable: ScheduleAnyway
+    whenUnsatisfiable: {{ if .strict }}DoNotSchedule{{ else }}ScheduleAnyway{{ end }}
+    nodeTaintsPolicy: Honor
+    matchLabelKeys: [pod-template-hash]
     labelSelector:
       matchLabels: {{- include "agent-ops.selector" . | nindent 8 }}
 {{- end }}

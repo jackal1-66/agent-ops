@@ -15,6 +15,25 @@ variable "secrets_revision" {
   type = number
 }
 
+locals {
+  # If a node is lost, start its pods elsewhere after 30 seconds, not after 5 minutes.
+  tolerations = [for reason in ["not-ready", "unreachable"] : {
+    key               = "node.kubernetes.io/${reason}"
+    operator          = "Exists"
+    effect            = "NoExecute"
+    tolerationSeconds = 30
+  }]
+  # Never two copies of the same version on one node. Nodes that are dead do not count.
+  spread = { for name in ["traefik", "cloudnative-pg", "plugin-barman-cloud"] : name => [{
+    maxSkew           = 1
+    topologyKey       = "kubernetes.io/hostname"
+    whenUnsatisfiable = "DoNotSchedule"
+    nodeTaintsPolicy  = "Honor"
+    matchLabelKeys    = ["pod-template-hash"]
+    labelSelector     = { matchLabels = { "app.kubernetes.io/name" = name } }
+  }] }
+}
+
 # Not left to Helm, which would create them but never delete them.
 resource "kubernetes_namespace_v1" "this" {
   for_each = toset(["traefik", "cert-manager", "cnpg-system", "monitoring"])
@@ -44,19 +63,9 @@ resource "helm_release" "traefik" {
       # Give up on a dead node after 2 seconds, not 30, so that the retry helps.
       "--serversTransport.forwardingTimeouts.dialTimeout=2s",
     ]
-    tolerations = [for reason in ["not-ready", "unreachable"] : {
-      key               = "node.kubernetes.io/${reason}"
-      operator          = "Exists"
-      effect            = "NoExecute"
-      tolerationSeconds = 30
-    }]
-    topologySpreadConstraints = [{
-      maxSkew           = 1
-      topologyKey       = "kubernetes.io/hostname"
-      whenUnsatisfiable = "ScheduleAnyway"
-      labelSelector     = { matchLabels = { "app.kubernetes.io/name" = "traefik" } }
-    }]
-    resources = { requests = { cpu = "100m", memory = "128Mi" } }
+    tolerations               = local.tolerations
+    topologySpreadConstraints = local.spread["traefik"]
+    resources                 = { requests = { cpu = "100m", memory = "128Mi" } }
   })]
 }
 
@@ -83,13 +92,20 @@ resource "helm_release" "cert_manager" {
   values = [yamlencode({ crds = { enabled = true } })]
 }
 
-# The operator that runs PostgreSQL.
+# The operator that runs PostgreSQL. Two copies, of which one works and one waits: it is the operator
+# that replaces a lost primary, so it must not die on the same node.
 resource "helm_release" "cloudnative_pg" {
   name       = "cnpg"
   namespace  = kubernetes_namespace_v1.this["cnpg-system"].metadata[0].name
   repository = "https://cloudnative-pg.github.io/charts"
   chart      = "cloudnative-pg"
   version    = "0.30.0"
+
+  values = [yamlencode({
+    replicaCount              = 2
+    tolerations               = local.tolerations
+    topologySpreadConstraints = local.spread["cloudnative-pg"]
+  })]
 }
 
 resource "helm_release" "backup_plugin" {
@@ -98,6 +114,13 @@ resource "helm_release" "backup_plugin" {
   repository = "https://cloudnative-pg.github.io/charts"
   chart      = "plugin-barman-cloud"
   version    = "0.9.0"
+
+  # The operator asks it before every step, also before a failover.
+  values = [yamlencode({
+    replicaCount              = 2
+    tolerations               = local.tolerations
+    topologySpreadConstraints = local.spread["plugin-barman-cloud"]
+  })]
 
   depends_on = [helm_release.cert_manager]
 }

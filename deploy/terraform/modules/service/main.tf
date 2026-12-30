@@ -126,12 +126,21 @@ resource "kubernetes_network_policy_v1" "deny_incoming" {
 
 # --- Database and service ---
 
+# The Helm provider compares the version and the values of a chart, but not its files: an edited
+# template would not be installed. So a checksum of the files is one of the values.
+locals {
+  checksums = { for chart in ["database", "agent-ops"] : chart => sha256(join("", [
+    for file in sort(fileset("${local.charts}/${chart}", "**")) : filesha256("${local.charts}/${chart}/${file}")
+  ])) }
+}
+
 resource "helm_release" "database" {
   name      = local.database
   namespace = local.namespace
   chart     = "${local.charts}/database"
 
   values = [yamlencode({
+    chartChecksum     = local.checksums["database"]
     credentialsSecret = kubernetes_secret_v1.database_owner.metadata[0].name
     backup            = { credentialsSecret = kubernetes_secret_v1.object_store.metadata[0].name }
   })]
@@ -151,6 +160,7 @@ resource "helm_release" "service" {
   values = concat(
     var.ci ? [file("${local.charts}/agent-ops/values-ci.yaml")] : [],
     [yamlencode({
+      chartChecksum      = local.checksums["agent-ops"]
       image              = { tag = var.image_tag }
       secretName         = kubernetes_secret_v1.service.metadata[0].name
       secretRevision     = tostring(var.secrets_revision)

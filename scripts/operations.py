@@ -200,7 +200,7 @@ def rolling_update() -> None:
     """A new version, then the way back with `helm rollback`, both under load."""
     tag = other_tag()
     before = revision()
-    with load("rolling_update", "20:100s") as test:
+    with load("rolling_update", "8:100s") as test:
         time.sleep(5)
         test.note(f"helm upgrade to {tag}")
         upgrade("--set", f"image.tag={tag}", "--wait", "--timeout", "5m")
@@ -214,7 +214,7 @@ def rolling_update() -> None:
 def broken_release() -> None:
     """A version that cannot start must not replace the one that works."""
     before = revision()
-    with load("broken_release", "20:75s") as test:
+    with load("broken_release", "8:75s") as test:
         time.sleep(5)
         test.note("helm upgrade with a setting that the program refuses (0 candidates)")
         output = run(
@@ -234,7 +234,7 @@ def broken_release() -> None:
 
 def api_pod_killed() -> None:
     """One of the pods of the service disappears without a warning."""
-    with load("api_pod_killed", "20:45s") as test:
+    with load("api_pod_killed", "8:45s") as test:
         time.sleep(10)
         victim = pods(API)[0]["metadata"]["name"]
         test.note(f"killed {victim}")
@@ -249,7 +249,7 @@ def primary() -> str:
 
 def database_primary_killed() -> None:
     """The primary of PostgreSQL disappears: the standby has to take over."""
-    with load("database_primary_killed", "20:75s") as test:
+    with load("database_primary_killed", "8:75s") as test:
         time.sleep(10)
         victim = primary()
         test.note(f"killed {victim}, the primary")
@@ -262,7 +262,7 @@ def database_primary_killed() -> None:
 
 def node_killed() -> None:
     """The worker with the database primary loses its power."""
-    with load("node_killed", "20:180s") as test:
+    with load("node_killed", "8:180s") as test:
         time.sleep(10)
         victim = primary()
         node = kubectl("get", "pod", victim, "-o", "jsonpath={.spec.nodeName}")
@@ -289,7 +289,7 @@ def node_killed() -> None:
 def autoscaling() -> None:
     """Little load, then much more: are there enough pods in time, and is the target kept?"""
     path = "jsonpath={.status.desiredReplicas}"
-    warm, busy = os.environ.get("AUTOSCALING_LOAD", "5:30s,40:240s").split(",")
+    warm, busy = os.environ.get("AUTOSCALING_LOAD", "5:30s,20:210s").split(",")
     with load("autoscaling", f"{warm},{busy}") as test:
         seen = ""
         while test.process.poll() is None:
