@@ -5,7 +5,7 @@ Neither contains the text of a question: customers may write personal data into 
 
 import os
 import time
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Any
 
 from fastapi import FastAPI, Request, Response
@@ -62,6 +62,35 @@ def _hide_question(span: Any, _scope: dict[str, Any]) -> None:  # noqa: ANN401
                 span.set_attribute(name, value)
 
 
+def request_sampler() -> Any:  # noqa: ANN401
+    """Keep only traces that begin with a request. The SQL of the probes has none: the probes are
+    excluded, and their statements would become traces of their own, one every few seconds."""
+    from opentelemetry.context import Context
+    from opentelemetry.sdk.trace.sampling import Decision, ParentBased, Sampler
+    from opentelemetry.sdk.trace.sampling import SamplingResult as Sampled
+    from opentelemetry.trace import Link, SpanKind, TraceState
+    from opentelemetry.util.types import Attributes
+
+    class OnlyRequests(Sampler):
+        def should_sample(
+            self,
+            parent_context: Context | None,
+            trace_id: int,
+            name: str,
+            kind: SpanKind | None = None,
+            attributes: Attributes = None,
+            links: Sequence[Link] | None = None,
+            trace_state: TraceState | None = None,
+        ) -> Sampled:
+            keep = kind == SpanKind.SERVER
+            return Sampled(Decision.RECORD_AND_SAMPLE if keep else Decision.DROP, attributes)
+
+        def get_description(self) -> str:
+            return "OnlyRequests"
+
+    return ParentBased(root=OnlyRequests())
+
+
 def add_traces(app: FastAPI, provider: Any = None) -> None:  # noqa: ANN401
     """Send traces if OTEL_EXPORTER_OTLP_ENDPOINT says where. Without it nothing is loaded.
 
@@ -78,8 +107,8 @@ def add_traces(app: FastAPI, provider: Any = None) -> None:  # noqa: ANN401
         from opentelemetry.sdk.trace import TracerProvider
         from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
-        # Name and sampling come from the standard variables OTEL_SERVICE_NAME and so on.
-        provider = TracerProvider()
+        # The name of the service comes from the standard variable OTEL_SERVICE_NAME.
+        provider = TracerProvider(sampler=request_sampler())
         provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
     FastAPIInstrumentor.instrument_app(
         app,

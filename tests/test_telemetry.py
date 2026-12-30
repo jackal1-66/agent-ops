@@ -9,11 +9,12 @@ from fastapi.testclient import TestClient
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from opentelemetry.trace import SpanKind
 from prometheus_client import REGISTRY
 
 from agent_ops.api import Services, create_app
 from agent_ops.remote import ModelServerError, RemoteEmbedder
-from agent_ops.telemetry import add_traces
+from agent_ops.telemetry import add_traces, request_sampler
 
 SECRET = "MeineAdresse"
 
@@ -84,7 +85,7 @@ def test_no_traces_without_a_receiver(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_traces_join_the_calls_and_hide_the_question(services: Any, model_server: str) -> None:
     exporter = InMemorySpanExporter()
-    provider = TracerProvider()
+    provider = TracerProvider(sampler=request_sampler())
     provider.add_span_processor(SimpleSpanProcessor(exporter))
 
     @contextmanager
@@ -103,7 +104,10 @@ def test_traces_join_the_calls_and_hide_the_question(services: Any, model_server
         services.searcher.search.side_effect = search
         with TestClient(app) as client:
             assert client.get("/search", params={"q": SECRET}).status_code == 200
-            client.get("/livez")
+            client.get("/readyz")
+        # As the SQL of a probe: a call that does not belong to any request.
+        with provider.get_tracer("test").start_as_current_span("SELECT", kind=SpanKind.CLIENT):
+            pass
     finally:
         from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
         from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
@@ -114,7 +118,7 @@ def test_traces_join_the_calls_and_hide_the_question(services: Any, model_server
         PsycopgInstrumentor().uninstrument()
     spans = exporter.get_finished_spans()
     assert SECRET not in "".join(span.to_json() for span in spans)
-    assert "livez" not in "".join(span.to_json() for span in spans)
+    assert {span.name for span in spans} == {"GET /search", "POST"}
     server = next(s for s in spans if s.name == "GET /search")
     call = next(s for s in spans if s.name == "POST")
     assert call.context is not None

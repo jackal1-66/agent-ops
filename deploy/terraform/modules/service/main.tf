@@ -146,7 +146,7 @@ resource "helm_release" "service" {
   # their vectors without a GPU takes most of it.
   wait          = true
   wait_for_jobs = true
-  timeout       = 3600
+  timeout       = 1800
 
   values = concat(
     var.ci ? [file("${local.charts}/agent-ops/values-ci.yaml")] : [],

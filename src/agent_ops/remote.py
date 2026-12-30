@@ -38,10 +38,14 @@ class _Server:
             headers={"Authorization": f"Bearer {api_key}"} if api_key else {},
             # A lost server must be noticed quickly, but a busy one may take its time.
             timeout=httpx.Timeout(timeout_s, connect=3.0),
-            # A new connection for every request. Kubernetes chooses the pod when a connection is
-            # opened: one that stays open would never see the pods that autoscaling adds.
-            limits=httpx.Limits(max_keepalive_connections=0),
-            transport=transport or httpx.HTTPTransport(retries=2),
+            transport=transport
+            or httpx.HTTPTransport(
+                retries=2,
+                # A new connection for every request. Kubernetes chooses the pod when a connection
+                # is opened: one that stays open would never see the pods that autoscaling adds.
+                # (Here, because the client ignores its own limits if it is given a transport.)
+                limits=httpx.Limits(max_keepalive_connections=0),
+            ),
         )
 
     def close(self) -> None:

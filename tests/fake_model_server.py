@@ -65,6 +65,9 @@ def reply(path: str, body: dict[str, Any]) -> dict[str, Any] | None:
 
 
 class Handler(BaseHTTPRequestHandler):
+    # Keeps connections open if the client wants that, as llama.cpp does.
+    protocol_version = "HTTP/1.1"
+
     def do_GET(self) -> None:
         self._send(200 if self.path == "/health" else 404, {"status": "ok"})
 

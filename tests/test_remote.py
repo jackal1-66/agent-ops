@@ -1,5 +1,4 @@
 import math
-from collections.abc import Callable
 
 import httpx
 import numpy as np
@@ -10,9 +9,7 @@ from agent_ops.llm import ChatModel, LanguageModelError
 from agent_ops.models import EMBEDDING_SIZE
 from agent_ops.remote import ModelServerError, RemoteEmbedder, RemoteReranker
 from agent_ops.search import Passage
-from tests.fake_model_server import STATEMENT
-
-type Handler = Callable[[httpx.Request], httpx.Response]
+from tests.fake_model_server import STATEMENT, Handler
 
 
 def answer(body: object, status: int = 200) -> httpx.MockTransport:
@@ -29,6 +26,24 @@ def test_embedder_keeps_the_order_over_many_requests(model_server: str) -> None:
         assert vectors[i] == pytest.approx(embedder.embed([texts[i]])[0])
     assert embedder.embed([]).shape == (0, EMBEDDING_SIZE)
     embedder.close()
+
+
+def test_every_request_opens_a_new_connection(
+    model_server: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Otherwise Kubernetes could not spread the requests over the copies of a server."""
+    clients = []
+    original = Handler.do_POST
+
+    def do_post(self: Handler) -> None:
+        clients.append(self.client_address)
+        original(self)
+
+    monkeypatch.setattr(Handler, "do_POST", do_post)
+    embedder = RemoteEmbedder(model_server, "right")
+    for _ in range(3):
+        embedder.embed(["text"])
+    assert len(set(clients)) == len(clients) == 3
 
 
 def test_reranker_returns_scores_in_the_order_of_the_passages() -> None:

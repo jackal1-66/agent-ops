@@ -15,14 +15,22 @@ variable "secrets_revision" {
   type = number
 }
 
+# Not left to Helm, which would create them but never delete them.
+resource "kubernetes_namespace_v1" "this" {
+  for_each = toset(["traefik", "cert-manager", "cnpg-system", "monitoring"])
+
+  metadata {
+    name = each.key
+  }
+}
+
 # Ingress controller: the program that carries out the Ingress objects.
 resource "helm_release" "traefik" {
-  name             = "traefik"
-  namespace        = "traefik"
-  create_namespace = true
-  repository       = "https://traefik.github.io/charts"
-  chart            = "traefik"
-  version          = "43.4.0"
+  name       = "traefik"
+  namespace  = kubernetes_namespace_v1.this["traefik"].metadata[0].name
+  repository = "https://traefik.github.io/charts"
+  chart      = "traefik"
+  version    = "43.4.0"
 
   values = [yamlencode({
     deployment = { replicas = 2 }
@@ -66,24 +74,22 @@ resource "helm_release" "metrics_server" {
 
 # Certificates between the database operator and its backup plugin.
 resource "helm_release" "cert_manager" {
-  name             = "cert-manager"
-  namespace        = "cert-manager"
-  create_namespace = true
-  repository       = "https://charts.jetstack.io"
-  chart            = "cert-manager"
-  version          = "v1.22.0"
+  name       = "cert-manager"
+  namespace  = kubernetes_namespace_v1.this["cert-manager"].metadata[0].name
+  repository = "https://charts.jetstack.io"
+  chart      = "cert-manager"
+  version    = "v1.22.0"
 
   values = [yamlencode({ crds = { enabled = true } })]
 }
 
 # The operator that runs PostgreSQL.
 resource "helm_release" "cloudnative_pg" {
-  name             = "cnpg"
-  namespace        = "cnpg-system"
-  create_namespace = true
-  repository       = "https://cloudnative-pg.github.io/charts"
-  chart            = "cloudnative-pg"
-  version          = "0.30.0"
+  name       = "cnpg"
+  namespace  = kubernetes_namespace_v1.this["cnpg-system"].metadata[0].name
+  repository = "https://cloudnative-pg.github.io/charts"
+  chart      = "cloudnative-pg"
+  version    = "0.30.0"
 }
 
 resource "helm_release" "backup_plugin" {
@@ -96,16 +102,10 @@ resource "helm_release" "backup_plugin" {
   depends_on = [helm_release.cert_manager]
 }
 
-resource "kubernetes_namespace_v1" "monitoring" {
-  metadata {
-    name = "monitoring"
-  }
-}
-
 resource "kubernetes_secret_v1" "grafana" {
   metadata {
     name      = "grafana-admin"
-    namespace = kubernetes_namespace_v1.monitoring.metadata[0].name
+    namespace = kubernetes_namespace_v1.this["monitoring"].metadata[0].name
   }
   # "wo", write-only: sent to the cluster, never stored in the state.
   data_wo = {
@@ -118,7 +118,7 @@ resource "kubernetes_secret_v1" "grafana" {
 # Prometheus, its operator and Grafana.
 resource "helm_release" "monitoring" {
   name       = "monitoring"
-  namespace  = kubernetes_namespace_v1.monitoring.metadata[0].name
+  namespace  = kubernetes_namespace_v1.this["monitoring"].metadata[0].name
   repository = "https://prometheus-community.github.io/helm-charts"
   chart      = "kube-prometheus-stack"
   version    = "96.14.0"
@@ -133,6 +133,9 @@ resource "helm_release" "monitoring" {
     kubeEtcd              = { enabled = false }
     kubeProxy             = { enabled = false }
     kubeScheduler         = { enabled = false }
+    # With this feature the operator marks the Prometheus object as "only I may delete this" (a
+    # finalizer). "destroy" removes the operator first, and then would wait for ever.
+    prometheusOperator = { featureGates = { StatusForConfigurationResources = false } }
     prometheus = { prometheusSpec = {
       retention = "2d"
       # Accept the monitors of all namespaces, not only those of this release.
@@ -148,12 +151,6 @@ resource "helm_release" "monitoring" {
       }
       defaultDashboardsEnabled = false
       sidecar                  = { dashboards = { searchNamespace = "ALL" } }
-      additionalDataSources = [{
-        name = "Jaeger"
-        type = "jaeger"
-        uid  = "jaeger"
-        url  = "http://jaeger.monitoring:16686"
-      }]
       ingress = {
         enabled          = true
         ingressClassName = "traefik"
@@ -166,12 +163,20 @@ resource "helm_release" "monitoring" {
 # Receives and shows the traces. Keeps them in memory: gone after a restart, enough to look at.
 resource "helm_release" "jaeger" {
   name       = "jaeger"
-  namespace  = kubernetes_namespace_v1.monitoring.metadata[0].name
+  namespace  = kubernetes_namespace_v1.this["monitoring"].metadata[0].name
   repository = "https://jaegertracing.github.io/helm-charts"
   chart      = "jaeger"
   version    = "4.21.0"
+
+  # Its own pages, not Grafana: the data source of Grafana still uses an interface that Jaeger 2 has
+  # removed. No login: only for a cluster that nobody else reaches.
+  values = [yamlencode({ jaeger = { ingress = {
+    enabled          = true
+    ingressClassName = "traefik"
+    hosts            = ["jaeger.localhost"]
+  } } })]
 }
 
 output "trace_endpoint" {
-  value = "http://jaeger.${kubernetes_namespace_v1.monitoring.metadata[0].name}:4318"
+  value = "http://jaeger.${kubernetes_namespace_v1.this["monitoring"].metadata[0].name}:4318"
 }

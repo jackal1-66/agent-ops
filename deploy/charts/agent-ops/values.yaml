@@ -58,10 +58,10 @@ models:
   embedder:
     model: localhost:5001/agent-ops-model-bge-m3:daec91ffb5dd
     args: [--embedding, --pooling, cls, --ctx-size, "8192", --parallel, "4", --batch-size, "2048", --ubatch-size, "2048"]
-    threads: 2
+    threads: 3
     resources:
-      requests: {cpu: "1", memory: 1500Mi}
-      limits: {cpu: "2", memory: 3Gi}
+      requests: {cpu: 1500m, memory: 1500Mi}
+      limits: {cpu: "3", memory: 3Gi}
     autoscaling:
       minReplicas: 2
       maxReplicas: 6
