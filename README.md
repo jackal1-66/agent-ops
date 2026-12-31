@@ -100,7 +100,53 @@ agent-ops serve                 # http://127.0.0.1:58000, documentation at /docs
 curl -s 127.0.0.1:58000/ask -H 'content-type: application/json' -d '{"question": "May my consumption be estimated?"}'
 ```
 
-The service has no login. It only listens on 127.0.0.1 and must not be opened to a network as it is.
+The service has no login. By default it only listens on 127.0.0.1, and it must not be opened to a network as it is.
+
+## Run it on Kubernetes
+
+The same service with everything around it, on a local cluster with three nodes: PostgreSQL with a standby and tested backups, the models in servers of their
+own, metrics, traces, network rules. Terraform installs all of it, and [docs/design.md](docs/design.md) says what this adds, what it costs, and what a public cloud would change.
+
+You need Linux, Docker, about 40 GB of disk space, 32 GB of memory and as many cores as possible. Where containers do not work without root, `scripts/vm.sh`
+starts a virtual machine with Docker (it needs access to `/dev/kvm`, and QEMU).
+
+```bash
+./scripts/tools.sh              # kind, kubectl, helm, terraform, k6, with checked checksums
+./scripts/cluster.sh create     # three nodes, and a registry on 127.0.0.1:5001
+./scripts/images.sh             # builds the images; downloads 5 GB of models the first time
+./scripts/deploy.sh apply       # Terraform; creates missing passwords in .env, which git ignores
+./scripts/smoke_test.sh         # does it answer, and are the doors closed?
+
+. scripts/env.sh                # kubectl and helm for this shell
+kubectl -n agent-ops get pods
+curl -s -H 'Host: agent-ops.localhost' 127.0.0.1:58088/ask -H 'content-type: application/json' -d '{"question": "May my consumption be estimated?"}'
+
+./scripts/deploy.sh destroy     # removes everything that Terraform made
+./scripts/cluster.sh delete     # removes the cluster
+```
+
+Grafana is at `http://grafana.localhost:58088` (user `admin`, password in `.env`), Jaeger at `http://jaeger.localhost:58088`.
+
+**The answers are much worse than in the evaluation below:** the right passages are found just as often, but the language model refuses many questions that it could
+answer, answers some that it should refuse, and is wrong more often. There is no GPU here, so a small model, [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF) with 4 bits, replaces the one with 14 billion
+parameters, and only 20 passages are re-ranked instead of 40. [results/kubernetes/](results/kubernetes/evaluation.md) has the same evaluation for this
+deployment (`scripts/evaluate_in_cluster.sh`). Without a GPU an answer takes about a minute or more.
+
+What happens when something goes wrong, measured under a steady load of searches ([all results](results/operations/README.md), made by `scripts/operations.py` and `scripts/restore_test.sh`):
+
+| Event | Failed requests |
+| --- | --- |
+| new version, then `helm rollback` | 0 of 799 |
+| new version that does not start | 0 of 599 |
+| a pod of the service is killed | 1 of 359 |
+| the database primary is killed; the standby takes over | 303 of 599, all in the first 37 seconds |
+| a node is lost, with the database primary | 643 of 1439, all in the first 80 seconds |
+| load rises from 5 to 12 requests per second | 0 of 2669, but slow until more pods run |
+| load rises to 20, more than this computer can carry | 225 of 3149 |
+
+A restored backup was ready after 51 seconds and equal to the original in all tables.
+
+CI runs the same scripts on a new cluster for every push, with a fake model that gives fixed answers: it tests the deployment, not the model.
 
 ## Develop
 

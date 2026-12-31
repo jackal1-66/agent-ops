@@ -46,7 +46,8 @@ updated often; a model needs gigabytes and many cores, and rarely changes. All t
 ## Known limits
 
 - One reranker and one language model: if their node dies, answers stop until they run elsewhere. Search without re-ranking goes on.
-- The backups lie in the same cluster. They protect against a broken database, not against a lost cluster.
+- The backups lie in the same cluster, on the node of the control plane. They protect against a broken database, not against a lost cluster.
+- If the database primary dies, the service fails for about half a minute; if a whole node dies, for longer, mostly until Kubernetes notices.
 - No login and no TLS. The service must not be opened to a network as it is.
 - All "nodes" are containers on one computer: killing one is a real test of the software, not of the hardware.
 
