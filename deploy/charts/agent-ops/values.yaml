@@ -77,7 +77,9 @@ models:
       limits: {cpu: "8", memory: 3Gi}
   llm:
     model: localhost:5001/agent-ops-model-qwen3-4b:7485fe6f11af
-    args: [--ctx-size, "16384", --parallel, "2"]
+    # cache-ram 0: by default the server keeps old prompts in up to 8 GB of memory. That is as much
+    # as the limit below, and the pod was killed after 16 questions.
+    args: [--ctx-size, "16384", --parallel, "2", --cache-ram, "0"]
     threads: 12
     replicas: 1
     resources:
